@@ -1,0 +1,294 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import {
+  Calendar,
+  CalendarPlus,
+  LogOut,
+  Mail,
+  MapPin,
+  Phone,
+  RefreshCw,
+  ShieldCheck,
+  Stethoscope,
+  User,
+  XCircle,
+} from 'lucide-react';
+import { ErrorBanner } from '../components/ErrorBanner';
+import { LoadingSpinner } from '../components/LoadingSpinner';
+import { useAsyncState } from '../hooks/useAsyncState';
+import { useAuth } from '../hooks/useAuth';
+import { appointmentService } from '../services/appointmentService';
+import { discoveryService } from '../services/discoveryService';
+import { patientService } from '../services/patientService';
+import { getPatientStatusBadge } from '../utils/appointmentStatus';
+import { extractApiError } from '../utils/errorParser';
+
+export function DashboardPage() {
+  const { user, logout } = useAuth();
+  const location = useLocation();
+  const profileState = useAsyncState(null);
+  const appointmentsState = useAsyncState([]);
+  const [doctorLookup, setDoctorLookup] = useState({});
+  const [departmentLookup, setDepartmentLookup] = useState({});
+  const [cancellingId, setCancellingId] = useState('');
+  const [cancelError, setCancelError] = useState('');
+
+  const loadDashboard = useCallback(
+    (signal) => {
+      if (!user?.patient_id) return;
+      const reqConfig = signal ? { signal } : {};
+      profileState
+        .run(() => patientService.getProfile(user.patient_id, reqConfig))
+        .catch(() => {});
+      appointmentsState
+        .run(async () => {
+          const [history, doctors, departments] = await Promise.all([
+            patientService.getAppointmentHistory(user.patient_id, reqConfig),
+            discoveryService.getActiveDoctors({ activeOnly: false, signal }).catch(() => []),
+            discoveryService.getActiveDepartments({ activeOnly: false, signal }).catch(() => []),
+          ]);
+          const docMap = {};
+          for (const d of doctors || []) docMap[d.doctor_id] = d;
+          const deptMap = {};
+          for (const dp of departments || []) deptMap[dp.department_id] = dp;
+          setDoctorLookup(docMap);
+          setDepartmentLookup(deptMap);
+          return history;
+        })
+        .catch(() => {});
+    },
+    [user?.patient_id, profileState.run, appointmentsState.run]
+  );
+
+  useEffect(() => {
+    const controller = new AbortController();
+    loadDashboard(controller.signal);
+    return () => {
+      controller.abort();
+    };
+  }, [loadDashboard]);
+
+  useEffect(() => {
+    if (location.hash) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }, [location.hash]);
+
+  const profile = profileState.data;
+  const appointments = appointmentsState.data || [];
+
+  return (
+    <div className="space-y-6">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              Authenticated Patient Session
+            </span>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+              Welcome, {profile?.full_name || user?.full_name}
+            </h1>
+            <p className="text-sm text-slate-600">
+              Patient ID: <span className="font-mono font-medium text-slate-800">{user?.patient_id}</span>
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              to="/book"
+              className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-700"
+            >
+              <CalendarPlus className="h-3.5 w-3.5" />
+              Book Appointment
+            </Link>
+            <Link
+              to="/discover"
+              className="inline-flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2 text-xs font-semibold text-teal-800 hover:bg-teal-100"
+            >
+              <Stethoscope className="h-3.5 w-3.5" />
+              Browse Departments &amp; Doctors
+            </Link>
+            <button
+              type="button"
+              onClick={() => loadDashboard()}
+              disabled={profileState.loading || appointmentsState.loading}
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-60"
+            >
+              <RefreshCw
+                className={`h-3.5 w-3.5 ${profileState.loading ? 'animate-spin' : ''}`}
+              />
+              Refresh
+            </button>
+            <button
+              type="button"
+              onClick={logout}
+              className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section id="profile" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
+            <User className="h-4 w-4 text-teal-600" />
+            Patient Profile
+          </h2>
+
+          {profileState.loading && <LoadingSpinner label="Loading patient profile..." />}
+          {!profileState.loading && profileState.error && (
+            <div className="mt-4">
+              <ErrorBanner message={profileState.error} onRetry={() => loadDashboard()} />
+            </div>
+          )}
+          {!profileState.loading && !profileState.error && profile && (
+            <dl className="mt-4 space-y-3 text-sm">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                <dt className="flex items-center gap-2 text-slate-500">
+                  <Mail className="h-4 w-4" />
+                  Email
+                </dt>
+                <dd className="font-medium text-slate-900">{profile.email}</dd>
+              </div>
+              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                <dt className="flex items-center gap-2 text-slate-500">
+                  <Phone className="h-4 w-4" />
+                  Phone
+                </dt>
+                <dd className="font-medium text-slate-900">{profile.phone}</dd>
+              </div>
+              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                <dt className="flex items-center gap-2 text-slate-500">
+                  <Calendar className="h-4 w-4" />
+                  Date of Birth
+                </dt>
+                <dd className="font-medium text-slate-900">{profile.date_of_birth}</dd>
+              </div>
+              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                <dt className="text-slate-500">Gender</dt>
+                <dd className="font-medium text-slate-900">{profile.gender}</dd>
+              </div>
+              <div className="flex items-start justify-between gap-4">
+                <dt className="flex items-center gap-2 text-slate-500">
+                  <MapPin className="h-4 w-4" />
+                  Address
+                </dt>
+                <dd className="text-right font-medium text-slate-900">
+                  {profile.address || 'Not provided'}
+                </dd>
+              </div>
+            </dl>
+          )}
+        </section>
+
+        <section id="history" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
+            <Calendar className="h-4 w-4 text-teal-600" />
+            Appointment History
+          </h2>
+
+          {appointmentsState.loading && <LoadingSpinner label="Loading appointments..." />}
+          {!appointmentsState.loading && appointmentsState.error && (
+            <div className="mt-4">
+              <ErrorBanner message={appointmentsState.error} onRetry={() => loadDashboard()} />
+            </div>
+          )}
+          {cancelError && (
+            <div className="mt-3">
+              <ErrorBanner message={cancelError} />
+            </div>
+          )}
+          {!appointmentsState.loading && !appointmentsState.error && appointments.length === 0 && (
+            <div className="mt-4 rounded-xl border border-dashed border-slate-200 bg-slate-50 p-6 text-center text-sm text-slate-600">
+              No OPD appointments found for your account yet.
+            </div>
+          )}
+          {!appointmentsState.loading && !appointmentsState.error && appointments.length > 0 && (
+            <ul className="mt-4 space-y-3">
+              {appointments.map((appt) => {
+                const canCancel = ['BOOKED', 'CONFIRMED', 'CHECKED_IN'].includes(appt.status);
+                const docInfo = doctorLookup[appt.doctor_id];
+                const deptInfo = departmentLookup[appt.department_id];
+                const badge = getPatientStatusBadge(appt.status);
+                return (
+                  <li
+                    key={appt.appointment_id}
+                    className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <span className="font-semibold text-slate-900">
+                          {appt.appointment_date} • {appt.slot_time}
+                        </span>
+                        {docInfo && (
+                          <p className="text-xs text-slate-600">
+                            {docInfo.full_name}
+                            {deptInfo ? ` • ${deptInfo.name}` : ''}
+                          </p>
+                        )}
+                      </div>
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badge.classes}`}
+                      >
+                        {badge.label}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                      <span>
+                        Token:{' '}
+                        <span className="font-mono font-medium text-slate-800">
+                          {appt.token_code || appt.token_id}
+                        </span>
+                        {appt.estimated_wait_minutes !== null &&
+                          appt.estimated_wait_minutes !== undefined &&
+                          canCancel && (
+                            <span className="ml-2 text-slate-500">
+                              • Est. wait: ~{appt.estimated_wait_minutes} min
+                            </span>
+                          )}
+                      </span>
+                      {canCancel && (
+                        <button
+                          type="button"
+                          disabled={cancellingId === appt.appointment_id}
+                          onClick={async () => {
+                            setCancelError('');
+                            setCancellingId(appt.appointment_id);
+                            try {
+                              await appointmentService.cancelAppointment(appt.appointment_id);
+                              loadDashboard();
+                            } catch (err) {
+                              setCancelError(
+                                extractApiError(err, 'Unable to cancel appointment.')
+                              );
+                            } finally {
+                              setCancellingId('');
+                            }
+                          }}
+                          className="inline-flex items-center gap-1 font-semibold text-rose-700 hover:text-rose-800 disabled:opacity-50"
+                        >
+                          <XCircle className="h-3.5 w-3.5" />
+                          {cancellingId === appt.appointment_id ? 'Cancelling...' : 'Cancel'}
+                        </button>
+                      )}
+                    </div>
+                    {appt.reason && (
+                      <p className="mt-1 text-xs text-slate-500">Reason: {appt.reason}</p>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}

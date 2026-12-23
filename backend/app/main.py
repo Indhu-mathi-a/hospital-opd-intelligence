@@ -1,0 +1,116 @@
+from contextlib import asynccontextmanager
+import logging
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+
+from app.core.config import get_settings
+from app.dependencies import build_default_container
+from app.routers import (
+    admin,
+    appointments,
+    auth,
+    notifications,
+    patients,
+    queue,
+    reports,
+    schedule_changes,
+    staffing,
+)
+from app.storage.sheets_client import SheetsStorageError
+
+logger = logging.getLogger(__name__)
+
+
+def create_app(*, container=None) -> FastAPI:
+    settings = get_settings()
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        if container is not None:
+            app.state.container = container
+        elif getattr(app.state, "container", None) is None:
+            app.state.container = build_default_container(settings)
+
+        active_container = app.state.container
+        # Ensure Google Sheets tabs exist if credentials are configured
+        if settings.google_spreadsheet_id and (
+            settings.google_service_account_file or settings.google_service_account_json
+        ):
+            try:
+                active_container.repo.ensure_worksheets_exist()
+                active_container.auth.ensure_bootstrap_admin()
+            except SheetsStorageError as exc:
+                logger.warning("Skipping startup Google Sheets sync: %s", exc)
+        yield
+
+    application = FastAPI(
+        title=settings.app_name,
+        description=(
+            "Shared FastAPI backend for Hospital OPD Intelligence: "
+            "Patient & Hospital Management APIs backed by Google Sheets and Gmail SMTP."
+        ),
+        version="1.0.0",
+        lifespan=lifespan,
+    )
+
+    if container is not None:
+        application.state.container = container
+
+    application.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins_list,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    @application.exception_handler(SheetsStorageError)
+    async def sheets_storage_exception_handler(request: Request, exc: SheetsStorageError):
+        msg = str(exc)
+        logger.error("SheetsStorageError handling %s %s: %s", request.method, request.url.path, msg)
+        if "429" in msg or "RATE_LIMIT_EXCEEDED" in msg or "Quota exceeded" in msg:
+            return JSONResponse(
+                status_code=429,
+                content={
+                    "detail": "Google Sheets API read quota temporarily exceeded. Please wait a few seconds and retry."
+                },
+            )
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "Google Sheets storage is temporarily unavailable. Please try again shortly."},
+        )
+
+    @application.get("/", tags=["Health"])
+    def root():
+        return {
+            "service": settings.app_name,
+            "status": "running",
+            "storage": "google_sheets",
+            "health": "/health",
+            "docs": "/docs",
+            "redoc": "/redoc",
+        }
+
+    @application.get("/health", tags=["Health"])
+    def health_check():
+        return {
+            "status": "ok",
+            "service": settings.app_name,
+            "storage": "google_sheets",
+        }
+
+    application.include_router(auth.router)
+    application.include_router(admin.router)
+    application.include_router(patients.router)
+    application.include_router(appointments.router)
+    application.include_router(queue.router)
+    application.include_router(staffing.router)
+    application.include_router(schedule_changes.router)
+    application.include_router(notifications.router)
+    application.include_router(reports.router)
+
+    return application
+
+
+app = create_app()

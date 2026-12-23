@@ -1,0 +1,154 @@
+from email.message import EmailMessage
+import logging
+import smtplib
+from typing import Dict, List, Optional
+
+from app.core.config import Settings
+from app.schemas.notification import NotificationResponse, NotificationStatus
+from app.services.common import new_id, utc_now_iso
+from app.storage.sheets_client import BaseSheetRepository
+from app.storage.sheets_schema import SHEET_NOTIFICATIONS
+
+logger = logging.getLogger(__name__)
+
+
+class EmailDeliveryResult:
+    def __init__(self, notification: NotificationResponse, delivered: bool, error: str = "") -> None:
+        self.notification = notification
+        self.delivered = delivered
+        self.error = error
+
+
+class EmailService:
+    """Sends patient notifications via Gmail SMTP (STARTTLS port 587) and records honest delivery status.
+
+    A notification is NEVER recorded as SENT unless SMTP submission confirms success.
+    """
+
+    def __init__(self, repo: BaseSheetRepository, settings: Settings) -> None:
+        self.repo = repo
+        self.settings = settings
+
+    def _send_via_smtp(self, recipient_email: str, subject: str, body: str) -> None:
+        if not self.settings.smtp_user or not self.settings.smtp_password:
+            raise RuntimeError("Gmail SMTP credentials (SMTP_USER / SMTP_PASSWORD) are not configured.")
+
+        msg = EmailMessage()
+        msg["Subject"] = subject
+        msg["From"] = f"{self.settings.smtp_from_name} <{self.settings.smtp_user}>"
+        msg["To"] = recipient_email
+        msg.set_content(body)
+
+        with smtplib.SMTP(
+            self.settings.smtp_host,
+            self.settings.smtp_port,
+            timeout=self.settings.smtp_timeout_seconds,
+        ) as server:
+            server.ehlo()
+            server.starttls()
+            server.ehlo()
+            server.login(self.settings.smtp_user, self.settings.smtp_password)
+            refused = server.send_message(msg)
+            if refused:
+                raise RuntimeError(f"SMTP server refused recipients: {refused}")
+
+    def send_and_track(
+        self,
+        *,
+        recipient_email: str,
+        recipient_type: str = "PATIENT",
+        patient_id: str = "",
+        appointment_id: str = "",
+        event_type: str,
+        subject: str,
+        body: str,
+    ) -> EmailDeliveryResult:
+        notification_id = new_id("ntf")
+        created_at = utc_now_iso()
+        preview = body.replace("\n", " ").strip()[:240]
+
+        row = self.repo.append_row(
+            SHEET_NOTIFICATIONS,
+            {
+                "notification_id": notification_id,
+                "recipient_email": recipient_email,
+                "recipient_type": recipient_type,
+                "patient_id": patient_id,
+                "appointment_id": appointment_id,
+                "event_type": event_type,
+                "subject": subject,
+                "body_preview": preview,
+                "status": NotificationStatus.PENDING.value,
+                "error_message": "",
+                "sent_at": "",
+                "created_at": created_at,
+            },
+        )
+
+        try:
+            self._send_via_smtp(recipient_email, subject, body)
+            sent_at = utc_now_iso()
+            row = self.repo.update_row_by_key(
+                SHEET_NOTIFICATIONS,
+                "notification_id",
+                notification_id,
+                {
+                    "status": NotificationStatus.SENT.value,
+                    "error_message": "",
+                    "sent_at": sent_at,
+                },
+            )
+            return EmailDeliveryResult(
+                notification=self._to_schema(row),
+                delivered=True,
+            )
+        except Exception as exc:
+            err_msg = str(exc)[:400]
+            logger.warning("Email delivery failed for %s (%s): %s", recipient_email, event_type, err_msg)
+            row = self.repo.update_row_by_key(
+                SHEET_NOTIFICATIONS,
+                "notification_id",
+                notification_id,
+                {
+                    "status": NotificationStatus.FAILED.value,
+                    "error_message": err_msg,
+                    "sent_at": "",
+                },
+            )
+            return EmailDeliveryResult(
+                notification=self._to_schema(row),
+                delivered=False,
+                error=err_msg,
+            )
+
+    def list_notifications(
+        self,
+        *,
+        patient_id: Optional[str] = None,
+        appointment_id: Optional[str] = None,
+    ) -> List[NotificationResponse]:
+        filters: Dict[str, str] = {}
+        if patient_id:
+            filters["patient_id"] = patient_id
+        if appointment_id:
+            filters["appointment_id"] = appointment_id
+        rows = self.repo.find_rows(SHEET_NOTIFICATIONS, **filters)
+        rows.sort(key=lambda r: r.get("created_at", ""), reverse=True)
+        return [self._to_schema(r) for r in rows]
+
+    @staticmethod
+    def _to_schema(row: Dict[str, str]) -> NotificationResponse:
+        return NotificationResponse(
+            notification_id=row["notification_id"],
+            recipient_email=row["recipient_email"],
+            recipient_type=row["recipient_type"],
+            patient_id=row["patient_id"],
+            appointment_id=row["appointment_id"],
+            event_type=row["event_type"],
+            subject=row["subject"],
+            body_preview=row["body_preview"],
+            status=NotificationStatus(row["status"]),
+            error_message=row["error_message"],
+            sent_at=row["sent_at"],
+            created_at=row["created_at"],
+        )

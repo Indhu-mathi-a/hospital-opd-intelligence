@@ -1,0 +1,51 @@
+# Secrets & credentials (never commit to Git)
+.env
+.env.*
+!.env.example
+service-account.json
+*-service-account*.json
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Frontends
+node_modules/
+dist/
+.vite/
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Google credentials
+service-account.json
+**/service-account.json
+*.json.key
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
