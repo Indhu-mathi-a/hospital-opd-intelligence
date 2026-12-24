@@ -116,13 +116,13 @@ export default function App() {
 
             <a
               href={patientHomeUrl}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100"
+              className="hidden items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100 sm:inline-flex"
             >
               Patient Portal
             </a>
             <a
               href={hospitalHomeUrl}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
+              className="hidden items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 sm:inline-flex"
             >
               Doctor &amp; Staff
             </a>
@@ -249,7 +249,7 @@ export default function App() {
             <div className="mt-7 space-y-3 border-t border-slate-100 pt-5">
               <a
                 href={hospitalHomeUrl}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-800"
               >
                 Enter as Doctor / Staff
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -291,7 +291,7 @@ export default function App() {
       </main>
 
       <footer className="mt-10 bg-[#0c1b2a] text-slate-300">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-7 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-7 pb-16 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:pb-7">
           <div className="flex items-center gap-2.5">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-white">
               <Activity className="h-4 w-4" />

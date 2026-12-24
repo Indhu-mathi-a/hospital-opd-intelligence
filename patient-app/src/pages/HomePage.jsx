@@ -312,34 +312,30 @@ export function HomePage() {
     : null;
 
   return (
-    <div className="space-y-10">
-      {/* Subtle Top Assurance Strip */}
-      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-[11px] font-medium text-slate-500">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-          Real-time OPD visibility
-        </span>
-        <span>Live waiting-time estimates</span>
-        <span>{formatDisplayDate(todayIso)}</span>
-      </div>
-
+    <div className="space-y-7 sm:space-y-9">
       {/* Editorial 2-Column Hero */}
-      <section className="rounded-3xl border border-blue-100/80 bg-gradient-to-b from-[#eaf2ff] via-[#f5f9ff] to-white p-6 shadow-sm sm:p-10">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
+      <section className="rounded-2xl border border-blue-100 bg-gradient-to-b from-[#eaf2ff] via-[#f5f9ff] to-white p-5 shadow-sm sm:rounded-3xl sm:p-8 lg:p-10">
+        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Hero Left */}
-          <div className="space-y-5 lg:col-span-7">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100/80 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-800">
-              {isAuthenticated && user ? (
-                <>
-                  <ShieldCheck className="h-3.5 w-3.5 text-blue-700" />
-                  Patient Care Session
-                </>
-              ) : (
-                'Outpatient OPD Guidance'
-              )}
-            </span>
+          <div className="space-y-4 lg:col-span-7">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-800">
+                {isAuthenticated && user ? (
+                  <>
+                    <ShieldCheck className="h-3.5 w-3.5 text-blue-700" />
+                    Patient Care Session
+                  </>
+                ) : (
+                  'Outpatient OPD Guidance'
+                )}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/70 bg-white/80 px-2.5 py-1 text-[11px] font-medium text-slate-600">
+                <Clock className="h-3 w-3 text-blue-600" />
+                {formatDisplayDate(todayIso)}
+              </span>
+            </div>
 
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[40px] lg:leading-[1.12]">
               {isAuthenticated && user
                 ? `Welcome back, ${user.full_name}.`
                 : 'Navigate hospital OPD services with confidence.'}
@@ -354,7 +350,7 @@ export function HomePage() {
             {/* Search Bar */}
             <form
               onSubmit={handleHeroSearch}
-              className="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm sm:flex-row sm:items-center"
+              className="flex flex-col gap-2 rounded-2xl border border-blue-100 bg-white p-1.5 shadow-sm sm:flex-row sm:items-center"
             >
               <div className="relative flex-1">
                 <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
@@ -396,7 +392,7 @@ export function HomePage() {
                             },
                           }
                     }
-                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-700 shadow-2xs hover:border-blue-300 hover:text-blue-700"
+                    className="rounded-lg border border-blue-100 bg-white px-2.5 py-1 font-medium text-slate-700 shadow-2xs hover:border-blue-300 hover:text-blue-700"
                   >
                     {dept.name}
                   </Link>
@@ -407,22 +403,22 @@ export function HomePage() {
 
           {/* Hero Right Floating Card */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-md shadow-blue-950/5">
-              <div className="mb-4 flex items-center justify-between gap-2">
+            <div className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm sm:p-5">
+              <div className="mb-3 flex items-center justify-between gap-2">
                 <h2 className="text-sm font-bold text-slate-900">Find the right patient service</h2>
-                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
                   Live data
                 </span>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <Link
                   to="/book"
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 transition hover:border-blue-300 hover:bg-blue-50/50"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/70 p-3 transition hover:border-blue-300 hover:bg-blue-50/60"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-xs font-bold text-white">
-                      A
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs">
+                      <CalendarPlus className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
                       <p className="truncate text-xs font-bold text-slate-900">OPD appointments</p>
@@ -436,11 +432,11 @@ export function HomePage() {
 
                 <Link
                   to={isAuthenticated ? '/dashboard' : '/register'}
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 transition hover:border-blue-300 hover:bg-blue-50/50"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/70 p-3 transition hover:border-blue-300 hover:bg-blue-50/60"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-xs font-bold text-white">
-                      R
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs">
+                      <User className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
                       <p className="truncate text-xs font-bold text-slate-900">
@@ -458,11 +454,11 @@ export function HomePage() {
 
                 <Link
                   to="/discover"
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 transition hover:border-blue-300 hover:bg-blue-50/50"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/70 p-3 transition hover:border-blue-300 hover:bg-blue-50/60"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-xs font-bold text-white">
-                      D
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs">
+                      <Stethoscope className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
                       <p className="truncate text-xs font-bold text-slate-900">
@@ -749,28 +745,30 @@ export function HomePage() {
       {/* What do you need help with? (6-Card Task Grid) */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-slate-900">
+          <h2 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
             What do you need help with?
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 sm:text-sm">
             Jump straight to booking, schedules, profiles, or live queue status.
           </p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {HELP_TASKS.map(({ title, description, to, icon: Icon }) => (
             <Link
               key={title}
               to={to}
-              className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs transition hover:border-blue-300 hover:shadow-sm"
+              className="group flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs transition hover:border-blue-300 hover:shadow-sm"
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 group-hover:border-blue-200 group-hover:bg-blue-50 group-hover:text-blue-700">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-700 group-hover:bg-blue-600 group-hover:text-white">
                 <Icon className="h-4 w-4" />
               </div>
-              <h3 className="mt-3 text-xs font-bold text-slate-900 group-hover:text-blue-700">
-                {title}
-              </h3>
-              <p className="mt-1 text-[11px] leading-relaxed text-slate-500">{description}</p>
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-700">
+                  {title}
+                </h3>
+                <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{description}</p>
+              </div>
             </Link>
           ))}
         </div>
@@ -866,7 +864,7 @@ export function HomePage() {
               className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs"
             >
               <div>
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-[11px] font-bold text-white">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-[11px] font-bold text-white">
                   {item.code}
                 </span>
                 <h3 className="mt-4 text-sm font-bold text-slate-900">{item.title}</h3>
