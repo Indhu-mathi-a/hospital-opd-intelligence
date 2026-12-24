@@ -426,7 +426,7 @@ export function ShiftManagementPage() {
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label htmlFor="shift-start" className="block text-xs font-medium text-slate-700">
                     Start Time *
@@ -455,7 +455,7 @@ export function ShiftManagementPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label htmlFor="break-start" className="block text-xs font-medium text-slate-700">
                     Break Start (Optional)

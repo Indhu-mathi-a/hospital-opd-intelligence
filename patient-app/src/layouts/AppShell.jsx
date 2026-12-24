@@ -36,20 +36,20 @@ export function AppShell() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <Link to="/" className="flex min-w-0 items-center gap-2.5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm">
               <Activity className="h-5 w-5" />
             </div>
-            <div>
-              <p className="text-sm font-semibold tracking-tight text-slate-900">
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold tracking-tight text-slate-900">
                 Hospital OPD Intelligence
               </p>
-              <p className="text-xs font-medium text-teal-700">Patient Portal</p>
+              <p className="truncate text-xs font-medium text-teal-700">Patient Portal</p>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav className="hidden items-center gap-1 lg:flex">
             {navItems.map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}
@@ -63,13 +63,13 @@ export function AppShell() {
                   }`
                 }
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-4 w-4 shrink-0" />
                 {label}
               </NavLink>
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2.5">
             {initializing ? (
               <span className="hidden items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 sm:inline-flex">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -77,10 +77,10 @@ export function AppShell() {
               </span>
             ) : isAuthenticated && user ? (
               <div className="hidden items-center gap-2 sm:flex">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800">
-                  <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
-                  <span>{user.full_name}</span>
-                  <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-teal-700">
+                <span className="inline-flex max-w-[240px] items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800">
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-teal-600" />
+                  <span className="truncate">{user.full_name}</span>
+                  <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-teal-700">
                     Patient
                   </span>
                 </span>
@@ -109,7 +109,7 @@ export function AppShell() {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
-              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -117,7 +117,7 @@ export function AppShell() {
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-slate-200 bg-white px-4 py-3 md:hidden">
+          <div className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden">
             <nav className="flex flex-col gap-1">
               {navItems.map(({ to, label, icon: Icon }) => (
                 <NavLink
@@ -131,15 +131,15 @@ export function AppShell() {
                     }`
                   }
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-4 w-4 shrink-0" />
                   {label}
                 </NavLink>
               ))}
               {isAuthenticated && user && (
                 <div className="mt-2 border-t border-slate-100 pt-2">
                   <div className="flex items-center justify-between px-3 py-1.5 text-xs text-slate-700">
-                    <span className="font-semibold">{user.full_name}</span>
-                    <span className="rounded-full bg-teal-50 px-2 py-0.5 font-semibold text-teal-700">
+                    <span className="truncate font-semibold">{user.full_name}</span>
+                    <span className="shrink-0 rounded-full bg-teal-50 px-2 py-0.5 font-semibold text-teal-700">
                       Patient
                     </span>
                   </div>
@@ -161,7 +161,7 @@ export function AppShell() {
         )}
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto w-full max-w-6xl min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-8">
         <Outlet />
       </main>
 

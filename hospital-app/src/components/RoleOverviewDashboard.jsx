@@ -517,7 +517,7 @@ export function RoleOverviewDashboard() {
                     </p>
                   </div>
                 </div>
-                <form onSubmit={handleQuickPatientSearch} className="flex gap-2">
+                <form onSubmit={handleQuickPatientSearch} className="flex flex-col gap-2 sm:flex-row">
                   <div className="relative flex-1">
                     <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                     <input

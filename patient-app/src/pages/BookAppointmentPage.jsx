@@ -580,7 +580,7 @@ export function BookAppointmentPage() {
                     </div>
                   )}
 
-                  <div className="max-w-xs">
+                  <div className="w-full sm:max-w-xs">
                     <label htmlFor="book-date" className="block text-xs font-medium text-slate-600">
                       Or choose a specific date
                     </label>
@@ -648,7 +648,7 @@ export function BookAppointmentPage() {
                 !slotsState.loading &&
                 !slotsState.error &&
                 slots.length > 0 && (
-                  <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5">
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-5">
                     {slots.map((slot) => {
                       const isChosen = selectedSlot === slot.slot_time;
                       return (
@@ -680,7 +680,7 @@ export function BookAppointmentPage() {
 
           {/* Step 4: Booking Summary & Submission */}
           <aside className="space-y-4">
-            <section className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4 lg:sticky lg:top-24">
               <h2 className="text-base font-semibold text-slate-900">Booking Confirmation</h2>
 
               <dl className="space-y-2.5 text-sm">

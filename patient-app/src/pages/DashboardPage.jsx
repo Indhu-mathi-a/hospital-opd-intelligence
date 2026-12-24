@@ -150,37 +150,37 @@ export function DashboardPage() {
           )}
           {!profileState.loading && !profileState.error && profile && (
             <dl className="mt-4 space-y-3 text-sm">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+              <div className="flex flex-col gap-1 border-b border-slate-100 pb-2 sm:flex-row sm:items-center sm:justify-between">
                 <dt className="flex items-center gap-2 text-slate-500">
-                  <Mail className="h-4 w-4" />
+                  <Mail className="h-4 w-4 shrink-0" />
                   Email
                 </dt>
-                <dd className="font-medium text-slate-900">{profile.email}</dd>
+                <dd className="break-all font-medium text-slate-900 sm:text-right">{profile.email}</dd>
               </div>
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+              <div className="flex flex-col gap-1 border-b border-slate-100 pb-2 sm:flex-row sm:items-center sm:justify-between">
                 <dt className="flex items-center gap-2 text-slate-500">
-                  <Phone className="h-4 w-4" />
+                  <Phone className="h-4 w-4 shrink-0" />
                   Phone
                 </dt>
                 <dd className="font-medium text-slate-900">{profile.phone}</dd>
               </div>
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+              <div className="flex flex-col gap-1 border-b border-slate-100 pb-2 sm:flex-row sm:items-center sm:justify-between">
                 <dt className="flex items-center gap-2 text-slate-500">
-                  <Calendar className="h-4 w-4" />
+                  <Calendar className="h-4 w-4 shrink-0" />
                   Date of Birth
                 </dt>
                 <dd className="font-medium text-slate-900">{profile.date_of_birth}</dd>
               </div>
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+              <div className="flex flex-col gap-1 border-b border-slate-100 pb-2 sm:flex-row sm:items-center sm:justify-between">
                 <dt className="text-slate-500">Gender</dt>
                 <dd className="font-medium text-slate-900">{profile.gender}</dd>
               </div>
-              <div className="flex items-start justify-between gap-4">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                 <dt className="flex items-center gap-2 text-slate-500">
-                  <MapPin className="h-4 w-4" />
+                  <MapPin className="h-4 w-4 shrink-0" />
                   Address
                 </dt>
-                <dd className="text-right font-medium text-slate-900">
+                <dd className="break-words font-medium text-slate-900 sm:text-right">
                   {profile.address || 'Not provided'}
                 </dd>
               </div>

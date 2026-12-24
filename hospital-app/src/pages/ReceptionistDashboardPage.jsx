@@ -716,8 +716,116 @@ export function ReceptionistDashboardPage() {
                 No OPD tokens match the selected date and filters.
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
+              <>
+                {/* Mobile Queue Cards */}
+                <div className="space-y-3 md:hidden">
+                  {queueItems.map((item) => (
+                    <div
+                      key={item.token_id}
+                      className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs space-y-2"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <p className="font-mono font-bold text-slate-900">{item.token_code}</p>
+                          <p className="font-semibold text-slate-900">{item.patient_name}</p>
+                          <p className="text-slate-600">
+                            {item.doctor_name} • {item.slot_time || 'WALK_IN'}
+                          </p>
+                        </div>
+                        <StatusBadge value={item.status} />
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-slate-600">
+                        <span>
+                          {item.queue_position > 0
+                            ? `Pos #${item.queue_position} (~${item.estimated_wait_minutes} min est.)`
+                            : `Arrived: ${formatTimeStamp(item.arrived_at)}`}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {(item.status === 'WAITING' || item.status === 'CALLED') && (
+                          <>
+                            <button
+                              type="button"
+                              disabled={Boolean(actionBusyKey)}
+                              onClick={() =>
+                                setPendingConfirm({
+                                  type: 'skip',
+                                  targetId: item.token_id,
+                                  label: item.token_code,
+                                  title: `Skip token ${item.token_code} (${item.patient_name})?`,
+                                  description: 'Skipped patients move out of the active queue and can be re-called later.',
+                                })
+                              }
+                              className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-2 font-semibold text-orange-800"
+                            >
+                              <SkipForward className="h-3.5 w-3.5" />
+                              Skip
+                            </button>
+                            <button
+                              type="button"
+                              disabled={Boolean(actionBusyKey)}
+                              onClick={() =>
+                                setPendingConfirm({
+                                  type: 'no-show',
+                                  targetId: item.token_id,
+                                  label: item.token_code,
+                                  title: `Mark ${item.token_code} (${item.patient_name}) as NO-SHOW?`,
+                                  description: 'This closes the token and marks the appointment as NO_SHOW.',
+                                })
+                              }
+                              className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-2 font-semibold text-rose-700"
+                            >
+                              <UserX className="h-3.5 w-3.5" />
+                              No-Show
+                            </button>
+                          </>
+                        )}
+                        {item.status === 'SKIPPED' && (
+                          <>
+                            <button
+                              type="button"
+                              disabled={Boolean(actionBusyKey)}
+                              onClick={() =>
+                                setPendingConfirm({
+                                  type: 'recall',
+                                  targetId: item.token_id,
+                                  label: item.token_code,
+                                  title: `Re-call skipped token ${item.token_code}?`,
+                                  description: 'Moves token from SKIPPED to CALLED if no other patient is currently called.',
+                                })
+                              }
+                              className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-2 font-semibold text-sky-800"
+                            >
+                              <RotateCcw className="h-3.5 w-3.5" />
+                              Re-call
+                            </button>
+                            <button
+                              type="button"
+                              disabled={Boolean(actionBusyKey)}
+                              onClick={() =>
+                                setPendingConfirm({
+                                  type: 'no-show',
+                                  targetId: item.token_id,
+                                  label: item.token_code,
+                                  title: `Mark skipped token ${item.token_code} as NO-SHOW?`,
+                                  description: 'This closes the token and appointment as NO_SHOW.',
+                                })
+                              }
+                              className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-2 font-semibold text-rose-700"
+                            >
+                              <UserX className="h-3.5 w-3.5" />
+                              No-Show
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Table */}
+                <div className="hidden overflow-x-auto md:block">
+                  <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
                   <thead className="bg-slate-50 text-slate-600">
                     <tr>
                       <th className="px-3 py-2.5 font-semibold">Token</th>
@@ -898,13 +1006,14 @@ export function ReceptionistDashboardPage() {
                     ))}
                   </tbody>
                 </table>
-              </div>
+                </div>
+              </>
             )}
           </section>
 
           {/* Appointments & Check-In Table */}
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="mb-4 flex items-center justify-between">
+            <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <h2 className="text-base font-bold text-slate-900">
                 Appointments &amp; Arrival Check-In ({appointments.length})
               </h2>
@@ -918,8 +1027,65 @@ export function ReceptionistDashboardPage() {
                 No appointments found for {queueDate}.
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
+              <>
+                {/* Mobile Appointment Cards */}
+                <div className="space-y-3 md:hidden">
+                  {appointments.map((appt) => {
+                    const isTodayAppt = appt.appointment_date === todayIso;
+                    const canCheckIn =
+                      isTodayAppt &&
+                      (appt.status === 'BOOKED' || appt.status === 'CONFIRMED') &&
+                      !appt.arrived_at;
+                    return (
+                      <div
+                        key={appt.appointment_id}
+                        className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs space-y-2"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <p className="font-semibold text-slate-900">{appt.patient_name}</p>
+                            <p className="text-slate-600">
+                              {appt.doctor_name} • {appt.slot_time || 'WALK_IN'}
+                            </p>
+                            <p className="font-mono text-slate-700">
+                              Token: {appt.token_code || '—'}
+                            </p>
+                          </div>
+                          <StatusBadge value={appt.status} />
+                        </div>
+                        {canCheckIn ? (
+                          <button
+                            type="button"
+                            disabled={Boolean(actionBusyKey)}
+                            onClick={() =>
+                              setPendingConfirm({
+                                type: 'check-in',
+                                targetId: appt.appointment_id,
+                                label: appt.patient_name,
+                                title: `Confirm OPD check-in for ${appt.patient_name}?`,
+                                description: `Doctor: ${appt.doctor_name} • Date: ${appt.appointment_date} • Slot: ${appt.slot_time}`,
+                              })
+                            }
+                            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                          >
+                            <UserCheck className="h-3.5 w-3.5" />
+                            Check In
+                          </button>
+                        ) : !isTodayAppt &&
+                          (appt.status === 'BOOKED' || appt.status === 'CONFIRMED') &&
+                          !appt.arrived_at ? (
+                          <p className="text-[11px] font-medium text-amber-700">
+                            Check-in opens on {appt.appointment_date}
+                          </p>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Desktop Table */}
+                <div className="hidden overflow-x-auto md:block">
+                  <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
                   <thead className="bg-slate-50 text-slate-600">
                     <tr>
                       <th className="px-3 py-2.5 font-semibold">Patient</th>
@@ -1006,7 +1172,8 @@ export function ReceptionistDashboardPage() {
                     })}
                   </tbody>
                 </table>
-              </div>
+                </div>
+              </>
             )}
           </section>
         </div>
@@ -1340,7 +1507,7 @@ export function ReceptionistDashboardPage() {
                   No open shift slots configured for this doctor on {walkInDate} (doctor may be on leave or off-shift).
                 </p>
               ) : (
-                <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {walkInSlots.map((slot) => {
                     const active = selectedSlotTime === slot.slot_time;
                     return (
@@ -1411,13 +1578,13 @@ export function ReceptionistDashboardPage() {
         <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="text-base font-bold text-slate-900">Patient Directory &amp; History</h2>
-            <form onSubmit={handlePatientLookup} className="flex gap-2">
+            <form onSubmit={handlePatientLookup} className="flex flex-col gap-2 sm:flex-row">
               <input
                 type="text"
                 value={patientSearchQuery}
                 onChange={(e) => setPatientSearchQuery(e.target.value)}
                 placeholder="Search by name, phone, or email..."
-                className="rounded-xl border border-slate-300 px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:w-64"
               />
               <button
                 type="submit"

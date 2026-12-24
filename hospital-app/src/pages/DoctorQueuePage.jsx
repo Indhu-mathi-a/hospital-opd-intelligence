@@ -436,71 +436,129 @@ export function DoctorQueuePage() {
                 No waiting patients in queue for {queueDate}.
               </p>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
-                  <thead className="bg-slate-50 text-slate-600">
-                    <tr>
-                      <th className="px-3 py-2.5 font-semibold">Pos</th>
-                      <th className="px-3 py-2.5 font-semibold">Token</th>
-                      <th className="px-3 py-2.5 font-semibold">Patient</th>
-                      <th className="px-3 py-2.5 font-semibold">Slot / Type</th>
-                      <th className="px-3 py-2.5 font-semibold">Est. Wait</th>
-                      <th className="px-3 py-2.5 text-right font-semibold">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {waitingOnly.map((item) => (
-                      <tr key={item.token_id}>
-                        <td className="px-3 py-2.5 font-semibold">#{item.queue_position}</td>
-                        <td className="px-3 py-2.5 font-mono font-bold text-slate-900">
-                          {item.token_code}
-                        </td>
-                        <td className="px-3 py-2.5 font-medium text-slate-900">{item.patient_name}</td>
-                        <td className="px-3 py-2.5 text-slate-600">
+              <>
+                {/* Mobile Cards */}
+                <div className="space-y-3 md:hidden">
+                  {waitingOnly.map((item) => (
+                    <div
+                      key={item.token_id}
+                      className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs space-y-2"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono font-bold text-slate-900">
+                          #{item.queue_position} • {item.token_code}
+                        </span>
+                        <span className="text-slate-600">~{item.estimated_wait_minutes} min</span>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-slate-900">{item.patient_name}</p>
+                        <p className="text-slate-600">
                           {item.slot_time} • {item.booking_type}
-                        </td>
-                        <td className="px-3 py-2.5 text-slate-600">
-                          ~{item.estimated_wait_minutes} min
-                        </td>
-                        <td className="px-3 py-2.5 text-right">
-                          <div className="flex justify-end gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setPendingConfirm({
-                                  type: 'skip',
-                                  targetId: item.token_id,
-                                  title: `Skip token ${item.token_code}?`,
-                                  description: 'Moves patient to skipped list.',
-                                })
-                              }
-                              className="inline-flex items-center gap-1 rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-1 font-semibold text-orange-800"
-                            >
-                              <SkipForward className="h-3 w-3" />
-                              Skip
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setPendingConfirm({
-                                  type: 'no-show',
-                                  targetId: item.token_id,
-                                  title: `Mark ${item.token_code} as NO-SHOW?`,
-                                  description: 'Marks token and appointment as NO_SHOW.',
-                                })
-                              }
-                              className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 font-semibold text-rose-700"
-                            >
-                              <UserX className="h-3 w-3" />
-                              No-Show
-                            </button>
-                          </div>
-                        </td>
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPendingConfirm({
+                              type: 'skip',
+                              targetId: item.token_id,
+                              title: `Skip token ${item.token_code}?`,
+                              description: 'Moves patient to skipped list.',
+                            })
+                          }
+                          className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-2 font-semibold text-orange-800"
+                        >
+                          <SkipForward className="h-3.5 w-3.5" />
+                          Skip
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPendingConfirm({
+                              type: 'no-show',
+                              targetId: item.token_id,
+                              title: `Mark ${item.token_code} as NO-SHOW?`,
+                              description: 'Marks token and appointment as NO_SHOW.',
+                            })
+                          }
+                          className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-2 font-semibold text-rose-700"
+                        >
+                          <UserX className="h-3.5 w-3.5" />
+                          No-Show
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Table */}
+                <div className="hidden overflow-x-auto md:block">
+                  <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
+                    <thead className="bg-slate-50 text-slate-600">
+                      <tr>
+                        <th className="px-3 py-2.5 font-semibold">Pos</th>
+                        <th className="px-3 py-2.5 font-semibold">Token</th>
+                        <th className="px-3 py-2.5 font-semibold">Patient</th>
+                        <th className="px-3 py-2.5 font-semibold">Slot / Type</th>
+                        <th className="px-3 py-2.5 font-semibold">Est. Wait</th>
+                        <th className="px-3 py-2.5 text-right font-semibold">Actions</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {waitingOnly.map((item) => (
+                        <tr key={item.token_id}>
+                          <td className="px-3 py-2.5 font-semibold">#{item.queue_position}</td>
+                          <td className="px-3 py-2.5 font-mono font-bold text-slate-900">
+                            {item.token_code}
+                          </td>
+                          <td className="px-3 py-2.5 font-medium text-slate-900">{item.patient_name}</td>
+                          <td className="px-3 py-2.5 text-slate-600">
+                            {item.slot_time} • {item.booking_type}
+                          </td>
+                          <td className="px-3 py-2.5 text-slate-600">
+                            ~{item.estimated_wait_minutes} min
+                          </td>
+                          <td className="px-3 py-2.5 text-right">
+                            <div className="flex justify-end gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setPendingConfirm({
+                                    type: 'skip',
+                                    targetId: item.token_id,
+                                    title: `Skip token ${item.token_code}?`,
+                                    description: 'Moves patient to skipped list.',
+                                  })
+                                }
+                                className="inline-flex items-center gap-1 rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-1 font-semibold text-orange-800"
+                              >
+                                <SkipForward className="h-3 w-3" />
+                                Skip
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setPendingConfirm({
+                                    type: 'no-show',
+                                    targetId: item.token_id,
+                                    title: `Mark ${item.token_code} as NO-SHOW?`,
+                                    description: 'Marks token and appointment as NO_SHOW.',
+                                  })
+                                }
+                                className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 font-semibold text-rose-700"
+                              >
+                                <UserX className="h-3 w-3" />
+                                No-Show
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </section>
 
@@ -570,40 +628,66 @@ export function DoctorQueuePage() {
                 No completed or closed tokens yet for {queueDate}.
               </p>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
-                  <thead className="bg-slate-50 text-slate-600">
-                    <tr>
-                      <th className="px-3 py-2 font-semibold">Token</th>
-                      <th className="px-3 py-2 font-semibold">Patient</th>
-                      <th className="px-3 py-2 font-semibold">Slot</th>
-                      <th className="px-3 py-2 font-semibold">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {closedItems.map((item) => (
-                      <tr key={item.token_id}>
-                        <td className="px-3 py-2 font-mono font-semibold text-slate-900">
-                          {item.token_code}
-                        </td>
-                        <td className="px-3 py-2 text-slate-800">{item.patient_name}</td>
-                        <td className="px-3 py-2 text-slate-600">{item.slot_time || 'WALK_IN'}</td>
-                        <td className="px-3 py-2">
-                          <span
-                            className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                              item.status === 'COMPLETED'
-                                ? 'bg-emerald-50 text-emerald-700'
-                                : 'bg-rose-50 text-rose-700'
-                            }`}
-                          >
-                            {item.status}
-                          </span>
-                        </td>
+              <>
+                <div className="space-y-2 md:hidden">
+                  {closedItems.map((item) => (
+                    <div
+                      key={item.token_id}
+                      className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs"
+                    >
+                      <div>
+                        <p className="font-mono font-semibold text-slate-900">{item.token_code}</p>
+                        <p className="text-slate-700">
+                          {item.patient_name} • {item.slot_time || 'WALK_IN'}
+                        </p>
+                      </div>
+                      <span
+                        className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                          item.status === 'COMPLETED'
+                            ? 'bg-emerald-50 text-emerald-700'
+                            : 'bg-rose-50 text-rose-700'
+                        }`}
+                      >
+                        {item.status}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <div className="hidden overflow-x-auto md:block">
+                  <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
+                    <thead className="bg-slate-50 text-slate-600">
+                      <tr>
+                        <th className="px-3 py-2 font-semibold">Token</th>
+                        <th className="px-3 py-2 font-semibold">Patient</th>
+                        <th className="px-3 py-2 font-semibold">Slot</th>
+                        <th className="px-3 py-2 font-semibold">Status</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {closedItems.map((item) => (
+                        <tr key={item.token_id}>
+                          <td className="px-3 py-2 font-mono font-semibold text-slate-900">
+                            {item.token_code}
+                          </td>
+                          <td className="px-3 py-2 text-slate-800">{item.patient_name}</td>
+                          <td className="px-3 py-2 text-slate-600">{item.slot_time || 'WALK_IN'}</td>
+                          <td className="px-3 py-2">
+                            <span
+                              className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                                item.status === 'COMPLETED'
+                                  ? 'bg-emerald-50 text-emerald-700'
+                                  : 'bg-rose-50 text-rose-700'
+                              }`}
+                            >
+                              {item.status}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </section>
         </>

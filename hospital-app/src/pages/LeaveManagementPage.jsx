@@ -298,7 +298,7 @@ export function LeaveManagementPage() {
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label htmlFor="leave-start" className="block text-xs font-medium text-slate-700">
                     Start Date *
@@ -327,7 +327,7 @@ export function LeaveManagementPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label htmlFor="leave-stime" className="block text-xs font-medium text-slate-700">
                     From Time
