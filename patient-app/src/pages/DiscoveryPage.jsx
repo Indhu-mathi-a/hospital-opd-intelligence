@@ -18,7 +18,8 @@ import { discoveryService } from '../services/discoveryService';
 export function DiscoveryPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedDepartmentId = searchParams.get('department') || '';
-  const [searchTerm, setSearchTerm] = useState('');
+  const initialQuery = searchParams.get('q') || '';
+  const [searchTerm, setSearchTerm] = useState(initialQuery);
 
   const departmentsState = useAsyncState([]);
   const doctorsState = useAsyncState([]);
@@ -99,7 +100,7 @@ export function DiscoveryPage() {
           <div className="space-y-1">
             <Link
               to="/dashboard"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:text-teal-800"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Patient Dashboard
@@ -131,14 +132,14 @@ export function DiscoveryPage() {
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-            <Building2 className="h-4 w-4 text-teal-600" />
+            <Building2 className="h-4 w-4 text-blue-600" />
             Active OPD Departments
           </h2>
           {selectedDepartmentId && (
             <button
               type="button"
               onClick={() => handleSelectDepartment('')}
-              className="self-start text-xs font-semibold text-teal-700 hover:text-teal-800 sm:self-auto"
+              className="self-start text-xs font-semibold text-blue-700 hover:text-blue-800 sm:self-auto"
             >
               Show All Departments
             </button>
@@ -163,7 +164,7 @@ export function DiscoveryPage() {
               onClick={() => handleSelectDepartment('')}
               className={`rounded-xl border p-4 text-left transition-colors ${
                 !selectedDepartmentId
-                  ? 'border-teal-600 bg-teal-50/70 ring-1 ring-teal-600'
+                  ? 'border-blue-600 bg-blue-50/70 ring-1 ring-blue-600'
                   : 'border-slate-200 bg-slate-50 hover:bg-slate-100'
               }`}
             >
@@ -183,7 +184,7 @@ export function DiscoveryPage() {
                   onClick={() => handleSelectDepartment(dept.department_id)}
                   className={`rounded-xl border p-4 text-left transition-colors ${
                     isSelected
-                      ? 'border-teal-600 bg-teal-50/70 ring-1 ring-teal-600'
+                      ? 'border-blue-600 bg-blue-50/70 ring-1 ring-blue-600'
                       : 'border-slate-200 bg-white hover:bg-slate-50'
                   }`}
                 >
@@ -202,7 +203,7 @@ export function DiscoveryPage() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-              <Stethoscope className="h-4 w-4 text-teal-600" />
+              <Stethoscope className="h-4 w-4 text-blue-600" />
               {selectedDept ? `${selectedDept.name} Doctors` : 'Active OPD Doctors'}
             </h2>
             <p className="mt-0.5 text-xs text-slate-500">
@@ -217,7 +218,7 @@ export function DiscoveryPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Filter by name or specialty..."
-              className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+              className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
             />
           </div>
         </div>
@@ -255,12 +256,12 @@ export function DiscoveryPage() {
                 <Link
                   key={doc.doctor_id}
                   to={`/doctors/${doc.doctor_id}`}
-                  className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition-all hover:border-teal-300 hover:bg-white hover:shadow-sm"
+                  className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition-all hover:border-blue-300 hover:bg-white hover:shadow-sm"
                 >
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h3 className="text-base font-semibold text-slate-900 group-hover:text-teal-700">
+                        <h3 className="text-base font-semibold text-slate-900 group-hover:text-blue-700">
                           {doc.full_name}
                         </h3>
                         <p className="text-xs font-medium text-slate-600">{doc.specialization}</p>
@@ -282,7 +283,7 @@ export function DiscoveryPage() {
                     </div>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-end text-xs font-semibold text-teal-700">
+                  <div className="mt-4 flex items-center justify-end text-xs font-semibold text-blue-700">
                     View Doctor Details
                     <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </div>

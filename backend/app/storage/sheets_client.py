@@ -85,8 +85,8 @@ class GoogleSheetsClient(BaseSheetRepository):
         self,
         settings: Settings,
         max_retries: int = 3,
-        http_timeout: int = 15,
-        read_cache_ttl: float = 4.0,
+        http_timeout: int = 8,
+        read_cache_ttl: float = 10.0,
     ) -> None:
         self.settings = settings
         self.max_retries = max_retries
@@ -160,6 +160,13 @@ class GoogleSheetsClient(BaseSheetRepository):
             self._thread_local.service = service
         return service
 
+    def _reset_thread_service(self) -> None:
+        if self._service is None and hasattr(self._thread_local, "service"):
+            try:
+                del self._thread_local.service
+            except AttributeError:
+                pass
+
     def _execute_with_retry(self, fn: Callable[[], T]) -> T:
         delay = 0.6
         for attempt in range(1, self.max_retries + 1):
@@ -177,6 +184,8 @@ class GoogleSheetsClient(BaseSheetRepository):
                 raise
             except Exception as exc:
                 if attempt < self.max_retries:
+                    logger.warning("Transient Google Sheets transport error (%s), resetting socket & retrying...", exc)
+                    self._reset_thread_service()
                     time.sleep(delay)
                     delay *= 2
                     continue
@@ -190,10 +199,9 @@ class GoogleSheetsClient(BaseSheetRepository):
 
     def ensure_worksheets_exist(self) -> List[str]:
         with concurrency_manager.acquire("sheets:schema"):
-            service = self._get_service()
             spreadsheet_id = self.settings.google_spreadsheet_id
             meta = self._execute_with_retry(
-                lambda: service.spreadsheets().get(spreadsheetId=spreadsheet_id).execute()
+                lambda: self._get_service().spreadsheets().get(spreadsheetId=spreadsheet_id).execute()
             )
             existing_titles = {
                 sheet["properties"]["title"] for sheet in meta.get("sheets", [])
@@ -204,7 +212,8 @@ class GoogleSheetsClient(BaseSheetRepository):
             if missing:
                 requests = [{"addSheet": {"properties": {"title": title}}} for title in missing]
                 self._execute_with_retry(
-                    lambda: service.spreadsheets()
+                    lambda: self._get_service()
+                    .spreadsheets()
                     .batchUpdate(spreadsheetId=spreadsheet_id, body={"requests": requests})
                     .execute()
                 )
@@ -213,7 +222,8 @@ class GoogleSheetsClient(BaseSheetRepository):
             for title, headers in WORKSHEET_SCHEMAS.items():
                 range_name = f"{title}!A1:{_col_index_to_letter(len(headers))}1"
                 existing_header_resp = self._execute_with_retry(
-                    lambda r=range_name: service.spreadsheets()
+                    lambda r=range_name: self._get_service()
+                    .spreadsheets()
                     .values()
                     .get(spreadsheetId=spreadsheet_id, range=r)
                     .execute()
@@ -227,7 +237,8 @@ class GoogleSheetsClient(BaseSheetRepository):
                         )
                 if not existing_values or existing_values[0] != headers:
                     self._execute_with_retry(
-                        lambda r=range_name, h=headers: service.spreadsheets()
+                        lambda r=range_name, h=headers: self._get_service()
+                        .spreadsheets()
                         .values()
                         .update(
                             spreadsheetId=spreadsheet_id,
@@ -251,11 +262,11 @@ class GoogleSheetsClient(BaseSheetRepository):
             if cached is not None:
                 return cached
 
-            service = self._get_service()
             end_col = _col_index_to_letter(len(headers))
             range_name = f"{sheet_name}!A:{end_col}"
             resp = self._execute_with_retry(
-                lambda: service.spreadsheets()
+                lambda: self._get_service()
+                .spreadsheets()
                 .values()
                 .get(spreadsheetId=self.settings.google_spreadsheet_id, range=range_name)
                 .execute()
@@ -282,12 +293,12 @@ class GoogleSheetsClient(BaseSheetRepository):
     def append_row(self, sheet_name: str, row_data: Dict[str, Any]) -> Dict[str, str]:
         headers = self._validate_sheet_name(sheet_name)
         with concurrency_manager.acquire(f"sheet:{sheet_name}"):
-            service = self._get_service()
             ordered_row = [_normalize_cell(row_data.get(col, "")) for col in headers]
             end_col = _col_index_to_letter(len(headers))
             range_name = f"{sheet_name}!A:{end_col}"
             self._execute_with_retry(
-                lambda: service.spreadsheets()
+                lambda: self._get_service()
+                .spreadsheets()
                 .values()
                 .append(
                     spreadsheetId=self.settings.google_spreadsheet_id,
@@ -313,11 +324,11 @@ class GoogleSheetsClient(BaseSheetRepository):
             raise SheetsStorageError(f"Column '{key_column}' not in worksheet '{sheet_name}'.")
 
         with concurrency_manager.acquire(f"sheet:{sheet_name}"):
-            service = self._get_service()
             end_col = _col_index_to_letter(len(headers))
             range_name = f"{sheet_name}!A:{end_col}"
             resp = self._execute_with_retry(
-                lambda: service.spreadsheets()
+                lambda: self._get_service()
+                .spreadsheets()
                 .values()
                 .get(spreadsheetId=self.settings.google_spreadsheet_id, range=range_name)
                 .execute()
@@ -351,7 +362,8 @@ class GoogleSheetsClient(BaseSheetRepository):
             updated_row = [_normalize_cell(current_record.get(col, "")) for col in headers]
             update_range = f"{sheet_name}!A{target_row_number}:{end_col}{target_row_number}"
             self._execute_with_retry(
-                lambda: service.spreadsheets()
+                lambda: self._get_service()
+                .spreadsheets()
                 .values()
                 .update(
                     spreadsheetId=self.settings.google_spreadsheet_id,

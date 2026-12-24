@@ -67,7 +67,7 @@ export function DoctorDetailPage() {
         <div className="flex flex-wrap items-center gap-4">
           <Link
             to="/discover"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:text-teal-800"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Directory
@@ -109,7 +109,7 @@ export function DoctorDetailPage() {
           </p>
           <Link
             to="/discover"
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-700"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Return to Departments &amp; Doctors
@@ -122,7 +122,7 @@ export function DoctorDetailPage() {
           <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-700">
                   <Stethoscope className="h-4 w-4" />
                   Doctor Profile
                 </div>
@@ -135,7 +135,7 @@ export function DoctorDetailPage() {
                 <AvailabilityBadge status={doctor.availability_status} />
                 <Link
                   to={`/book/${doctor.doctor_id}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-teal-700"
+                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700"
                 >
                   <CalendarPlus className="h-3.5 w-3.5" />
                   Book Appointment
@@ -147,7 +147,7 @@ export function DoctorDetailPage() {
               <div>
                 <dt className="text-xs font-medium text-slate-500">Department</dt>
                 <dd className="mt-1 flex items-center gap-1.5 font-semibold text-slate-900">
-                  <Building2 className="h-4 w-4 text-teal-600" />
+                  <Building2 className="h-4 w-4 text-blue-600" />
                   {department ? department.name : doctor.department_id}
                 </dd>
                 {department?.description && (
@@ -158,7 +158,7 @@ export function DoctorDetailPage() {
               <div>
                 <dt className="text-xs font-medium text-slate-500">Consultation Duration</dt>
                 <dd className="mt-1 flex items-center gap-1.5 font-semibold text-slate-900">
-                  <Clock className="h-4 w-4 text-teal-600" />
+                  <Clock className="h-4 w-4 text-blue-600" />
                   {doctor.consultation_duration_min} minutes
                 </dd>
               </div>
@@ -174,7 +174,7 @@ export function DoctorDetailPage() {
 
           <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-              <Clock className="h-4 w-4 text-teal-600" />
+              <Clock className="h-4 w-4 text-blue-600" />
               Published OPD Schedule &amp; Availability
             </h2>
 

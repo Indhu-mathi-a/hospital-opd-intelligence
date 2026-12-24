@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import {
+  BarChart3,
   Building2,
   CalendarClock,
   CalendarOff,
@@ -38,7 +39,7 @@ export function AppShell() {
   if (isAuthenticated && user?.role === 'ADMIN') {
     navItems = [
       { to: '/', label: 'Overview', icon: Home },
-      { to: '/admin', label: 'Reports & Config', icon: LayoutDashboard },
+      { to: '/admin', label: 'Operational Reports', icon: BarChart3 },
       { to: '/reception/desk', label: 'Reception Desk', icon: ClipboardCheck },
       { to: '/doctor/queue', label: 'Doctor Queue', icon: Stethoscope },
       { to: '/admin/departments', label: 'Departments', icon: Building2 },
@@ -71,18 +72,18 @@ export function AppShell() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div className="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900">
+      <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link to="/" className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
               <Building2 className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold tracking-tight text-slate-900">
+              <p className="truncate text-sm font-bold tracking-tight text-slate-900">
                 Hospital OPD Intelligence
               </p>
-              <p className="truncate text-xs font-medium text-indigo-700">
+              <p className="truncate text-[11px] font-semibold text-blue-700">
                 Hospital Management Portal
               </p>
             </div>
@@ -98,7 +99,7 @@ export function AppShell() {
                   className={({ isActive }) =>
                     `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-indigo-50 text-indigo-700'
+                        ? 'bg-blue-50 text-blue-700'
                         : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                     }`
                   }
@@ -118,10 +119,10 @@ export function AppShell() {
               </span>
             ) : isAuthenticated && user ? (
               <div className="hidden items-center gap-2 sm:flex">
-                <span className="inline-flex max-w-[280px] items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-800">
-                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
+                <span className="inline-flex max-w-[280px] items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800">
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-blue-600" />
                   <span className="truncate">{user.full_name}</span>
-                  <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
+                  <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-blue-700">
                     {formatRoleLabel(user.role)}
                   </span>
                 </span>
@@ -141,7 +142,7 @@ export function AppShell() {
                 </span>
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-blue-700"
                 >
                   <LogIn className="h-3.5 w-3.5" />
                   Sign in
@@ -171,7 +172,7 @@ export function AppShell() {
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
                     `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
-                      isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100'
+                      isActive ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-100'
                     }`
                   }
                 >
@@ -183,7 +184,7 @@ export function AppShell() {
                 <div className="mt-2 border-t border-slate-100 pt-2">
                   <div className="flex items-center justify-between px-3 py-1.5 text-xs text-slate-700">
                     <span className="truncate font-semibold">{user.full_name}</span>
-                    <span className="shrink-0 rounded-full bg-indigo-50 px-2 py-0.5 font-semibold text-indigo-700">
+                    <span className="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 font-semibold text-blue-700">
                       {formatRoleLabel(user.role)}
                     </span>
                   </div>
@@ -204,7 +205,7 @@ export function AppShell() {
                   <Link
                     to="/login"
                     onClick={() => setMobileOpen(false)}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white"
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white"
                   >
                     <LogIn className="h-4 w-4" />
                     Staff Sign In
@@ -221,7 +222,7 @@ export function AppShell() {
           <aside className="hidden w-60 shrink-0 lg:block">
             <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
               <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Navigation
+                Staff Navigation
               </p>
               <nav className="flex flex-col gap-1">
                 {navItems.map(({ to, label, icon: Icon }) => (
@@ -232,7 +233,7 @@ export function AppShell() {
                     className={({ isActive }) =>
                       `inline-flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
                         isActive
-                          ? 'bg-indigo-50 text-indigo-700'
+                          ? 'bg-blue-50 text-blue-700'
                           : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                       }`
                     }
@@ -251,10 +252,89 @@ export function AppShell() {
         </main>
       </div>
 
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <span>Hospital OPD Intelligence — Hospital Management Portal</span>
-          <span>Role-based workspaces for Admin, Receptionist &amp; Doctor teams.</span>
+      <footer className="mt-8 bg-[#0c1b2a] text-slate-300">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="space-y-3 sm:col-span-2 lg:col-span-1">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-1.5 text-slate-900">
+                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-600 text-white">
+                  <Building2 className="h-3.5 w-3.5" />
+                </span>
+                <span className="text-xs font-bold tracking-tight">Hospital OPD Intelligence</span>
+              </div>
+              <p className="text-xs leading-relaxed text-slate-400">
+                Role-based hospital management platform for Admin, Receptionist, and Doctor OPD
+                operations.
+              </p>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-white">
+                OPD Operations
+              </p>
+              <ul className="mt-3 space-y-2 text-xs text-slate-400">
+                <li>
+                  <Link to="/reception/desk" className="hover:text-white">
+                    Reception Desk &amp; Check-In
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/doctor/queue" className="hover:text-white">
+                    Doctor Consultation Queue
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/admin/delays" className="hover:text-white">
+                    Doctor Delays
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-white">
+                Administration
+              </p>
+              <ul className="mt-3 space-y-2 text-xs text-slate-400">
+                <li>
+                  <Link to="/admin/departments" className="hover:text-white">
+                    Departments
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/admin/doctors" className="hover:text-white">
+                    Doctor Profiles
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/admin/shifts" className="hover:text-white">
+                    Shifts &amp; Leave Schedules
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/admin" className="hover:text-white">
+                    Operational Reports
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-white">
+                Security &amp; Audit
+              </p>
+              <ul className="mt-3 space-y-2 text-xs text-slate-400">
+                <li>Role-Based Access Control</li>
+                <li>Google Sheets Persistence</li>
+                <li>AuditLog Action Tracking</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col gap-2 border-t border-slate-800 pt-5 text-[11px] text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+            <span>Hospital OPD Intelligence — Hospital Management Portal</span>
+            <span>Staff accounts are provisioned &amp; governed by Hospital Admin.</span>
+          </div>
         </div>
       </footer>
     </div>

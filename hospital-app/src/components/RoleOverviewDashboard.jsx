@@ -76,8 +76,8 @@ function DashboardSkeleton() {
 
 function StatCard({ label, value, hint, icon: Icon, tone = 'indigo' }) {
   const toneStyles = {
-    indigo: 'bg-indigo-50 text-indigo-700',
-    teal: 'bg-teal-50 text-teal-700',
+    indigo: 'bg-blue-50 text-blue-700',
+    teal: 'bg-blue-50 text-blue-700',
     amber: 'bg-amber-50 text-amber-700',
     emerald: 'bg-emerald-50 text-emerald-700',
     sky: 'bg-sky-50 text-sky-700',
@@ -193,20 +193,20 @@ export function RoleOverviewDashboard() {
   return (
     <div className="space-y-6">
       {/* Welcome & Date Banner */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+      <section className="rounded-3xl border border-blue-100/80 bg-gradient-to-b from-[#eaf2ff] via-[#f5f9ff] to-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100/80 px-3 py-1 text-xs font-bold text-blue-800">
                 <Activity className="h-3.5 w-3.5" />
                 {roleMeta.badge}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+              <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-2xs">
                 <Calendar className="h-3.5 w-3.5 text-slate-500" />
                 {formatDisplayDate(data?.date || todayIso)}
               </span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
               Welcome, {user?.full_name || 'Staff Member'}
             </h1>
             <p className="max-w-2xl text-sm text-slate-600">{roleMeta.subtitle}</p>
@@ -214,7 +214,7 @@ export function RoleOverviewDashboard() {
 
           <div className="flex flex-wrap items-center gap-2.5">
             {data?.generated_at && (
-              <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+              <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600">
                 <Clock className="h-3.5 w-3.5 text-slate-400" />
                 Last updated: {formatTimeStamp(data.generated_at)}
               </span>
@@ -223,7 +223,7 @@ export function RoleOverviewDashboard() {
               type="button"
               onClick={() => loadOverview()}
               disabled={overviewState.loading}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-60"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${overviewState.loading ? 'animate-spin' : ''}`}
@@ -365,7 +365,7 @@ export function RoleOverviewDashboard() {
                     </div>
                     <Link
                       to="/admin/leaves"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
                     >
                       Review Schedules <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
@@ -414,50 +414,50 @@ export function RoleOverviewDashboard() {
                 <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
                   <Link
                     to="/admin/departments"
-                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-800 hover:border-indigo-300 hover:bg-indigo-50/50"
+                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-800 hover:border-blue-300 hover:bg-blue-50/50"
                   >
                     <span className="inline-flex items-center gap-2">
-                      <Building2 className="h-4 w-4 text-indigo-600" />
+                      <Building2 className="h-4 w-4 text-blue-600" />
                       Departments
                     </span>
                     <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
                   </Link>
                   <Link
                     to="/admin/doctors"
-                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-800 hover:border-indigo-300 hover:bg-indigo-50/50"
+                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-800 hover:border-blue-300 hover:bg-blue-50/50"
                   >
                     <span className="inline-flex items-center gap-2">
-                      <Stethoscope className="h-4 w-4 text-indigo-600" />
+                      <Stethoscope className="h-4 w-4 text-blue-600" />
                       Doctors
                     </span>
                     <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
                   </Link>
                   <Link
                     to="/admin/staff"
-                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-800 hover:border-indigo-300 hover:bg-indigo-50/50"
+                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-800 hover:border-blue-300 hover:bg-blue-50/50"
                   >
                     <span className="inline-flex items-center gap-2">
-                      <Users className="h-4 w-4 text-indigo-600" />
+                      <Users className="h-4 w-4 text-blue-600" />
                       Staff Accounts
                     </span>
                     <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
                   </Link>
                   <Link
                     to="/admin/shifts"
-                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-800 hover:border-indigo-300 hover:bg-indigo-50/50"
+                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-800 hover:border-blue-300 hover:bg-blue-50/50"
                   >
                     <span className="inline-flex items-center gap-2">
-                      <CalendarClock className="h-4 w-4 text-indigo-600" />
+                      <CalendarClock className="h-4 w-4 text-blue-600" />
                       Shifts &amp; Leaves
                     </span>
                     <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
                   </Link>
                   <Link
                     to="/admin"
-                    className="flex items-center justify-between rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-3 text-xs font-semibold text-indigo-800 hover:bg-indigo-100"
+                    className="flex items-center justify-between rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-3 text-xs font-semibold text-blue-800 hover:bg-blue-100"
                   >
                     <span className="inline-flex items-center gap-2">
-                      <BarChart3 className="h-4 w-4 text-indigo-700" />
+                      <BarChart3 className="h-4 w-4 text-blue-700" />
                       Operational Reports
                     </span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -476,7 +476,7 @@ export function RoleOverviewDashboard() {
                 <div className="space-y-2.5">
                   <Link
                     to="/reception/desk"
-                    className="flex items-center justify-between rounded-xl bg-teal-600 px-4 py-3 text-xs font-semibold text-white hover:bg-teal-700"
+                    className="flex items-center justify-between rounded-xl bg-blue-600 px-4 py-3 text-xs font-semibold text-white hover:bg-blue-700"
                   >
                     <span className="inline-flex items-center gap-2">
                       <ClipboardCheck className="h-4 w-4" />
@@ -486,7 +486,7 @@ export function RoleOverviewDashboard() {
                   </Link>
                   <Link
                     to="/reception/desk"
-                    className="flex items-center justify-between rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-xs font-semibold text-teal-900 hover:bg-teal-100"
+                    className="flex items-center justify-between rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-xs font-semibold text-blue-900 hover:bg-blue-100"
                   >
                     <span className="inline-flex items-center gap-2">
                       <UserPlus className="h-4 w-4" />
@@ -525,7 +525,7 @@ export function RoleOverviewDashboard() {
                       value={patientQuery}
                       onChange={(e) => setPatientQuery(e.target.value)}
                       placeholder="Enter patient name, phone, or email..."
-                      className="w-full rounded-xl border border-slate-300 py-2 pl-9 pr-3 text-xs text-slate-900 focus:border-teal-600 focus:outline-none"
+                      className="w-full rounded-xl border border-slate-300 py-2 pl-9 pr-3 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
                     />
                   </div>
                   <button
@@ -568,19 +568,19 @@ export function RoleOverviewDashboard() {
           {role === 'DOCTOR' && (
             <div className="grid gap-6 lg:grid-cols-3">
               {/* Current & Next Patient Cards */}
-              <section className="space-y-4 rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm">
+              <section className="space-y-4 rounded-2xl border border-blue-200 bg-white p-5 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-bold text-indigo-950">Current Consultation</h2>
+                  <h2 className="text-sm font-bold text-blue-950">Current Consultation</h2>
                   <Link
                     to="/doctor/queue"
-                    className="text-xs font-semibold text-indigo-700 hover:underline"
+                    className="text-xs font-semibold text-blue-700 hover:underline"
                   >
                     Open Queue
                   </Link>
                 </div>
                 {data.current_patient ? (
-                  <div className="rounded-xl border border-indigo-100 bg-indigo-50/60 p-4 text-xs">
-                    <p className="font-mono text-base font-bold text-indigo-950">
+                  <div className="rounded-xl border border-blue-100 bg-blue-50/60 p-4 text-xs">
+                    <p className="font-mono text-base font-bold text-blue-950">
                       {data.current_patient.token_code}
                     </p>
                     <p className="mt-1 text-sm font-semibold text-slate-900">
@@ -643,7 +643,7 @@ export function RoleOverviewDashboard() {
                     </Link>
                     <Link
                       to="/doctor/queue"
-                      className="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                      className="rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
                     >
                       Manage My Queue
                     </Link>
@@ -692,7 +692,7 @@ export function RoleOverviewDashboard() {
                               <CalendarOff className="h-3 w-3" /> Leave
                             </span>
                           ) : (
-                            <span className="text-indigo-700">
+                            <span className="text-blue-700">
                               {shift.start_time}–{shift.end_time}
                             </span>
                           )}
@@ -722,7 +722,7 @@ export function RoleOverviewDashboard() {
                 </h2>
                 <Link
                   to={role === 'DOCTOR' ? '/doctor/queue' : '/reception/desk'}
-                  className="text-xs font-semibold text-indigo-700 hover:underline"
+                  className="text-xs font-semibold text-blue-700 hover:underline"
                 >
                   View all
                 </Link>
@@ -761,7 +761,7 @@ export function RoleOverviewDashboard() {
                 </h2>
                 <Link
                   to={role === 'DOCTOR' ? '/doctor/queue' : '/reception/desk'}
-                  className="text-xs font-semibold text-indigo-700 hover:underline"
+                  className="text-xs font-semibold text-blue-700 hover:underline"
                 >
                   Open queue
                 </Link>

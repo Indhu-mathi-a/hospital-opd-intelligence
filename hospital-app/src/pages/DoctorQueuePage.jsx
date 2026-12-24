@@ -165,7 +165,7 @@ export function DoctorQueuePage() {
                   Admin Home
                 </Link>
               )}
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
                 <Stethoscope className="h-3.5 w-3.5" />
                 Doctor Consultation Queue
               </span>
@@ -314,8 +314,8 @@ export function DoctorQueuePage() {
         <>
           {/* Current In-Consultation + Called Spotlight */}
           <div className="grid gap-4 lg:grid-cols-2">
-            <section className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm">
-              <h2 className="text-sm font-bold text-indigo-900">Currently In Consultation</h2>
+            <section className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm">
+              <h2 className="text-sm font-bold text-blue-900">Currently In Consultation</h2>
               {queueData?.current_token ? (
                 <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
@@ -372,7 +372,7 @@ export function DoctorQueuePage() {
                           description: 'Moves token from CALLED to IN_CONSULTATION.',
                         })
                       }
-                      className="inline-flex items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                      className="inline-flex items-center gap-1 rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
                     >
                       <Play className="h-3.5 w-3.5" />
                       Start

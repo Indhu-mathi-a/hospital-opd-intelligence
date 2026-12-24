@@ -185,6 +185,14 @@ export function BookAppointmentPage() {
       });
   }, [shiftsState.data]);
 
+  useEffect(() => {
+    if (!selectedDoctorId || selectedDate || supportedDates.length === 0) return;
+    const firstOpenDay = supportedDates.find((d) => !d.fullDayLeaveReason);
+    if (firstOpenDay) {
+      setSelectedDate(firstOpenDay.date);
+    }
+  }, [selectedDoctorId, selectedDate, supportedDates]);
+
   const loadSlots = useCallback(
     (docId, dateStr, signal) => {
       if (!docId || !dateStr) {
@@ -316,7 +324,7 @@ export function BookAppointmentPage() {
             </div>
             <div>
               <dt className="text-xs font-medium text-slate-500">OPD Token Number</dt>
-              <dd className="mt-0.5 inline-flex items-center gap-1.5 font-mono font-bold text-teal-700">
+              <dd className="mt-0.5 inline-flex items-center gap-1.5 font-mono font-bold text-blue-700">
                 <Ticket className="h-4 w-4" />
                 {bookingResult.token_code || bookingResult.token_id}
               </dd>
@@ -374,7 +382,7 @@ export function BookAppointmentPage() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/dashboard"
-              className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
             >
               View in Patient Dashboard
             </Link>
@@ -400,7 +408,7 @@ export function BookAppointmentPage() {
           <div className="space-y-1">
             <Link
               to="/dashboard"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:text-teal-800"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Patient Dashboard
@@ -456,7 +464,7 @@ export function BookAppointmentPage() {
             {/* Step 1: Department & Doctor Selection */}
             <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
               <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-                <Stethoscope className="h-4 w-4 text-teal-600" />
+                <Stethoscope className="h-4 w-4 text-blue-600" />
                 1. Department &amp; Doctor Selection
               </h2>
 
@@ -469,7 +477,7 @@ export function BookAppointmentPage() {
                     id="book-dept"
                     value={selectedDepartmentId}
                     onChange={(e) => handleDepartmentChange(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                   >
                     <option value="">All Active Departments</option>
                     {departments.map((dept) => (
@@ -489,7 +497,7 @@ export function BookAppointmentPage() {
                     value={selectedDoctorId}
                     onChange={(e) => handleDoctorChange(e.target.value)}
                     required
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                   >
                     <option value="">Select a doctor...</option>
                     {visibleDoctors.map((doc) => (
@@ -505,11 +513,11 @@ export function BookAppointmentPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs">
                   <div className="flex flex-wrap items-center gap-3 text-slate-700">
                     <span className="inline-flex items-center gap-1 font-medium">
-                      <Building2 className="h-3.5 w-3.5 text-teal-600" />
+                      <Building2 className="h-3.5 w-3.5 text-blue-600" />
                       {selectedDepartment?.name || selectedDoctor.department_id}
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5 text-teal-600" />
+                      <Clock className="h-3.5 w-3.5 text-blue-600" />
                       {selectedDoctor.consultation_duration_min} min slot
                     </span>
                   </div>
@@ -521,7 +529,7 @@ export function BookAppointmentPage() {
             {/* Step 2: Date Selection */}
             <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
               <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-                <Calendar className="h-4 w-4 text-teal-600" />
+                <Calendar className="h-4 w-4 text-blue-600" />
                 2. Appointment Date
               </h2>
 
@@ -564,7 +572,7 @@ export function BookAppointmentPage() {
                                 isFullLeave
                                   ? 'cursor-not-allowed border-rose-200 bg-rose-50 text-rose-400 line-through'
                                   : isSelected
-                                  ? 'border-teal-600 bg-teal-600 text-white'
+                                  ? 'border-blue-600 bg-blue-600 text-white'
                                   : 'border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100'
                               }`}
                             >
@@ -590,7 +598,7 @@ export function BookAppointmentPage() {
                       min={todayIso}
                       value={selectedDate}
                       onChange={(e) => setSelectedDate(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                      className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                     />
                   </div>
                 </div>
@@ -601,15 +609,20 @@ export function BookAppointmentPage() {
             <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-                  <Clock className="h-4 w-4 text-teal-600" />
+                  <Clock className="h-4 w-4 text-blue-600" />
                   3. Available Time Slots
                 </h2>
-                {selectedDoctorId && selectedDate && (
+                {selectedDoctorId && (
                   <button
                     type="button"
-                    onClick={() => loadSlots(selectedDoctorId, selectedDate)}
-                    disabled={slotsState.loading}
-                    className="text-xs font-semibold text-teal-700 hover:text-teal-800"
+                    onClick={() => {
+                      loadDoctorShifts(selectedDoctorId);
+                      if (selectedDate) {
+                        loadSlots(selectedDoctorId, selectedDate);
+                      }
+                    }}
+                    disabled={slotsState.loading || shiftsState.loading}
+                    className="text-xs font-semibold text-blue-700 hover:text-blue-800"
                   >
                     Refresh Slots
                   </button>
@@ -665,8 +678,8 @@ export function BookAppointmentPage() {
                             !slot.available
                               ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 line-through'
                               : isChosen
-                              ? 'border-teal-600 bg-teal-600 text-white shadow-sm'
-                              : 'border-teal-200 bg-teal-50/50 text-teal-800 hover:bg-teal-100'
+                              ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
+                              : 'border-blue-200 bg-blue-50/50 text-blue-800 hover:bg-blue-100'
                           }`}
                         >
                           {slot.slot_time}
@@ -717,7 +730,7 @@ export function BookAppointmentPage() {
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                   placeholder="Brief reason for visit..."
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
 
@@ -726,7 +739,7 @@ export function BookAppointmentPage() {
               <button
                 type="submit"
                 disabled={submitting || !selectedDoctor || !selectedDate || !selectedSlot}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {submitting ? (
                   <>

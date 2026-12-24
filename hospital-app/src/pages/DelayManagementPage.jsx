@@ -157,7 +157,7 @@ export function DelayManagementPage() {
           <div className="space-y-1">
             <Link
               to={backPath}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:text-indigo-800"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to {user?.role === 'ADMIN' ? 'Admin Dashboard' : 'Workspace'}
@@ -198,7 +198,7 @@ export function DelayManagementPage() {
         {/* Left: Report / Resolve Delay */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm self-start">
           <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-            <Clock className="h-4 w-4 text-indigo-600" />
+            <Clock className="h-4 w-4 text-blue-600" />
             Report or Resolve Delay
           </h2>
 
@@ -277,7 +277,7 @@ export function DelayManagementPage() {
             <button
               type="submit"
               disabled={submitting || !doctorId}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
             >
               {submitting ? (
                 <>

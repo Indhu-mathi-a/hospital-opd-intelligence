@@ -199,7 +199,7 @@ export function LeaveManagementPage() {
           <div className="space-y-1">
             <Link
               to="/admin"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:text-indigo-800"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Admin Dashboard
@@ -262,7 +262,7 @@ export function LeaveManagementPage() {
         {/* Left: Record Leave Form */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm self-start">
           <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-            <Plus className="h-4 w-4 text-indigo-600" />
+            <Plus className="h-4 w-4 text-blue-600" />
             Record Doctor Leave
           </h2>
 
@@ -389,7 +389,7 @@ export function LeaveManagementPage() {
               <button
                 type="submit"
                 disabled={submitting || !doctorId}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
               >
                 {submitting ? (
                   <>
@@ -459,7 +459,7 @@ export function LeaveManagementPage() {
           <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-                <CalendarOff className="h-4 w-4 text-indigo-600" />
+                <CalendarOff className="h-4 w-4 text-blue-600" />
                 Leave History ({leaveRecords.length})
               </h2>
               <div className="flex gap-2">
@@ -470,7 +470,7 @@ export function LeaveManagementPage() {
                     onClick={() => setStatusFilter(tab)}
                     className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
                       statusFilter === tab
-                        ? 'bg-indigo-600 text-white'
+                        ? 'bg-blue-600 text-white'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >

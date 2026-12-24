@@ -5,7 +5,7 @@ export function getPatientStatusBadge(appointmentStatus, tokenStatus = '') {
   if (appt === 'IN_CONSULTATION' || tok === 'IN_CONSULTATION') {
     return {
       label: 'Consultation in Progress',
-      classes: 'border-indigo-200 bg-indigo-50 text-indigo-800',
+      classes: 'border-blue-200 bg-blue-50 text-blue-800',
     };
   }
   if (tok === 'CALLED') {
@@ -35,7 +35,7 @@ export function getPatientStatusBadge(appointmentStatus, tokenStatus = '') {
   if (appt === 'CONFIRMED') {
     return {
       label: 'Confirmed',
-      classes: 'border-teal-200 bg-teal-50 text-teal-800',
+      classes: 'border-emerald-200 bg-emerald-50 text-emerald-800',
     };
   }
   if (appt === 'BOOKED') {

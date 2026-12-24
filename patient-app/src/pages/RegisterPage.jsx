@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Loader2, UserPlus } from 'lucide-react';
 import { ErrorBanner } from '../components/ErrorBanner';
 import { useAuth } from '../hooks/useAuth';
@@ -8,6 +8,11 @@ import { extractApiError } from '../utils/errorParser';
 export function RegisterPage() {
   const { isAuthenticated, register } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const fromLoc = location.state?.from;
+  const redirectTarget = fromLoc?.pathname
+    ? `${fromLoc.pathname}${fromLoc.search || ''}${fromLoc.hash || ''}`
+    : '/';
 
   const [form, setForm] = useState({
     full_name: '',
@@ -24,7 +29,7 @@ export function RegisterPage() {
   const [error, setError] = useState('');
 
   if (isAuthenticated) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to={redirectTarget} replace />;
   }
 
   const updateField = (field) => (e) => {
@@ -71,7 +76,7 @@ export function RegisterPage() {
         address: form.address.trim(),
         password: form.password,
       });
-      navigate('/dashboard', { replace: true });
+      navigate(redirectTarget, { replace: true });
     } catch (err) {
       setError(extractApiError(err, 'Registration failed. Please check your details.'));
     } finally {
@@ -83,7 +88,7 @@ export function RegisterPage() {
     <div className="mx-auto max-w-xl">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-6 space-y-1.5 text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
             <UserPlus className="h-5 w-5" />
           </div>
           <h1 className="text-xl font-bold tracking-tight text-slate-900">
@@ -115,7 +120,7 @@ export function RegisterPage() {
                 value={form.full_name}
                 onChange={updateField('full_name')}
                 placeholder="Enter full name"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
 
@@ -131,7 +136,7 @@ export function RegisterPage() {
                 value={form.email}
                 onChange={updateField('email')}
                 placeholder="you@example.com"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
 
@@ -148,7 +153,7 @@ export function RegisterPage() {
                 value={form.phone}
                 onChange={updateField('phone')}
                 placeholder="e.g. 9876543210"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
 
@@ -162,7 +167,7 @@ export function RegisterPage() {
                 required
                 value={form.date_of_birth}
                 onChange={updateField('date_of_birth')}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
 
@@ -174,7 +179,7 @@ export function RegisterPage() {
                 id="reg-gender"
                 value={form.gender}
                 onChange={updateField('gender')}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               >
                 <option value="Female">Female</option>
                 <option value="Male">Male</option>
@@ -193,7 +198,7 @@ export function RegisterPage() {
                 value={form.address}
                 onChange={updateField('address')}
                 placeholder="Street, city"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
 
@@ -211,7 +216,7 @@ export function RegisterPage() {
                   value={form.password}
                   onChange={updateField('password')}
                   placeholder="Min 6 characters"
-                  className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-3.5 pr-10 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                  className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-3.5 pr-10 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
                 <button
                   type="button"
@@ -236,7 +241,7 @@ export function RegisterPage() {
                 value={form.confirm_password}
                 onChange={updateField('confirm_password')}
                 placeholder="Re-enter password"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
           </div>
@@ -244,7 +249,7 @@ export function RegisterPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? (
               <>
@@ -259,7 +264,7 @@ export function RegisterPage() {
 
         <p className="mt-6 text-center text-sm text-slate-600">
           Already registered?{' '}
-          <Link to="/login" className="font-semibold text-teal-700 hover:text-teal-800">
+          <Link to="/login" className="font-semibold text-blue-700 hover:text-blue-800">
             Sign in here
           </Link>
         </p>

@@ -47,13 +47,13 @@ function formatTimeStamp(iso) {
 const STATUS_BADGE_MAP = {
   WAITING: 'bg-amber-50 text-amber-800 border-amber-200',
   CALLED: 'bg-sky-50 text-sky-800 border-sky-200',
-  IN_CONSULTATION: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+  IN_CONSULTATION: 'bg-blue-50 text-blue-800 border-blue-200',
   SKIPPED: 'bg-orange-50 text-orange-800 border-orange-200',
   COMPLETED: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   NO_SHOW: 'bg-rose-50 text-rose-800 border-rose-200',
   CANCELLED: 'bg-slate-100 text-slate-600 border-slate-200',
   BOOKED: 'bg-blue-50 text-blue-800 border-blue-200',
-  CONFIRMED: 'bg-teal-50 text-teal-800 border-teal-200',
+  CONFIRMED: 'bg-blue-50 text-blue-800 border-blue-200',
   CHECKED_IN: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   RESCHEDULED: 'bg-purple-50 text-purple-800 border-purple-200',
 };
@@ -420,7 +420,7 @@ export function ReceptionistDashboardPage() {
                   Admin Home
                 </Link>
               )}
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
                 <ClipboardCheck className="h-3.5 w-3.5" />
                 Receptionist Desk &amp; Queue Control
               </span>
@@ -461,7 +461,7 @@ export function ReceptionistDashboardPage() {
               type="button"
               onClick={() => loadDesk()}
               disabled={deskState.loading}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-700 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${deskState.loading ? 'animate-spin' : ''}`} />
               Refresh Desk
@@ -580,13 +580,13 @@ export function ReceptionistDashboardPage() {
               <span className="text-sm font-semibold text-sky-700">/ {summary.called_count}</span>
             </p>
           </div>
-          <div className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-sm">
-            <p className="text-xs font-semibold text-indigo-700">In Consultation</p>
-            <p className="mt-1 text-2xl font-bold text-indigo-900">{summary.in_consultation_count}</p>
+          <div className="rounded-2xl border border-blue-200 bg-white p-4 shadow-sm">
+            <p className="text-xs font-semibold text-blue-700">In Consultation</p>
+            <p className="mt-1 text-2xl font-bold text-blue-900">{summary.in_consultation_count}</p>
           </div>
-          <div className="rounded-2xl border border-teal-200 bg-white p-4 shadow-sm">
-            <p className="text-xs font-semibold text-teal-700">Completed</p>
-            <p className="mt-1 text-2xl font-bold text-teal-900">{summary.completed_count}</p>
+          <div className="rounded-2xl border border-blue-200 bg-white p-4 shadow-sm">
+            <p className="text-xs font-semibold text-blue-700">Completed</p>
+            <p className="mt-1 text-2xl font-bold text-blue-900">{summary.completed_count}</p>
           </div>
           <div className="rounded-2xl border border-rose-200 bg-white p-4 shadow-sm">
             <p className="text-xs font-semibold text-rose-700">No-Show / Skipped</p>
@@ -670,7 +670,7 @@ export function ReceptionistDashboardPage() {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="e.g. Asha, 98765, SMI-..."
-                    className="w-full rounded-xl border border-slate-300 py-2 pl-8 pr-3 text-xs text-slate-800 focus:border-teal-500 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-300 py-2 pl-8 pr-3 text-xs text-slate-800 focus:border-blue-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -968,7 +968,7 @@ export function ReceptionistDashboardPage() {
                                     description: 'Admin override to move CALLED token to IN_CONSULTATION.',
                                   })
                                 }
-                                className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 font-semibold text-indigo-700 hover:bg-indigo-100"
+                                className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 font-semibold text-blue-700 hover:bg-blue-100"
                               >
                                 <Stethoscope className="h-3 w-3" />
                                 Start
@@ -996,7 +996,7 @@ export function ReceptionistDashboardPage() {
                             )}
 
                             {!isAdmin && item.status === 'IN_CONSULTATION' && (
-                              <span className="text-[11px] font-medium text-indigo-700">
+                              <span className="text-[11px] font-medium text-blue-700">
                                 Doctor consulting
                               </span>
                             )}
@@ -1195,7 +1195,7 @@ export function ReceptionistDashboardPage() {
                   setDuplicateCandidates([]);
                   setPatientError('');
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-100"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800 hover:bg-blue-100"
               >
                 <UserPlus className="h-3.5 w-3.5" />
                 {showNewPatientForm ? 'Back to Search' : 'Register New Patient'}
@@ -1313,7 +1313,7 @@ export function ReceptionistDashboardPage() {
                 <button
                   type="submit"
                   disabled={registerBusy}
-                  className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-700 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
                 >
                   <UserPlus className="h-3.5 w-3.5" />
                   {registerBusy ? 'Checking duplicates & saving...' : 'Save & Select Patient'}
@@ -1358,7 +1358,7 @@ export function ReceptionistDashboardPage() {
                           onClick={() => loadSelectedPatientHistory(p)}
                           className={`flex w-full items-center justify-between rounded-xl border p-3 text-left text-xs transition ${
                             isSelected
-                              ? 'border-teal-500 bg-teal-50/70'
+                              ? 'border-blue-500 bg-blue-50/70'
                               : 'border-slate-200 bg-white hover:bg-slate-50'
                           }`}
                         >
@@ -1380,30 +1380,30 @@ export function ReceptionistDashboardPage() {
             )}
 
             {selectedPatient && (
-              <div className="rounded-xl border border-teal-200 bg-teal-50/60 p-3.5 text-xs">
+              <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-3.5 text-xs">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-bold text-teal-950">
+                    <p className="font-bold text-blue-950">
                       Selected: {selectedPatient.full_name} ({selectedPatient.patient_id})
                     </p>
-                    <p className="text-teal-800">
+                    <p className="text-blue-800">
                       {selectedPatient.phone} • {selectedPatient.email}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => loadSelectedPatientHistory(null)}
-                    className="text-xs font-semibold text-teal-800 underline"
+                    className="text-xs font-semibold text-blue-800 underline"
                   >
                     Clear
                   </button>
                 </div>
-                <div className="mt-2 border-t border-teal-200/70 pt-2">
-                  <p className="font-semibold text-teal-900">
+                <div className="mt-2 border-t border-blue-200/70 pt-2">
+                  <p className="font-semibold text-blue-900">
                     Recent Appointments ({historyLoading ? 'Loading...' : selectedPatientHistory.length})
                   </p>
                   {selectedPatientHistory.slice(0, 3).map((a) => (
-                    <div key={a.appointment_id} className="mt-1 flex justify-between text-[11px] text-teal-900">
+                    <div key={a.appointment_id} className="mt-1 flex justify-between text-[11px] text-blue-900">
                       <span>
                         {a.appointment_date} {a.slot_time} ({a.booking_type})
                       </span>
@@ -1487,7 +1487,7 @@ export function ReceptionistDashboardPage() {
                   <button
                     type="button"
                     onClick={fetchWalkInSlots}
-                    className="text-xs font-semibold text-teal-700 hover:underline"
+                    className="text-xs font-semibold text-blue-700 hover:underline"
                   >
                     Refresh Slots
                   </button>
@@ -1521,8 +1521,8 @@ export function ReceptionistDashboardPage() {
                           !slot.available
                             ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 line-through'
                             : active
-                            ? 'border-teal-600 bg-teal-600 text-white'
-                            : 'border-slate-300 bg-white text-slate-800 hover:border-teal-400 hover:bg-teal-50'
+                            ? 'border-blue-600 bg-blue-600 text-white'
+                            : 'border-slate-300 bg-white text-slate-800 hover:border-blue-400 hover:bg-blue-50'
                         }`}
                       >
                         {slot.slot_time}
@@ -1548,25 +1548,40 @@ export function ReceptionistDashboardPage() {
               type="button"
               disabled={!selectedPatient || !walkInDoctorId || !selectedSlotTime || walkInBusy}
               onClick={handleConfirmWalkIn}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <CalendarCheck className="h-4 w-4" />
               {walkInBusy ? 'Booking Walk-In & Issuing Token...' : 'Confirm Walk-In & Issue OPD Token'}
             </button>
 
             {walkInSuccess && (
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-950">
-                <p className="font-bold">Walk-In Token Issued</p>
-                <p className="mt-1">
-                  Appointment ID: <span className="font-mono">{walkInSuccess.appointment_id}</span>
-                </p>
-                <p>
-                  OPD Token: <span className="font-mono font-bold">{walkInSuccess.token_code}</span> • Slot:{' '}
-                  {walkInSuccess.slot_time}
-                </p>
-                <p>
-                  Estimated Wait: {walkInSuccess.estimated_wait_minutes ?? 0} minutes (estimate only)
-                </p>
+              <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-950">
+                <div>
+                  <p className="font-bold">Walk-In Token Issued</p>
+                  <p className="mt-1">
+                    Appointment ID: <span className="font-mono">{walkInSuccess.appointment_id}</span>
+                  </p>
+                  <p>
+                    OPD Token: <span className="font-mono font-bold">{walkInSuccess.token_code}</span> • Slot:{' '}
+                    {walkInSuccess.slot_time}
+                  </p>
+                  <p>
+                    Estimated Wait: {walkInSuccess.estimated_wait_minutes ?? 0} minutes (estimate only)
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQueueDate(walkInSuccess.appointment_date || todayIso);
+                    setDepartmentFilter(walkInSuccess.department_id || '');
+                    setDoctorFilter(walkInSuccess.doctor_id || '');
+                    setActiveTab('queue');
+                    loadDesk();
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-1.5 font-semibold text-white hover:bg-emerald-800"
+                >
+                  View in Live Queue
+                </button>
               </div>
             )}
           </section>
@@ -1606,7 +1621,7 @@ export function ReceptionistDashboardPage() {
                   onClick={() => loadSelectedPatientHistory(p)}
                   className={`flex w-full items-center justify-between rounded-xl border p-3 text-left text-xs ${
                     selectedPatient?.patient_id === p.patient_id
-                      ? 'border-teal-500 bg-teal-50'
+                      ? 'border-blue-500 bg-blue-50'
                       : 'border-slate-200 hover:bg-slate-50'
                   }`}
                 >

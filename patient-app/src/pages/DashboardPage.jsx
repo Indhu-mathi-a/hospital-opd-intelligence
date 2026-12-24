@@ -30,6 +30,7 @@ export function DashboardPage() {
   const appointmentsState = useAsyncState([]);
   const [doctorLookup, setDoctorLookup] = useState({});
   const [departmentLookup, setDepartmentLookup] = useState({});
+  const [confirmCancelId, setConfirmCancelId] = useState('');
   const [cancellingId, setCancellingId] = useState('');
   const [cancelError, setCancelError] = useState('');
 
@@ -85,7 +86,7 @@ export function DashboardPage() {
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
               <ShieldCheck className="h-3.5 w-3.5" />
               Authenticated Patient Session
             </span>
@@ -100,14 +101,14 @@ export function DashboardPage() {
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
               to="/book"
-              className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700"
             >
               <CalendarPlus className="h-3.5 w-3.5" />
               Book Appointment
             </Link>
             <Link
               to="/discover"
-              className="inline-flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2 text-xs font-semibold text-teal-800 hover:bg-teal-100"
+              className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-semibold text-blue-800 hover:bg-blue-100"
             >
               <Stethoscope className="h-3.5 w-3.5" />
               Browse Departments &amp; Doctors
@@ -138,7 +139,7 @@ export function DashboardPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <section id="profile" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-            <User className="h-4 w-4 text-teal-600" />
+            <User className="h-4 w-4 text-blue-600" />
             Patient Profile
           </h2>
 
@@ -190,7 +191,7 @@ export function DashboardPage() {
 
         <section id="history" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-            <Calendar className="h-4 w-4 text-teal-600" />
+            <Calendar className="h-4 w-4 text-blue-600" />
             Appointment History
           </h2>
 
@@ -255,28 +256,51 @@ export function DashboardPage() {
                           )}
                       </span>
                       {canCancel && (
-                        <button
-                          type="button"
-                          disabled={cancellingId === appt.appointment_id}
-                          onClick={async () => {
-                            setCancelError('');
-                            setCancellingId(appt.appointment_id);
-                            try {
-                              await appointmentService.cancelAppointment(appt.appointment_id);
-                              loadDashboard();
-                            } catch (err) {
-                              setCancelError(
-                                extractApiError(err, 'Unable to cancel appointment.')
-                              );
-                            } finally {
-                              setCancellingId('');
-                            }
-                          }}
-                          className="inline-flex items-center gap-1 font-semibold text-rose-700 hover:text-rose-800 disabled:opacity-50"
-                        >
-                          <XCircle className="h-3.5 w-3.5" />
-                          {cancellingId === appt.appointment_id ? 'Cancelling...' : 'Cancel'}
-                        </button>
+                        confirmCancelId === appt.appointment_id ? (
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              disabled={cancellingId === appt.appointment_id}
+                              onClick={async () => {
+                                setCancelError('');
+                                setCancellingId(appt.appointment_id);
+                                try {
+                                  await appointmentService.cancelAppointment(appt.appointment_id);
+                                  setConfirmCancelId('');
+                                  loadDashboard();
+                                } catch (err) {
+                                  setCancelError(
+                                    extractApiError(err, 'Unable to cancel appointment.')
+                                  );
+                                } finally {
+                                  setCancellingId('');
+                                }
+                              }}
+                              className="rounded-lg bg-rose-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
+                            >
+                              {cancellingId === appt.appointment_id
+                                ? 'Cancelling...'
+                                : 'Confirm Cancel'}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={cancellingId === appt.appointment_id}
+                              onClick={() => setConfirmCancelId('')}
+                              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                            >
+                              Keep
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmCancelId(appt.appointment_id)}
+                            className="inline-flex items-center gap-1 font-semibold text-rose-700 hover:text-rose-800"
+                          >
+                            <XCircle className="h-3.5 w-3.5" />
+                            Cancel
+                          </button>
+                        )
                       )}
                     </div>
                     {appt.reason && (

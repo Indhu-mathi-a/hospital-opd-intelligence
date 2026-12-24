@@ -6,10 +6,19 @@ import { useAuth } from '../hooks/useAuth';
 import { extractApiError } from '../utils/errorParser';
 
 function getDefaultRouteForRole(role) {
-  if (role === 'ADMIN') return '/admin';
+  if (role === 'ADMIN') return '/';
   if (role === 'RECEPTIONIST') return '/reception/desk';
   if (role === 'DOCTOR') return '/doctor/queue';
   return '/workspace';
+}
+
+function isRouteAllowedForRole(path, role) {
+  if (!path || path === '/login' || path === '/unauthorized') return false;
+  if (path === '/admin/delays') return ['ADMIN', 'RECEPTIONIST', 'DOCTOR'].includes(role);
+  if (path.startsWith('/admin')) return role === 'ADMIN';
+  if (path.startsWith('/reception')) return ['ADMIN', 'RECEPTIONIST'].includes(role);
+  if (path.startsWith('/doctor')) return ['ADMIN', 'DOCTOR'].includes(role);
+  return true;
 }
 
 export function LoginPage() {
@@ -44,10 +53,9 @@ export function LoginPage() {
     try {
       const authData = await login({ email: email.trim(), password });
       const fromPath = location.state?.from?.pathname;
-      const target =
-        fromPath && fromPath !== '/login' && fromPath !== '/unauthorized'
-          ? fromPath
-          : getDefaultRouteForRole(authData.role);
+      const target = isRouteAllowedForRole(fromPath, authData.role)
+        ? fromPath
+        : getDefaultRouteForRole(authData.role);
       navigate(target, { replace: true });
     } catch (err) {
       setError(extractApiError(err, 'Unable to sign in. Please verify your staff credentials.'));
@@ -60,7 +68,7 @@ export function LoginPage() {
     <div className="mx-auto max-w-md">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-6 space-y-1.5 text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
             <LogIn className="h-5 w-5" />
           </div>
           <h1 className="text-xl font-bold tracking-tight text-slate-900">Hospital Staff Sign In</h1>
@@ -90,7 +98,7 @@ export function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="staff@hospital.org"
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
           </div>
@@ -110,7 +118,7 @@ export function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
               <button
                 type="button"
@@ -126,7 +134,7 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? (
               <>

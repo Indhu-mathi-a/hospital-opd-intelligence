@@ -20,7 +20,7 @@ export function UnauthorizedPage() {
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Link
           to={homePath}
-          className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Go to My Workspace
