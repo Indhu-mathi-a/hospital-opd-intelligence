@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import {
   Activity,
   ArrowRight,
@@ -12,7 +11,6 @@ import {
   UserPlus,
 } from 'lucide-react';
 import {
-  API_BASE_URL,
   buildPortalUrl,
   getHospitalPortalBaseUrl,
   getPatientPortalBaseUrl,
@@ -42,8 +40,6 @@ const CORE_PILLARS = [
 ];
 
 export default function App() {
-  const [apiStatus, setApiStatus] = useState('checking');
-
   const patientBase = getPatientPortalBaseUrl();
   const hospitalBase = getHospitalPortalBaseUrl();
 
@@ -53,21 +49,6 @@ export default function App() {
 
   const hospitalHomeUrl = buildPortalUrl(hospitalBase, '/');
   const hospitalLoginUrl = buildPortalUrl(hospitalBase, '/login');
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(`${API_BASE_URL}/health`, { signal: controller.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error('unhealthy');
-        setApiStatus('online');
-      })
-      .catch((err) => {
-        if (err.name !== 'AbortError') {
-          setApiStatus('offline');
-        }
-      });
-    return () => controller.abort();
-  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900">
@@ -88,32 +69,6 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-2.5">
-            <span
-              className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold sm:inline-flex ${
-                apiStatus === 'online'
-                  ? 'border-blue-200 bg-blue-50 text-blue-700'
-                  : apiStatus === 'checking'
-                    ? 'border-slate-200 bg-slate-100 text-slate-600'
-                    : 'border-amber-200 bg-amber-50 text-amber-800'
-              }`}
-              title={`Backend API: ${API_BASE_URL}`}
-            >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  apiStatus === 'online'
-                    ? 'bg-blue-600'
-                    : apiStatus === 'checking'
-                      ? 'bg-slate-400 animate-pulse'
-                      : 'bg-amber-500'
-                }`}
-              />
-              {apiStatus === 'online'
-                ? 'OPD API Connected'
-                : apiStatus === 'checking'
-                  ? 'Checking API...'
-                  : 'API Standby'}
-            </span>
-
             <a
               href={patientHomeUrl}
               className="hidden items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100 sm:inline-flex"
