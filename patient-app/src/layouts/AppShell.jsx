@@ -45,7 +45,7 @@ export function AppShell() {
     ];
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#f6f9fc] text-slate-900">
+    <div className="relative min-h-screen w-full overflow-x-clip flex flex-col bg-[#f6f9fc] text-slate-900">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_80%_60%_at_50%_-15%,rgba(37,99,235,0.09),transparent)]"

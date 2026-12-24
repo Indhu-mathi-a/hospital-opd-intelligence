@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
   BarChart3,
   Building2,
   CalendarClock,
@@ -64,29 +63,6 @@ const HOSPITAL_TASKS = [
   },
 ];
 
-const WORKSPACE_SYSTEMS = [
-  {
-    code: 'AD',
-    title: 'Hospital Admin',
-    description: 'Full governance over departments, doctor profiles, staff accounts, and reports.',
-  },
-  {
-    code: 'RD',
-    title: 'Reception Desk',
-    description: 'Check-in arrivals, duplicate-safe walk-in registration, and queue calling.',
-  },
-  {
-    code: 'DR',
-    title: 'Doctor Console',
-    description: 'Isolated doctor-specific queue progression, availability, and delay reporting.',
-  },
-  {
-    code: 'SC',
-    title: 'Dynamic Schedules',
-    description: 'Detect overlapping appointments during leaves and review rescheduling safely.',
-  },
-];
-
 export function HomePage() {
   const { isAuthenticated, user, initializing } = useAuth();
 
@@ -111,8 +87,8 @@ export function HomePage() {
     <div className="space-y-8 sm:space-y-10">
       {/* Editorial 2-Column Hero */}
       <section className="relative overflow-hidden rounded-2xl border border-blue-100/90 bg-gradient-to-br from-[#eaf2ff] via-[#f5f9ff] to-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_16px_38px_-14px_rgba(37,99,235,0.14)] sm:rounded-3xl sm:p-8 lg:p-10">
-        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-9">
-          <div className="space-y-4 lg:col-span-7">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-9">
+          <div className="min-w-0 space-y-4 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-start sm:gap-3">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/80 bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-800 shadow-2xs">
                 <ShieldCheck className="h-3.5 w-3.5 text-blue-600" />
@@ -147,7 +123,7 @@ export function HomePage() {
           </div>
 
           {/* Right Workspace Card */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="rounded-2xl border border-blue-100/90 bg-white/95 p-4 shadow-[0_8px_28px_-8px_rgba(37,99,235,0.12)] sm:p-5">
               <div className="mb-3 flex items-center justify-between gap-2">
                 <h2 className="text-sm font-bold text-slate-900">Hospital staff workspaces</h2>
@@ -229,12 +205,12 @@ export function HomePage() {
           </p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {HOSPITAL_TASKS.map(({ title, description, to, icon: Icon }) => (
             <Link
               key={title}
               to={to}
-              className="group flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs transition hover:border-blue-300 hover:shadow-sm"
+              className="group flex min-w-0 items-start gap-3.5 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs transition hover:border-blue-300 hover:shadow-sm"
             >
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-700 group-hover:bg-blue-600 group-hover:text-white">
                 <Icon className="h-4 w-4" />
@@ -250,82 +226,36 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4-Column Workspaces */}
-      <section className="space-y-4">
-        <div>
-          <h2 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
-            Role-based access &amp; accountability
-          </h2>
-          <p className="text-xs text-slate-500 sm:text-sm">
-            Every workflow enforces backend JWT &amp; role verification.
-          </p>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {WORKSPACE_SYSTEMS.map((item) => (
-            <div
-              key={item.title}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs"
-            >
-              <div>
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-[11px] font-bold text-white">
-                  {item.code}
-                </span>
-                <h3 className="mt-3.5 text-sm font-bold text-slate-900">{item.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                  {item.description}
-                </p>
-              </div>
-              <Link
-                to="/login"
-                className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
-              >
-                Sign in to access <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Transparency Bottom Band */}
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="grid items-center gap-6 lg:grid-cols-12">
-          <div className="space-y-3 lg:col-span-7">
-            <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-600">
-              Governance &amp; Trust
-            </span>
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">
-              OPD operations should be verifiable.
+      {/* Governance & Trust Bar */}
+      <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:rounded-3xl sm:p-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0 space-y-2">
+            <h2 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
+              Role-protected OPD governance
             </h2>
-            <ul className="space-y-2 pt-1 text-xs text-slate-700">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                Live data backed directly by Google Sheets with audit history
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                Concurrent lock protection on slot booking, check-in, and queue transitions
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                Honest Gmail SMTP notification delivery tracking
-              </li>
-            </ul>
+            <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-slate-600">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                Backend JWT &amp; RBAC enforced
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                Google Sheets live audit history
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                Concurrent queue &amp; slot locks
+              </span>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 lg:col-span-5">
-            <h3 className="text-base font-bold text-slate-900">Staff Authentication</h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-              Sign in with credentials provisioned by your Hospital Administrator.
-            </p>
-            <Link
-              to="/login"
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-blue-700"
-            >
-              <LogIn className="h-3.5 w-3.5" />
-              Staff Sign In
-            </Link>
-          </div>
+          <Link
+            to="/login"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 px-4 py-2.5 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 hover:from-blue-500 hover:to-blue-700"
+          >
+            <LogIn className="h-3.5 w-3.5" />
+            Sign In to Workspace
+          </Link>
         </div>
       </section>
     </div>

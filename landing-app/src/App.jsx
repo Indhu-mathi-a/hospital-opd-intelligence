@@ -73,7 +73,7 @@ export default function App() {
 
   return (
     <div
-      className="relative min-h-screen flex flex-col bg-[#f6f9fc] text-slate-900"
+      className="relative min-h-screen w-full overflow-x-clip flex flex-col bg-[#f6f9fc] text-slate-900"
       data-api-status={apiStatus}
     >
       {/* Subtle ambient top radial glow */}
@@ -131,9 +131,9 @@ export default function App() {
           </p>
         </section>
 
-        <section className="mt-9 grid gap-6 md:grid-cols-2 lg:mt-12 lg:gap-7">
+        <section className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12 lg:gap-7">
           {/* Patient Portal Card */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_12px_30px_-10px_rgba(37,99,235,0.09)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300/90 hover:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.16)] sm:p-8">
+          <div className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_12px_30px_-10px_rgba(37,99,235,0.09)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300/90 hover:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.16)] sm:p-8">
             <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sky-400 via-blue-600 to-indigo-500 opacity-85" />
             <div>
               <div className="flex items-center justify-between gap-3 pt-1">
@@ -197,7 +197,7 @@ export default function App() {
           </div>
 
           {/* Doctor & Hospital Portal Card */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_12px_30px_-10px_rgba(37,99,235,0.09)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300/90 hover:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.16)] sm:p-8">
+          <div className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_12px_30px_-10px_rgba(37,99,235,0.09)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300/90 hover:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.16)] sm:p-8">
             <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-800 opacity-90" />
             <div>
               <div className="flex items-center justify-between gap-3 pt-1">
