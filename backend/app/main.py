@@ -40,6 +40,8 @@ def create_app(*, container=None) -> FastAPI:
             try:
                 active_container.repo.ensure_worksheets_exist()
                 active_container.auth.ensure_bootstrap_admin()
+                if hasattr(active_container.repo, "preload_all_sheets"):
+                    active_container.repo.preload_all_sheets()
             except SheetsStorageError as exc:
                 logger.warning("Skipping startup Google Sheets sync: %s", exc)
         yield

@@ -1,15 +1,32 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { LoadingSpinner } from './components/LoadingSpinner';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { PatientAuthProvider } from './contexts/PatientAuthContext';
 import { AppShell } from './layouts/AppShell';
-import { BookAppointmentPage } from './pages/BookAppointmentPage';
-import { DashboardPage } from './pages/DashboardPage';
-import { DiscoveryPage } from './pages/DiscoveryPage';
-import { DoctorDetailPage } from './pages/DoctorDetailPage';
 import { HomePage } from './pages/HomePage';
-import { LoginPage } from './pages/LoginPage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { RegisterPage } from './pages/RegisterPage';
+
+const BookAppointmentPage = lazy(() =>
+  import('./pages/BookAppointmentPage').then((m) => ({ default: m.BookAppointmentPage }))
+);
+const DashboardPage = lazy(() =>
+  import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage }))
+);
+const DiscoveryPage = lazy(() =>
+  import('./pages/DiscoveryPage').then((m) => ({ default: m.DiscoveryPage }))
+);
+const DoctorDetailPage = lazy(() =>
+  import('./pages/DoctorDetailPage').then((m) => ({ default: m.DoctorDetailPage }))
+);
+const LoginPage = lazy(() =>
+  import('./pages/LoginPage').then((m) => ({ default: m.LoginPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
+const RegisterPage = lazy(() =>
+  import('./pages/RegisterPage').then((m) => ({ default: m.RegisterPage }))
+);
 
 const routerBase = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
 
@@ -17,7 +34,8 @@ export default function App() {
   return (
     <PatientAuthProvider>
       <BrowserRouter basename={routerBase === '/' ? undefined : routerBase}>
-        <Routes>
+        <Suspense fallback={<LoadingSpinner label="Loading page..." />}>
+          <Routes>
           <Route element={<AppShell />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/login" element={<LoginPage />} />
@@ -66,6 +84,7 @@ export default function App() {
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </PatientAuthProvider>
   );

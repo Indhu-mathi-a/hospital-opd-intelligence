@@ -1,21 +1,50 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { LoadingSpinner } from './components/LoadingSpinner';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { HospitalAuthProvider } from './contexts/HospitalAuthContext';
 import { AppShell } from './layouts/AppShell';
-import { AdminDashboardPage } from './pages/AdminDashboardPage';
-import { DelayManagementPage } from './pages/DelayManagementPage';
-import { DepartmentsPage } from './pages/DepartmentsPage';
-import { DoctorQueuePage } from './pages/DoctorQueuePage';
-import { DoctorsPage } from './pages/DoctorsPage';
 import { HomePage } from './pages/HomePage';
-import { LeaveManagementPage } from './pages/LeaveManagementPage';
-import { LoginPage } from './pages/LoginPage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { ReceptionistDashboardPage } from './pages/ReceptionistDashboardPage';
-import { ShiftManagementPage } from './pages/ShiftManagementPage';
-import { StaffManagementPage } from './pages/StaffManagementPage';
-import { StaffWorkspacePage } from './pages/StaffWorkspacePage';
-import { UnauthorizedPage } from './pages/UnauthorizedPage';
+
+const AdminDashboardPage = lazy(() =>
+  import('./pages/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage }))
+);
+const DelayManagementPage = lazy(() =>
+  import('./pages/DelayManagementPage').then((m) => ({ default: m.DelayManagementPage }))
+);
+const DepartmentsPage = lazy(() =>
+  import('./pages/DepartmentsPage').then((m) => ({ default: m.DepartmentsPage }))
+);
+const DoctorQueuePage = lazy(() =>
+  import('./pages/DoctorQueuePage').then((m) => ({ default: m.DoctorQueuePage }))
+);
+const DoctorsPage = lazy(() =>
+  import('./pages/DoctorsPage').then((m) => ({ default: m.DoctorsPage }))
+);
+const LeaveManagementPage = lazy(() =>
+  import('./pages/LeaveManagementPage').then((m) => ({ default: m.LeaveManagementPage }))
+);
+const LoginPage = lazy(() =>
+  import('./pages/LoginPage').then((m) => ({ default: m.LoginPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
+const ReceptionistDashboardPage = lazy(() =>
+  import('./pages/ReceptionistDashboardPage').then((m) => ({ default: m.ReceptionistDashboardPage }))
+);
+const ShiftManagementPage = lazy(() =>
+  import('./pages/ShiftManagementPage').then((m) => ({ default: m.ShiftManagementPage }))
+);
+const StaffManagementPage = lazy(() =>
+  import('./pages/StaffManagementPage').then((m) => ({ default: m.StaffManagementPage }))
+);
+const StaffWorkspacePage = lazy(() =>
+  import('./pages/StaffWorkspacePage').then((m) => ({ default: m.StaffWorkspacePage }))
+);
+const UnauthorizedPage = lazy(() =>
+  import('./pages/UnauthorizedPage').then((m) => ({ default: m.UnauthorizedPage }))
+);
 
 const routerBase = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
 
@@ -23,7 +52,8 @@ export default function App() {
   return (
     <HospitalAuthProvider>
       <BrowserRouter basename={routerBase === '/' ? undefined : routerBase}>
-        <Routes>
+        <Suspense fallback={<LoadingSpinner label="Loading page..." />}>
+          <Routes>
           <Route element={<AppShell />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/login" element={<LoginPage />} />
@@ -112,6 +142,7 @@ export default function App() {
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </HospitalAuthProvider>
   );

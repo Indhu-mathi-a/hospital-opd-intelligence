@@ -86,7 +86,7 @@ class GoogleSheetsClient(BaseSheetRepository):
         settings: Settings,
         max_retries: int = 3,
         http_timeout: int = 8,
-        read_cache_ttl: float = 10.0,
+        read_cache_ttl: float = 60.0,
     ) -> None:
         self.settings = settings
         self.max_retries = max_retries
@@ -251,11 +251,71 @@ class GoogleSheetsClient(BaseSheetRepository):
             self._invalidate_cache()
             return created
 
+    def _parse_sheet_values(
+        self, headers: List[str], values: List[List[Any]]
+    ) -> List[Dict[str, str]]:
+        if len(values) <= 1:
+            return []
+        sheet_headers = values[0]
+        records: List[Dict[str, str]] = []
+        for raw_row in values[1:]:
+            if not any(str(cell).strip() for cell in raw_row):
+                continue
+            row_dict: Dict[str, str] = {}
+            for idx, col_name in enumerate(sheet_headers):
+                row_dict[col_name] = str(raw_row[idx]) if idx < len(raw_row) else ""
+            for expected_col in headers:
+                row_dict.setdefault(expected_col, "")
+            records.append(row_dict)
+        return records
+
+    def preload_all_sheets(self) -> int:
+        """Warm the read cache for all worksheets in a single Google Sheets batchGet call."""
+        if self.read_cache_ttl <= 0:
+            return 0
+        with concurrency_manager.acquire("sheets:batch_preload"):
+            sheet_names = list(WORKSHEET_SCHEMAS.keys())
+            ranges = [
+                f"{name}!A:{_col_index_to_letter(len(WORKSHEET_SCHEMAS[name]))}"
+                for name in sheet_names
+            ]
+            resp = self._execute_with_retry(
+                lambda: self._get_service()
+                .spreadsheets()
+                .values()
+                .batchGet(
+                    spreadsheetId=self.settings.google_spreadsheet_id,
+                    ranges=ranges,
+                )
+                .execute()
+            )
+            value_ranges = resp.get("valueRanges", [])
+            loaded = 0
+            for idx, sheet_name in enumerate(sheet_names):
+                values = value_ranges[idx].get("values", []) if idx < len(value_ranges) else []
+                records = self._parse_sheet_values(WORKSHEET_SCHEMAS[sheet_name], values)
+                self._set_cached_records(sheet_name, records)
+                loaded += 1
+            return loaded
+
     def get_all_records(self, sheet_name: str) -> List[Dict[str, str]]:
         headers = self._validate_sheet_name(sheet_name)
         cached = self._get_cached_records(sheet_name)
         if cached is not None:
             return cached
+
+        # On a completely cold cache with real Google Sheets, warm all 10 tabs in one batchGet round-trip.
+        if self._service is None and self.read_cache_ttl > 0:
+            with self._cache_lock:
+                cache_empty = len(self._cache) == 0
+            if cache_empty:
+                try:
+                    self.preload_all_sheets()
+                    cached = self._get_cached_records(sheet_name)
+                    if cached is not None:
+                        return cached
+                except Exception as exc:
+                    logger.warning("Batch preload failed, falling back to single-sheet read: %s", exc)
 
         with concurrency_manager.acquire(f"sheet_read:{sheet_name}"):
             cached = self._get_cached_records(sheet_name)
@@ -271,22 +331,7 @@ class GoogleSheetsClient(BaseSheetRepository):
                 .get(spreadsheetId=self.settings.google_spreadsheet_id, range=range_name)
                 .execute()
             )
-            values = resp.get("values", [])
-            if len(values) <= 1:
-                self._set_cached_records(sheet_name, [])
-                return []
-
-            sheet_headers = values[0]
-            records: List[Dict[str, str]] = []
-            for raw_row in values[1:]:
-                if not any(str(cell).strip() for cell in raw_row):
-                    continue
-                row_dict: Dict[str, str] = {}
-                for idx, col_name in enumerate(sheet_headers):
-                    row_dict[col_name] = str(raw_row[idx]) if idx < len(raw_row) else ""
-                for expected_col in headers:
-                    row_dict.setdefault(expected_col, "")
-                records.append(row_dict)
+            records = self._parse_sheet_values(headers, resp.get("values", []))
             self._set_cached_records(sheet_name, records)
             return records
 
