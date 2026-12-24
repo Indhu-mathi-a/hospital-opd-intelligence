@@ -1,7 +1,23 @@
 import axios from 'axios';
 import { tokenStorage } from '../utils/storage';
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
+function resolveApiBaseUrl() {
+  const configured = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
+  if (typeof window !== 'undefined' && import.meta.env.DEV) {
+    try {
+      const parsed = new URL(configured);
+      if (parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost') {
+        parsed.hostname = window.location.hostname;
+        return parsed.toString().replace(/\/$/, '');
+      }
+    } catch {
+      return configured;
+    }
+  }
+  return configured;
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 let unauthorizedHandler = null;
 

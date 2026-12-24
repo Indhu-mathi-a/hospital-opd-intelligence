@@ -46,6 +46,20 @@ export function buildPortalUrl(baseUrl, subPath = '') {
   return `${cleanBase}${cleanSub}`;
 }
 
-export const API_BASE_URL = trimTrailingSlash(
-  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
-);
+function resolveApiBaseUrl() {
+  const configured = trimTrailingSlash(import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000');
+  if (typeof window !== 'undefined' && import.meta.env.DEV) {
+    try {
+      const parsed = new URL(configured);
+      if (parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost') {
+        parsed.hostname = window.location.hostname;
+        return trimTrailingSlash(parsed.toString());
+      }
+    } catch {
+      return configured;
+    }
+  }
+  return configured;
+}
+
+export const API_BASE_URL = resolveApiBaseUrl();
