@@ -319,12 +319,12 @@ export function HomePage() {
   return (
     <div className="space-y-8 sm:space-y-10">
       {/* Editorial 2-Column Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-blue-100/90 bg-gradient-to-br from-[#eaf2ff] via-[#f5f9ff] to-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_16px_38px_-14px_rgba(37,99,235,0.14)] sm:p-9 lg:p-11">
-        <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-9">
+      <section className="relative overflow-hidden rounded-2xl border border-blue-100/90 bg-gradient-to-br from-[#eaf2ff] via-[#f5f9ff] to-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_16px_38px_-14px_rgba(37,99,235,0.14)] sm:rounded-3xl sm:p-8 lg:p-10">
+        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-9">
           {/* Hero Left */}
           <div className="space-y-4 lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/80 bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-800 shadow-2xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-start sm:gap-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/80 bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-800 shadow-2xs">
                 {isAuthenticated && user ? (
                   <>
                     <ShieldCheck className="h-3.5 w-3.5 text-blue-600" />
@@ -334,7 +334,7 @@ export function HomePage() {
                   'Outpatient OPD Guidance'
                 )}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/70 bg-white/80 px-2.5 py-1 text-[11px] font-medium text-slate-600">
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
                 <Clock className="h-3 w-3 text-blue-600" />
                 {formatDisplayDate(todayIso)}
               </span>
