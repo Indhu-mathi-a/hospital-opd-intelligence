@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import {
   Activity,
   ArrowRight,
@@ -11,6 +12,7 @@ import {
   UserPlus,
 } from 'lucide-react';
 import {
+  API_BASE_URL,
   buildPortalUrl,
   getHospitalPortalBaseUrl,
   getPatientPortalBaseUrl,
@@ -40,6 +42,8 @@ const CORE_PILLARS = [
 ];
 
 export default function App() {
+  const [apiStatus, setApiStatus] = useState('checking');
+
   const patientBase = getPatientPortalBaseUrl();
   const hospitalBase = getHospitalPortalBaseUrl();
 
@@ -50,8 +54,26 @@ export default function App() {
   const hospitalHomeUrl = buildPortalUrl(hospitalBase, '/');
   const hospitalLoginUrl = buildPortalUrl(hospitalBase, '/login');
 
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${API_BASE_URL}/health`, { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error('unhealthy');
+        setApiStatus('online');
+      })
+      .catch((err) => {
+        if (err.name !== 'AbortError') {
+          setApiStatus('offline');
+        }
+      });
+    return () => controller.abort();
+  }, []);
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900">
+    <div
+      className="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900"
+      data-api-status={apiStatus}
+    >
       <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
