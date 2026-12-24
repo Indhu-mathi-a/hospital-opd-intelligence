@@ -33,30 +33,36 @@ export function AppShell() {
 
   const navItems = isAuthenticated
     ? [
-        { to: '/', label: 'Overview', icon: Home },
-        { to: '/discover', label: 'Departments & Doctors', icon: Stethoscope },
-        { to: '/book', label: 'Book Appointment', icon: CalendarPlus },
-        { to: '/dashboard', label: 'My Dashboard', icon: LayoutDashboard },
-      ]
+      { to: '/', label: 'Overview', icon: Home },
+      { to: '/discover', label: 'Departments & Doctors', icon: Stethoscope },
+      { to: '/book', label: 'Book Appointment', icon: CalendarPlus },
+      { to: '/dashboard', label: 'My Dashboard', icon: LayoutDashboard },
+    ]
     : [
-        { to: '/', label: 'Overview', icon: Home },
-        { to: '/login', label: 'Sign In', icon: LogIn },
-        { to: '/register', label: 'Register', icon: UserPlus },
-      ];
+      { to: '/', label: 'Overview', icon: Home },
+      { to: '/login', label: 'Sign In', icon: LogIn },
+      { to: '/register', label: 'Register', icon: UserPlus },
+    ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900">
-      <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <Link to="/" className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
+    <div className="relative min-h-screen flex flex-col bg-[#f6f9fc] text-slate-900">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_80%_60%_at_50%_-15%,rgba(37,99,235,0.09),transparent)]"
+      />
+      <header className="sticky top-0 z-30 border-b border-slate-200/75 bg-white/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+          <Link to="/" className="flex min-w-0 items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/20">
               <Activity className="h-5 w-5" />
             </div>
             <div className="min-w-0">
               <p className="truncate text-sm font-bold tracking-tight text-slate-900">
                 Hospital OPD Intelligence
               </p>
-              <p className="truncate text-[11px] font-semibold text-blue-700">Patient Care Portal</p>
+              <p className="truncate text-[11px] font-semibold tracking-wide text-blue-700">
+                Patient Care Portal
+              </p>
             </div>
           </Link>
 
@@ -67,10 +73,9 @@ export function AppShell() {
                 to={to}
                 end={to === '/'}
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-blue-50 text-blue-700'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive
+                    ? 'bg-blue-50 text-blue-700'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                   }`
                 }
               >
@@ -113,30 +118,21 @@ export function AppShell() {
                 </button>
               </div>
             ) : (
-              <>
-                <div className="hidden items-center gap-2 sm:flex">
-                  <Link
-                    to="/register"
-                    className="rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-                  >
-                    Register
-                  </Link>
-                  <Link
-                    to="/login"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-blue-700"
-                  >
-                    <LogIn className="h-3.5 w-3.5" />
-                    Sign in
-                  </Link>
-                </div>
+              <div className="hidden items-center gap-2 sm:flex">
+                <Link
+                  to="/register"
+                  className="rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                >
+                  Register
+                </Link>
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 sm:hidden"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-blue-700"
                 >
                   <LogIn className="h-3.5 w-3.5" />
                   Sign in
                 </Link>
-              </>
+              </div>
             )}
 
             <button
@@ -160,8 +156,7 @@ export function AppShell() {
                   end={to === '/'}
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
-                    `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
-                      isActive ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-100'
+                    `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${isActive ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-100'
                     }`
                   }
                 >
@@ -213,16 +208,16 @@ export function AppShell() {
         )}
       </header>
 
-      <main className="mx-auto w-full max-w-6xl min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-8">
+      <main className="relative mx-auto w-full max-w-6xl min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8">
         <Outlet />
       </main>
 
-      <footer className="mt-8 bg-[#0c1b2a] text-slate-300">
-        <div className="mx-auto max-w-6xl px-4 py-10 pb-16 sm:px-6 sm:pb-10">
+      <footer className="mt-10 border-t border-slate-800/80 bg-[#0a1628] text-slate-300">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-3 sm:col-span-2 lg:col-span-1">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-1.5 text-slate-900">
-                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-600 text-white">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-1.5 text-slate-900 shadow-xs">
+                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white">
                   <Activity className="h-3.5 w-3.5" />
                 </span>
                 <span className="text-xs font-bold tracking-tight">Hospital OPD Intelligence</span>
