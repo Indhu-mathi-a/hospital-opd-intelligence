@@ -83,41 +83,44 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+      <section className="rounded-3xl border border-blue-100/90 bg-gradient-to-br from-[#eaf2ff] via-[#f5f9ff] to-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_12px_30px_-10px_rgba(37,99,235,0.1)] sm:p-8">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/80 bg-white/90 px-3 py-1 text-xs font-semibold text-blue-700 shadow-2xs">
               <ShieldCheck className="h-3.5 w-3.5" />
               Authenticated Patient Session
             </span>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
               Welcome, {profile?.full_name || user?.full_name}
             </h1>
-            <p className="text-sm text-slate-600">
-              Patient ID: <span className="font-mono font-medium text-slate-800">{user?.patient_id}</span>
+            <p className="text-xs text-slate-600 sm:text-sm">
+              Patient ID:{' '}
+              <span className="rounded-md bg-white/90 px-2 py-0.5 font-mono text-xs font-semibold text-slate-800 ring-1 ring-slate-200">
+                {user?.patient_id}
+              </span>
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
             <Link
               to="/book"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 hover:from-blue-500 hover:to-blue-700"
             >
               <CalendarPlus className="h-3.5 w-3.5" />
               Book Appointment
             </Link>
             <Link
               to="/discover"
-              className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-semibold text-blue-800 hover:bg-blue-100"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-blue-800 hover:bg-blue-50"
             >
               <Stethoscope className="h-3.5 w-3.5" />
-              Browse Departments &amp; Doctors
+              Doctors
             </Link>
             <button
               type="button"
               onClick={() => loadDashboard()}
               disabled={profileState.loading || appointmentsState.loading}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${profileState.loading ? 'animate-spin' : ''}`}
@@ -127,7 +130,7 @@ export function DashboardPage() {
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign Out
@@ -137,7 +140,7 @@ export function DashboardPage() {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section id="profile" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section id="profile" className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:p-6">
           <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
             <User className="h-4 w-4 text-blue-600" />
             Patient Profile
@@ -189,7 +192,7 @@ export function DashboardPage() {
           )}
         </section>
 
-        <section id="history" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section id="history" className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:p-6">
           <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
             <Calendar className="h-4 w-4 text-blue-600" />
             Appointment History

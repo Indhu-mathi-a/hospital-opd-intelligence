@@ -55,7 +55,7 @@ export function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Report Header */}
-      <section className="rounded-3xl border border-blue-100/80 bg-gradient-to-b from-[#eaf2ff] via-[#f5f9ff] to-white p-6 shadow-sm sm:p-7">
+      <section className="rounded-3xl border border-blue-100/90 bg-gradient-to-br from-[#eaf2ff] via-[#f5f9ff] to-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_12px_30px_-10px_rgba(37,99,235,0.1)] sm:p-7">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100/80 px-3 py-1 text-xs font-bold text-blue-800">

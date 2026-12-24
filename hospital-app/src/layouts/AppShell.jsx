@@ -279,7 +279,7 @@ export function AppShell() {
         </main>
       </div>
 
-      <footer className="mt-10 border-t border-slate-800/80 bg-[#0a1628] text-slate-300">
+      <footer className={`mt-10 border-t border-slate-800/80 bg-[#0a1628] text-slate-300 ${isAuthenticated ? 'pb-20 lg:pb-0' : ''}`}>
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-3 sm:col-span-2 lg:col-span-1">
@@ -369,6 +369,43 @@ export function AppShell() {
           </div>
         </div>
       </footer>
+
+      {isAuthenticated && user && (
+        <nav
+          aria-label="Mobile quick navigation"
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/90 bg-white/95 px-2 py-1.5 backdrop-blur-md lg:hidden"
+        >
+          <div className="mx-auto grid max-w-lg grid-cols-4 gap-1">
+            {navItems.slice(0, 4).map(({ to, label, icon: Icon }) => (
+              <NavLink
+                key={`mobile-bar-${to}`}
+                to={to}
+                end={to === '/' || to === '/admin'}
+                className={({ isActive }) =>
+                  `flex flex-col items-center justify-center gap-0.5 rounded-xl px-1.5 py-1.5 text-[10px] font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-blue-50 text-blue-700'
+                      : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
+                  }`
+                }
+              >
+                <Icon className="h-4 w-4 shrink-0" />
+                <span className="max-w-full truncate">
+                  {label === 'Operational Reports'
+                    ? 'Reports'
+                    : label === 'Reception Desk'
+                      ? 'Desk'
+                      : label === 'Doctor Queue' || label === 'My Queue'
+                        ? 'Queue'
+                        : label === 'Doctor Delays'
+                          ? 'Delays'
+                          : label}
+                </span>
+              </NavLink>
+            ))}
+          </div>
+        </nav>
+      )}
     </div>
   );
 }
