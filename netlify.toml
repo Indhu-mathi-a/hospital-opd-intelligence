@@ -1,0 +1,36 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "npm run build:netlify"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Patient Portal SPA routing (/patient and /patient/*)
+[[redirects]]
+  from = "/patient"
+  to = "/patient/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/patient/*"
+  to = "/patient/index.html"
+  status = 200
+
+# Doctor & Hospital Management Portal SPA routing (/hospital and /hospital/*)
+[[redirects]]
+  from = "/hospital"
+  to = "/hospital/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/hospital/*"
+  to = "/hospital/index.html"
+  status = 200
+
+# Landing Portal fallback
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

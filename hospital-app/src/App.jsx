@@ -17,10 +17,12 @@ import { StaffManagementPage } from './pages/StaffManagementPage';
 import { StaffWorkspacePage } from './pages/StaffWorkspacePage';
 import { UnauthorizedPage } from './pages/UnauthorizedPage';
 
+const routerBase = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
+
 export default function App() {
   return (
     <HospitalAuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={routerBase === '/' ? undefined : routerBase}>
         <Routes>
           <Route element={<AppShell />}>
             <Route path="/" element={<HomePage />} />

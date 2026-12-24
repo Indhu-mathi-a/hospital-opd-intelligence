@@ -1,0 +1,9 @@
+{
+  "name": "hospital-opd-intelligence",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Unified Netlify build workspace for Landing Gateway, Patient Portal, and Hospital Management Portal",
+  "scripts": {
+    "build:netlify": "node scripts/build-netlify.mjs"
+  }
+}

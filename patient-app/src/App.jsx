@@ -11,10 +11,12 @@ import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { RegisterPage } from './pages/RegisterPage';
 
+const routerBase = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
+
 export default function App() {
   return (
     <PatientAuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={routerBase === '/' ? undefined : routerBase}>
         <Routes>
           <Route element={<AppShell />}>
             <Route path="/" element={<HomePage />} />
