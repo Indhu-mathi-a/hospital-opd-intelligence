@@ -9,7 +9,7 @@ services:
       - key: APP_ENV
         value: production
       - key: CORS_ORIGINS
-        value: https://hospital-opd-intelligence.netlify.app
+        sync: false
       - key: JWT_SECRET_KEY
         generateValue: true
       - key: GOOGLE_SPREADSHEET_ID

@@ -2,7 +2,7 @@
  * Resolves portal destination URLs seamlessly across:
  * 1. Explicit separate-site deployment env vars (VITE_PATIENT_PORTAL_URL / VITE_HOSPITAL_PORTAL_URL)
  * 2. Local multi-port Vite dev mode (5175 -> 5173 Patient, 5174 Hospital/Doctor)
- * 3. Unified Netlify single-site deployment (/ -> /patient/ and /hospital/)
+ * 3. Unified single-site subpath deployment (/ -> /patient/ and /hospital/)
  */
 function trimTrailingSlash(url) {
   return String(url || '').replace(/\/+$/, '');
