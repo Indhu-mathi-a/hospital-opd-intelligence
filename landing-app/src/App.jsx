@@ -1,15 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Activity,
   ArrowRight,
   Building2,
   CalendarCheck,
   CalendarPlus,
   CheckCircle2,
+  ClipboardCheck,
   Clock,
   Mail,
+  RefreshCw,
+  Search,
   ShieldCheck,
   Stethoscope,
+  Ticket,
   UserPlus,
   Users,
 } from 'lucide-react';
@@ -23,39 +26,116 @@ import {
   getPatientPortalBaseUrl,
 } from './utils/portalUrls';
 
-const DIGITAL_JOURNEY = [
+const HOSPITAL_SERVICES = [
   {
-    step: '01',
-    title: 'Online Booking',
+    title: 'Specialist OPD Consultations',
     description:
-      'Patients browse active departments, select a specialist, and book shift-aware outpatient slots.',
-    icon: CalendarCheck,
+      'Explore active City Care Hospital departments, specialist credentials, and scheduled clinic timings before booking.',
+    icon: Stethoscope,
   },
   {
-    step: '02',
-    title: 'OPD Token',
+    title: 'Online Slot Appointment Booking',
     description:
-      'Automatic token assignment upon booking or reception arrival check-in with duplicate prevention.',
-    icon: ShieldCheck,
+      'Choose a convenient date and open time slot online with automatic duplicate-booking protection.',
+    icon: CalendarPlus,
   },
   {
-    step: '03',
-    title: 'Live Wait Tracking',
+    title: 'Live OPD Token & Wait Tracking',
     description:
-      'Real-time queue position and waiting-time estimation synced to doctor consultation pace and delays.',
-    icon: Clock,
+      'Receive your OPD token upon booking or arrival and view estimated waiting times from home.',
+    icon: Ticket,
   },
   {
-    step: '04',
-    title: 'Email Updates',
+    title: 'Walk-In & Reception Check-In',
     description:
-      'Verified confirmation, rescheduling, and delay intimations sent directly via Gmail SMTP.',
+      'Hospital receptionists help walk-in and arriving patients check in smoothly and join the live doctor queue.',
+    icon: ClipboardCheck,
+  },
+  {
+    title: 'Verified Email Confirmations',
+    description:
+      'Receive instant appointment confirmations, rescheduling alerts, and delay updates via email.',
     icon: Mail,
+  },
+  {
+    title: 'Senior-Friendly Guided Flow',
+    description:
+      'Step-by-step navigation with large buttons, clear text, and calm high-contrast screens for every patient.',
+    icon: ShieldCheck,
   },
 ];
 
+const PATIENT_STEPS = [
+  {
+    step: '01',
+    title: 'Sign In or Register',
+    description: 'Create your patient profile once or sign in securely with your email.',
+    icon: UserPlus,
+  },
+  {
+    step: '02',
+    title: 'Choose Clinic & Doctor',
+    description: 'Browse real hospital departments and pick an active specialist.',
+    icon: Stethoscope,
+  },
+  {
+    step: '03',
+    title: 'Pick Date & Time',
+    description: 'Tap an open day and consultation slot that fits your schedule.',
+    icon: CalendarCheck,
+  },
+  {
+    step: '04',
+    title: 'Track Token & Visit',
+    description: 'Check your OPD token number and live wait estimate before arriving.',
+    icon: Clock,
+  },
+];
+
+function AvailabilityTag({ status }) {
+  const normalized = String(status || '').toUpperCase();
+  const isAvailable = normalized === 'AVAILABLE' || normalized === 'ON_DUTY';
+  const isBusy = normalized === 'IN_CONSULTATION' || normalized === 'DELAYED';
+
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+        isAvailable
+          ? 'bg-[#eaf8ee] text-[#14532d]'
+          : isBusy
+          ? 'bg-[#e8eef8] text-[#1b3687]'
+          : 'bg-slate-100 text-slate-600'
+      }`}
+    >
+      <span
+        className={`h-1.5 w-1.5 rounded-full ${
+          isAvailable ? 'bg-[#15803d]' : isBusy ? 'bg-[#1b3687]' : 'bg-slate-400'
+        }`}
+      />
+      {normalized === 'AVAILABLE'
+        ? 'Available'
+        : normalized === 'IN_CONSULTATION'
+        ? 'In Consultation'
+        : normalized === 'ON_BREAK'
+        ? 'On Break'
+        : normalized === 'DELAYED'
+        ? 'Delayed'
+        : normalized === 'UNAVAILABLE'
+        ? 'Unavailable'
+        : status || 'Scheduled'}
+    </span>
+  );
+}
+
 export default function App() {
   const [apiStatus, setApiStatus] = useState('checking');
+  const [departments, setDepartments] = useState([]);
+  const [doctors, setDoctors] = useState([]);
+  const [directoryLoading, setDirectoryLoading] = useState(true);
+  const [directoryError, setDirectoryError] = useState('');
+  const [selectedDeptId, setSelectedDeptId] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showAllDoctors, setShowAllDoctors] = useState(false);
 
   const patientBaseUrl = getPatientPortalBaseUrl();
   const hospitalBaseUrl = getHospitalPortalBaseUrl();
@@ -63,29 +143,93 @@ export default function App() {
   const patientHomeUrl = buildPortalUrl(patientBaseUrl, '/');
   const patientLoginUrl = buildPortalUrl(patientBaseUrl, '/login');
   const patientRegisterUrl = buildPortalUrl(patientBaseUrl, '/register');
+  const patientBookUrl = buildPortalUrl(patientBaseUrl, '/book');
+  const patientDiscoverUrl = buildPortalUrl(patientBaseUrl, '/discover');
 
   const hospitalHomeUrl = buildPortalUrl(hospitalBaseUrl, '/');
   const hospitalLoginUrl = buildPortalUrl(hospitalBaseUrl, '/login');
 
-  useEffect(() => {
-    let active = true;
+  const loadDirectory = useCallback(async (signal) => {
+    setDirectoryLoading(true);
+    setDirectoryError('');
+    try {
+      const [healthRes, deptRes, docRes] = await Promise.all([
+        fetch(`${API_BASE_URL}/health`, { method: 'GET', signal }).catch(() => null),
+        fetch(`${API_BASE_URL}/api/v1/admin/departments?active_only=true`, {
+          method: 'GET',
+          signal,
+        }),
+        fetch(`${API_BASE_URL}/api/v1/admin/doctors?active_only=true`, {
+          method: 'GET',
+          signal,
+        }),
+      ]);
 
-    async function checkBackend() {
-      try {
-        const res = await fetch(`${API_BASE_URL}/health`, { method: 'GET' });
-        if (!active) return;
-        setApiStatus(res.ok ? 'online' : 'standby');
-      } catch {
-        if (!active) return;
-        setApiStatus('standby');
+      setApiStatus(healthRes?.ok || deptRes.ok ? 'online' : 'standby');
+
+      if (!deptRes.ok || !docRes.ok) {
+        throw new Error('Unable to load live departments and doctors from the hospital server.');
       }
-    }
 
-    checkBackend();
-    return () => {
-      active = false;
-    };
+      const [deptJson, docJson] = await Promise.all([deptRes.json(), docRes.json()]);
+      setDepartments(Array.isArray(deptJson) ? deptJson : []);
+      setDoctors(Array.isArray(docJson) ? docJson : []);
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+      setApiStatus('standby');
+      setDirectoryError(
+        'Live clinic directory is temporarily unreachable. You can still enter either portal below.'
+      );
+    } finally {
+      setDirectoryLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    loadDirectory(controller.signal);
+    return () => controller.abort();
+  }, [loadDirectory]);
+
+  const deptMap = useMemo(() => {
+    const map = new Map();
+    for (const dept of departments) {
+      map.set(dept.department_id, dept);
+    }
+    return map;
+  }, [departments]);
+
+  const doctorCountByDept = useMemo(() => {
+    const counts = new Map();
+    for (const doc of doctors) {
+      counts.set(doc.department_id, (counts.get(doc.department_id) || 0) + 1);
+    }
+    return counts;
+  }, [doctors]);
+
+  const filteredDoctors = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return doctors.filter((doc) => {
+      if (selectedDeptId && doc.department_id !== selectedDeptId) return false;
+      if (!q) return true;
+      const deptName = deptMap.get(doc.department_id)?.name || '';
+      return (
+        doc.full_name.toLowerCase().includes(q) ||
+        doc.specialization.toLowerCase().includes(q) ||
+        deptName.toLowerCase().includes(q)
+      );
+    });
+  }, [doctors, selectedDeptId, searchQuery, deptMap]);
+
+  const visibleDoctors = showAllDoctors ? filteredDoctors : filteredDoctors.slice(0, 6);
+
+  const handleHeroSearch = (e) => {
+    e.preventDefault();
+    const target = document.getElementById('doctors');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <div
@@ -93,51 +237,67 @@ export default function App() {
       className="relative min-h-screen w-full overflow-x-clip flex flex-col bg-[#f5f8fc] text-slate-900"
     >
       {/* Top Clinical Utility Strip */}
-      <div className="hidden border-b border-white/10 bg-[#09254a] text-slate-200 sm:block">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-1.5 text-[11px] font-medium sm:px-6">
-          <div className="flex items-center gap-2 text-cyan-100/90">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+      <div className="hidden border-b border-white/10 bg-[#142a6b] text-slate-100 sm:block">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-1.5 text-xs font-medium sm:px-6">
+          <div className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#77e58c]" />
             <span>
-              City Care Hospital • Outpatient Care, Live Queue &amp; Dynamic Scheduling Platform
+              City Care Hospital • Outpatient Care, Live OPD Tokens &amp; Specialist Appointments
             </span>
           </div>
-          <div className="flex items-center gap-4 text-cyan-100">
+          <div className="flex items-center gap-4 text-[#b8f3c4]">
             <a href={patientHomeUrl} className="transition-colors hover:text-white">
               Patient Portal
             </a>
             <span className="text-white/25">|</span>
             <a href={hospitalHomeUrl} className="transition-colors hover:text-white">
-              Staff &amp; Doctor Portal
+              Doctor &amp; Staff Portal
             </a>
           </div>
         </div>
       </div>
 
-      {/* Sticky White Clinical Header */}
+      {/* Sticky White Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 shadow-2xs backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
+          <a href="#top" className="flex min-w-0 items-center gap-3">
             <CityCareLogo className="h-10 w-10 shrink-0 shadow-2xs" />
             <div className="min-w-0">
               <p className="truncate text-sm font-bold tracking-tight text-[#1b3687]">
                 City Care Hospital
               </p>
-              <p className="truncate text-[11px] font-semibold tracking-wide text-teal-700">
-                Unified OPD Access Gateway
+              <p className="truncate text-[11px] font-semibold tracking-wide text-slate-600">
+                Outpatient Care &amp; OPD Services
               </p>
             </div>
-          </div>
+          </a>
+
+          <nav className="hidden items-center gap-5 text-sm font-semibold text-slate-700 lg:flex">
+            <a href="#services" className="transition-colors hover:text-[#1b3687]">
+              Services
+            </a>
+            <a href="#departments" className="transition-colors hover:text-[#1b3687]">
+              Departments
+            </a>
+            <a href="#doctors" className="transition-colors hover:text-[#1b3687]">
+              Doctors
+            </a>
+            <a href="#portals" className="transition-colors hover:text-[#1b3687]">
+              Portals
+            </a>
+          </nav>
 
           <div className="flex shrink-0 items-center gap-2">
             <a
-              href={patientHomeUrl}
-              className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-[#1b3687] transition-colors hover:border-[#77e58c] hover:bg-[#eaf8ee] sm:inline-flex"
+              href={patientBookUrl}
+              className="hidden items-center gap-1.5 rounded-full bg-[#77e58c] px-4 py-2 text-xs font-bold text-[#0b2347] shadow-2xs transition-colors hover:bg-[#5fd877] sm:inline-flex"
             >
-              Patient Portal
+              <CalendarPlus className="h-3.5 w-3.5" />
+              Book Appointment
             </a>
             <a
               href={hospitalHomeUrl}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#1b3687] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#142a6b]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#1b3687] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#142a6b]"
             >
               Doctor &amp; Staff
               <ArrowRight className="h-3.5 w-3.5 text-[#77e58c]" />
@@ -146,198 +306,382 @@ export default function App() {
         </div>
       </header>
 
-      {/* Architectural Sketch Hero Showcase */}
-      <section className="border-b border-slate-200/70 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc]">
-        <div className="mx-auto max-w-6xl px-4 pb-12 pt-5 sm:px-6 sm:pb-16 sm:pt-7">
-          <div className="flex items-center justify-between gap-3 pb-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1b3687] shadow-2xs">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#1b3687]" />
-              Out Patient Centre
-            </span>
-            <a
-              href={patientHomeUrl}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-[#e8eef8] px-4 py-1.5 text-xs font-bold text-[#1b3687] transition-colors hover:bg-[#dce6f7]"
-            >
-              <CalendarPlus className="h-3.5 w-3.5" />
-              Book Appointment
-            </a>
-          </div>
+      {/* Consumer Hospital Hero */}
+      <section
+        id="top"
+        className="border-b border-slate-200/80 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc]"
+      >
+        <div className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 sm:pb-16 sm:pt-10">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Hero Left */}
+            <div className="min-w-0 space-y-5 lg:col-span-7">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1b3687]">
+                <ShieldCheck className="h-4 w-4 text-[#1b3687]" />
+                City Care Out Patient Centre
+              </span>
 
-          <HospitalSketchIllustration className="mx-auto w-full max-w-2xl" />
+              <h1 className="text-3xl font-extrabold tracking-tight text-[#1b3687] sm:text-5xl sm:leading-[1.12]">
+                Trusted Outpatient Care, Clear Waiting Times.
+              </h1>
+
+              <p className="max-w-xl text-base leading-relaxed text-slate-700">
+                Explore City Care Hospital’s active clinics and doctors, book your OPD slot online,
+                and follow your live queue token from the comfort of home.
+              </p>
+
+              {/* Live Directory Search */}
+              <form
+                onSubmit={handleHeroSearch}
+                className="flex flex-col gap-2 rounded-2xl border-2 border-slate-300 bg-white p-1.5 shadow-xs sm:flex-row sm:items-center"
+              >
+                <div className="relative flex-1">
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search a department or doctor (e.g. Cardiology, Orthopaedics)..."
+                    className="min-h-[46px] w-full rounded-xl py-2 pl-11 pr-3 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[#1b3687] px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#142a6b]"
+                >
+                  Find Care
+                </button>
+              </form>
+
+              {/* Primary Consumer Actions */}
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <a
+                  href={patientHomeUrl}
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#77e58c] px-6 py-3 text-base font-bold text-[#0b2347] shadow-sm transition-colors hover:bg-[#5fd877]"
+                >
+                  <CalendarPlus className="h-5 w-5" />
+                  Book OPD Appointment
+                </a>
+                <a
+                  href={patientLoginUrl}
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-[#1b3687] bg-white px-6 py-3 text-base font-bold text-[#1b3687] transition-colors hover:bg-[#eff4fb]"
+                >
+                  Patient Sign In
+                </a>
+              </div>
+
+              {/* Honest Live Hospital Counts */}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-sm font-semibold text-slate-700">
+                <span className="inline-flex items-center gap-2">
+                  <Building2 className="h-4 w-4 text-[#1b3687]" />
+                  {directoryLoading ? 'Loading clinics...' : `${departments.length} Active Clinics`}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Stethoscope className="h-4 w-4 text-[#1b3687]" />
+                  {directoryLoading ? 'Loading doctors...' : `${doctors.length} Specialist Doctors`}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-[#14532d]" />
+                  Online Token &amp; Wait Estimates
+                </span>
+              </div>
+            </div>
+
+            {/* Hero Right Architectural Sketch & City Care Emblem */}
+            <div className="min-w-0 lg:col-span-5">
+              <div className="overflow-hidden rounded-[28px] border-2 border-slate-200 bg-white shadow-sm">
+                <div className="bg-gradient-to-b from-white via-[#f9fbff] to-[#eef4fc] px-3 pt-4 pb-6">
+                  <HospitalSketchIllustration className="mx-auto w-full" />
+                </div>
+                <div className="-mt-5 rounded-t-[24px] bg-white px-5 pb-6 pt-5 text-center shadow-[0_-6px_20px_-8px_rgba(15,35,95,0.08)]">
+                  <CityCareBrandMark
+                    compact
+                    subtitle="We care. Smarter OPD. Better experience."
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-12 sm:px-6 sm:pb-16">
-        {/* Overlapping White City Care Brand Card + Portal Dock */}
-        <section className="relative z-10 -mt-10 rounded-[28px] border border-slate-200/90 bg-white p-5 shadow-[0_16px_44px_-12px_rgba(27,54,135,0.18)] sm:-mt-12 sm:p-8">
-          <CityCareBrandMark subtitle="We care. Smarter OPD. Better experience." />
-
-          <p className="mx-auto mt-3 max-w-2xl text-center text-xs leading-relaxed text-slate-600 sm:text-sm">
-            Select your City Care Hospital portal below to book outpatient appointments and track live
-            queue tokens, or sign in as hospital staff to coordinate OPD operations.
-          </p>
-
-          <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
-            {/* Patient Portal Card */}
-            <div className="flex min-w-0 flex-col justify-between rounded-2xl border-2 border-slate-200/90 bg-[#fbfdff] p-5 transition-colors hover:border-[#77e58c] sm:p-6">
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687]">
-                    <Users className="h-5 w-5" />
-                  </span>
-                  <span className="rounded-full bg-[#eaf8ee] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1b3687]">
-                    For Patients
-                  </span>
-                </div>
-
-                <h2 className="mt-4 text-xl font-extrabold tracking-tight text-[#1b3687]">
-                  Patient Care Portal
-                </h2>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  Discover active City Care departments and doctors, book outpatient consultation slots,
-                  and view your live queue token and waiting estimate.
-                </p>
-
-                <ul className="mt-4 space-y-2 text-xs text-slate-600 sm:text-sm">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                    <span>Browse active specialists &amp; consultation timings</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                    <span>Instant OPD token &amp; live waiting-time tracking</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="mt-6 flex flex-col gap-2.5 border-t border-slate-100 pt-5 sm:flex-row">
-                <a
-                  href={patientHomeUrl}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#77e58c] px-5 py-3 text-xs font-bold text-[#0b2347] shadow-sm transition-colors hover:bg-[#5fd877] sm:text-sm"
-                >
-                  Open Patient Portal
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-                <div className="flex gap-2">
-                  <a
-                    href={patientLoginUrl}
-                    className="inline-flex flex-1 items-center justify-center rounded-full border-2 border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-[#1b3687] transition-colors hover:border-[#1b3687]"
-                  >
-                    Sign In
-                  </a>
-                  <a
-                    href={patientRegisterUrl}
-                    className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
-                  >
-                    <UserPlus className="h-3.5 w-3.5" />
-                    Register
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Hospital Management Portal Card */}
-            <div className="flex min-w-0 flex-col justify-between rounded-2xl border-2 border-slate-200/90 bg-[#fbfdff] p-5 transition-colors hover:border-[#1b3687]/40 sm:p-6">
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1b3687]">
-                    <Building2 className="h-5 w-5" />
-                  </span>
-                  <span className="rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1b3687]">
-                    For Doctors &amp; Staff
-                  </span>
-                </div>
-
-                <h2 className="mt-4 text-xl font-extrabold tracking-tight text-[#1b3687]">
-                  Hospital Management Portal
-                </h2>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  Role-based clinical workspace for Doctors, Receptionists, and Hospital Admins to
-                  coordinate live OPD queues, check-ins, shifts, and schedule approvals.
-                </p>
-
-                <ul className="mt-4 space-y-2 text-xs text-slate-600 sm:text-sm">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1b3687]" />
-                    <span>Doctor Queue &amp; Reception Check-In / Walk-In Desk</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1b3687]" />
-                    <span>Admin departments, staff accounts, shifts &amp; reports</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="mt-6 flex flex-col gap-2.5 border-t border-slate-100 pt-5 sm:flex-row">
-                <a
-                  href={hospitalHomeUrl}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#1b3687] px-5 py-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#142a6b] sm:text-sm"
-                >
-                  Open Staff Portal
-                  <ArrowRight className="h-4 w-4 text-[#77e58c]" />
-                </a>
-                <a
-                  href={hospitalLoginUrl}
-                  className="inline-flex items-center justify-center rounded-full border-2 border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-[#1b3687] transition-colors hover:border-[#1b3687]"
-                >
-                  Staff Sign In
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* 3-Item Quick Bottom Utility Bar */}
-          <div className="mt-7 grid grid-cols-3 gap-2 border-t border-slate-100 pt-5 text-center sm:mx-auto sm:max-w-lg">
-            <a href={patientHomeUrl} className="group flex flex-col items-center">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687] transition-colors group-hover:bg-[#d5f3de]">
-                <CalendarPlus className="h-4 w-4" />
-              </span>
-              <span className="mt-1.5 text-[11px] font-semibold text-slate-800">
-                Book OPD
-              </span>
-            </a>
-
-            <a href={patientLoginUrl} className="group flex flex-col items-center">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687] transition-colors group-hover:bg-[#d5f3de]">
-                <Users className="h-4 w-4" />
-              </span>
-              <span className="mt-1.5 text-[11px] font-semibold text-slate-800">
-                Patient Sign In
-              </span>
-            </a>
-
-            <a href={hospitalLoginUrl} className="group flex flex-col items-center">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687] transition-colors group-hover:bg-[#d5f3de]">
-                <Stethoscope className="h-4 w-4" />
-              </span>
-              <span className="mt-1.5 text-[11px] font-semibold text-slate-800">
-                Doctor &amp; Staff
-              </span>
-            </a>
-          </div>
-        </section>
-
-        {/* 4-Step Digital OPD Journey */}
-        <section className="mt-12 space-y-5">
-          <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+      <main className="mx-auto w-full max-w-6xl flex-1 space-y-14 px-4 py-12 sm:px-6 sm:py-16">
+        {/* SECTION 1: Consumer Hospital Services */}
+        <section id="services" className="space-y-6">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#1b3687]">
-                Easy OPD Guide
+                Hospital Care Services
               </p>
-              <h2 className="text-xl font-extrabold tracking-tight text-[#1b3687] sm:text-2xl">
-                How Your Visit Works in 4 Simple Steps
+              <h2 className="text-2xl font-extrabold tracking-tight text-[#1b3687] sm:text-3xl">
+                What City Care Hospital Provides
               </h2>
             </div>
-            <p className="text-sm text-slate-600">
-              Clear, step-by-step care at City Care Hospital.
+            <p className="max-w-md text-sm text-slate-600">
+              Built to remove uncertainty from outpatient hospital visits—for patients, seniors, and
+              clinical care teams alike.
             </p>
           </div>
 
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {HOSPITAL_SERVICES.map(({ title, description, icon: Icon }) => (
+              <div
+                key={title}
+                className="flex min-w-0 flex-col justify-between rounded-2xl border-2 border-slate-200 bg-white p-5 shadow-2xs transition hover:border-[#1b3687]"
+              >
+                <div>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687]">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-4 text-base font-bold text-[#1b3687]">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 2: Live Medical Departments (from Google Sheets) */}
+        <section id="departments" className="space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#1b3687]">
+                Clinical Specialties
+              </p>
+              <h2 className="text-2xl font-extrabold tracking-tight text-[#1b3687] sm:text-3xl">
+                Active Medical Departments
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Select any clinic below to view its doctors or jump straight to appointment booking.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              {selectedDeptId && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedDeptId('')}
+                  className="rounded-full border-2 border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#1b3687] hover:border-[#1b3687]"
+                >
+                  Show All Clinics
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => loadDirectory()}
+                disabled={directoryLoading}
+                className="inline-flex items-center gap-1.5 rounded-full border-2 border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#1b3687] hover:border-[#1b3687] disabled:opacity-60"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${directoryLoading ? 'animate-spin' : ''}`} />
+                Refresh
+              </button>
+            </div>
+          </div>
+
+          {directoryError && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-slate-300 bg-white p-4 text-sm text-slate-700">
+              <span>{directoryError}</span>
+              <button
+                type="button"
+                onClick={() => loadDirectory()}
+                className="rounded-full bg-[#1b3687] px-4 py-1.5 text-xs font-bold text-white"
+              >
+                Try Again
+              </button>
+            </div>
+          )}
+
+          {directoryLoading && departments.length === 0 ? (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 animate-pulse">
+              {Array.from({ length: 4 }).map((_, idx) => (
+                <div key={idx} className="h-36 rounded-2xl border border-slate-200 bg-white p-5" />
+              ))}
+            </div>
+          ) : departments.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-600">
+              Active outpatient departments will appear here once configured by City Care Hospital
+              administrators.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {departments.map((dept) => {
+                const docCount = doctorCountByDept.get(dept.department_id) || 0;
+                const isSelected = selectedDeptId === dept.department_id;
+                return (
+                  <div
+                    key={dept.department_id}
+                    className={`flex min-w-0 flex-col justify-between rounded-2xl border-2 bg-white p-5 shadow-2xs transition ${
+                      isSelected
+                        ? 'border-[#1b3687] bg-[#eff4fb]'
+                        : 'border-slate-200 hover:border-[#1b3687]'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687]">
+                          <Building2 className="h-5 w-5" />
+                        </span>
+                        <span className="rounded-full bg-[#eaf8ee] px-3 py-1 text-xs font-bold text-[#14532d]">
+                          {docCount} {docCount === 1 ? 'Doctor' : 'Doctors'}
+                        </span>
+                      </div>
+                      <h3 className="mt-3.5 text-lg font-bold text-[#1b3687]">{dept.name}</h3>
+                      {dept.description && (
+                        <p className="mt-1 text-sm text-slate-600 line-clamp-2">
+                          {dept.description}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3.5 text-xs font-bold">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedDeptId(isSelected ? '' : dept.department_id);
+                          const el = document.getElementById('doctors');
+                          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }}
+                        className="text-[#1b3687] hover:underline"
+                      >
+                        {isSelected ? 'Showing Doctors' : 'Filter Doctors'}
+                      </button>
+                      <a
+                        href={buildPortalUrl(
+                          patientBaseUrl,
+                          `/discover?department=${dept.department_id}`
+                        )}
+                        className="inline-flex items-center gap-1 rounded-full bg-[#eaf8ee] px-3 py-1.5 text-[#1b3687] hover:bg-[#d5f3de]"
+                      >
+                        Book Clinic <ArrowRight className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        {/* SECTION 3: Real Outpatient Specialists (from Google Sheets) */}
+        <section id="doctors" className="space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#1b3687]">
+                Our Medical Team
+              </p>
+              <h2 className="text-2xl font-extrabold tracking-tight text-[#1b3687] sm:text-3xl">
+                {selectedDeptId
+                  ? `Doctors in ${deptMap.get(selectedDeptId)?.name || 'Selected Clinic'}`
+                  : 'Outpatient Specialists at City Care'}
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Real active specialist profiles and consultation timings from the hospital schedule.
+              </p>
+            </div>
+            <a
+              href={patientDiscoverUrl}
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1b3687] hover:underline"
+            >
+              Open Full Directory <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+
+          {directoryLoading && doctors.length === 0 ? (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 animate-pulse">
+              {Array.from({ length: 3 }).map((_, idx) => (
+                <div key={idx} className="h-40 rounded-2xl border border-slate-200 bg-white p-5" />
+              ))}
+            </div>
+          ) : filteredDoctors.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-600">
+              No doctors match your current filter or search.{' '}
+              {(selectedDeptId || searchQuery) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedDeptId('');
+                    setSearchQuery('');
+                  }}
+                  className="font-bold text-[#1b3687] underline"
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {visibleDoctors.map((doc) => {
+                  const dept = deptMap.get(doc.department_id);
+                  return (
+                    <div
+                      key={doc.doctor_id}
+                      className="flex min-w-0 flex-col justify-between rounded-2xl border-2 border-slate-200 bg-white p-5 shadow-2xs transition hover:border-[#1b3687]"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="inline-flex items-center rounded-full bg-[#e8eef8] px-3 py-1 text-xs font-bold text-[#1b3687]">
+                            {dept?.name || 'OPD Clinic'}
+                          </span>
+                          <AvailabilityTag status={doc.availability_status} />
+                        </div>
+                        <h3 className="mt-3.5 text-lg font-bold text-[#1b3687]">
+                          {doc.full_name}
+                        </h3>
+                        <p className="mt-0.5 text-sm text-slate-700">{doc.specialization}</p>
+                      </div>
+
+                      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5 text-sm">
+                        <span className="inline-flex items-center gap-1.5 text-slate-600">
+                          <Clock className="h-4 w-4 text-[#1b3687]" />
+                          {doc.consultation_duration_min} min visit
+                        </span>
+                        <a
+                          href={buildPortalUrl(patientBaseUrl, `/book/${doc.doctor_id}`)}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#77e58c] px-4 py-1.5 text-xs font-bold text-[#0b2347] hover:bg-[#5fd877]"
+                        >
+                          Book Visit <ArrowRight className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {filteredDoctors.length > 6 && (
+                <div className="flex justify-center pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllDoctors((prev) => !prev)}
+                    className="inline-flex min-h-[46px] items-center gap-2 rounded-full border-2 border-[#1b3687] bg-white px-6 py-2 text-sm font-bold text-[#1b3687] transition-colors hover:bg-[#eff4fb]"
+                  >
+                    {showAllDoctors
+                      ? 'Show Fewer Doctors'
+                      : `View All ${filteredDoctors.length} Specialists`}
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </section>
+
+        {/* SECTION 4: 4-Step Patient Appointment Journey */}
+        <section className="space-y-6">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#1b3687]">
+                Simple 4-Step Flow
+              </p>
+              <h2 className="text-2xl font-extrabold tracking-tight text-[#1b3687] sm:text-3xl">
+                How to Book Your Visit at City Care
+              </h2>
+            </div>
+            <p className="text-sm text-slate-600">Designed for effortless senior navigation.</p>
+          </div>
+
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {DIGITAL_JOURNEY.map(({ step, title, description, icon: Icon }) => (
+            {PATIENT_STEPS.map(({ step, title, description, icon: Icon }) => (
               <div
                 key={step}
-                className="flex min-w-0 flex-col justify-between rounded-2xl border-2 border-slate-200 bg-white p-5 shadow-2xs transition hover:border-[#77e58c]"
+                className="flex min-w-0 flex-col justify-between rounded-2xl border-2 border-slate-200 bg-white p-5 shadow-2xs"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -355,30 +699,187 @@ export default function App() {
             ))}
           </div>
         </section>
-      </main>
 
-      {/* Deep Clinical Footer */}
-      <footer className="border-t border-slate-800 bg-[#071a33] text-slate-300">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2.5 text-sm font-bold text-white">
-              <CityCareLogo className="h-7 w-7 shrink-0" />
-              <span>City Care Hospital</span>
-            </div>
-            <p className="text-xs text-slate-400">
-              Hospital OPD Intelligence — Intelligent Waiting Time, Staffing &amp; Schedule
-              Management
+        {/* SECTION 5: Dedicated Portals for Patients & Hospital Teams */}
+        <section id="portals" className="space-y-6">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#1b3687]">
+              Portal Access
             </p>
+            <h2 className="text-2xl font-extrabold tracking-tight text-[#1b3687] sm:text-3xl">
+              Enter Your City Care Portal
+            </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
-            <a href={patientHomeUrl} className="text-cyan-200 transition-colors hover:text-white">
-              Patient Portal
-            </a>
-            <span className="text-slate-600">•</span>
-            <a href={hospitalHomeUrl} className="text-cyan-200 transition-colors hover:text-white">
-              Hospital Management Portal
-            </a>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
+            {/* Patient Portal Card */}
+            <div className="flex min-w-0 flex-col justify-between rounded-3xl border-2 border-slate-200 bg-white p-6 shadow-xs">
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687]">
+                    <Users className="h-6 w-6" />
+                  </span>
+                  <span className="rounded-full bg-[#eaf8ee] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#14532d]">
+                    For Patients &amp; Families
+                  </span>
+                </div>
+
+                <h3 className="mt-4 text-xl font-extrabold text-[#1b3687]">
+                  Patient Care Portal
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700">
+                  Book doctor visits, view your OPD token, check live estimated wait times, and
+                  manage upcoming appointments.
+                </p>
+              </div>
+
+              <div className="mt-6 flex flex-col gap-2.5 border-t border-slate-100 pt-5 sm:flex-row">
+                <a
+                  href={patientHomeUrl}
+                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-[#77e58c] px-5 py-2.5 text-sm font-bold text-[#0b2347] hover:bg-[#5fd877]"
+                >
+                  Open Patient Portal
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={patientLoginUrl}
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-[#1b3687] hover:border-[#1b3687]"
+                >
+                  Sign In
+                </a>
+                <a
+                  href={patientRegisterUrl}
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-slate-200 bg-slate-50 px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-100"
+                >
+                  Register
+                </a>
+              </div>
+            </div>
+
+            {/* Hospital Staff Portal Card */}
+            <div className="flex min-w-0 flex-col justify-between rounded-3xl border-2 border-slate-200 bg-white p-6 shadow-xs">
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e8eef8] text-[#1b3687]">
+                    <Building2 className="h-6 w-6" />
+                  </span>
+                  <span className="rounded-full bg-[#e8eef8] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1b3687]">
+                    For Doctors &amp; Hospital Staff
+                  </span>
+                </div>
+
+                <h3 className="mt-4 text-xl font-extrabold text-[#1b3687]">
+                  Hospital Management Portal
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700">
+                  Dedicated clinical workspace for Doctors, Receptionists, and Hospital Admins to
+                  coordinate OPD queues, arrival check-ins, and staffing schedules.
+                </p>
+              </div>
+
+              <div className="mt-6 flex flex-col gap-2.5 border-t border-slate-100 pt-5 sm:flex-row">
+                <a
+                  href={hospitalHomeUrl}
+                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-[#1b3687] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#142a6b]"
+                >
+                  Open Staff Portal
+                  <ArrowRight className="h-4 w-4 text-[#77e58c]" />
+                </a>
+                <a
+                  href={hospitalLoginUrl}
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-[#1b3687] hover:border-[#1b3687]"
+                >
+                  Staff Sign In
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Consumer Hospital Footer */}
+      <footer className="border-t border-slate-800 bg-[#071a33] text-slate-300">
+        <div className="mx-auto max-w-6xl px-4 py-9 sm:px-6">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="space-y-3 sm:col-span-2 lg:col-span-1">
+              <div className="flex items-center gap-2.5 text-sm font-bold text-white">
+                <CityCareLogo className="h-8 w-8 shrink-0" />
+                <span>City Care Hospital</span>
+              </div>
+              <p className="text-xs leading-relaxed text-slate-400">
+                Outpatient care platform for transparent OPD appointment booking, queue tracking, and
+                coordinated doctor scheduling.
+              </p>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-white">
+                Hospital Guide
+              </p>
+              <ul className="mt-3 space-y-2 text-xs text-slate-400">
+                <li>
+                  <a href="#services" className="hover:text-white">
+                    Outpatient Services
+                  </a>
+                </li>
+                <li>
+                  <a href="#departments" className="hover:text-white">
+                    Medical Departments
+                  </a>
+                </li>
+                <li>
+                  <a href="#doctors" className="hover:text-white">
+                    Our Doctors
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-white">
+                Patient Access
+              </p>
+              <ul className="mt-3 space-y-2 text-xs text-slate-400">
+                <li>
+                  <a href={patientHomeUrl} className="hover:text-white">
+                    Patient Care Portal
+                  </a>
+                </li>
+                <li>
+                  <a href={patientBookUrl} className="hover:text-white">
+                    Book an Appointment
+                  </a>
+                </li>
+                <li>
+                  <a href={patientRegisterUrl} className="hover:text-white">
+                    Create Patient Account
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-white">
+                Hospital Staff
+              </p>
+              <ul className="mt-3 space-y-2 text-xs text-slate-400">
+                <li>
+                  <a href={hospitalHomeUrl} className="hover:text-white">
+                    Hospital Management Portal
+                  </a>
+                </li>
+                <li>
+                  <a href={hospitalLoginUrl} className="hover:text-white">
+                    Doctor &amp; Staff Sign In
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col gap-2 border-t border-slate-800 pt-5 text-[11px] text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+            <span>City Care Hospital — Outpatient Department Services</span>
+            <span>Real-time clinic and specialist availability powered by Hospital OPD Intelligence.</span>
           </div>
         </div>
       </footer>
