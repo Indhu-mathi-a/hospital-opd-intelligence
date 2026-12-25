@@ -280,9 +280,9 @@ export function AppShell() {
                     to={to}
                     end={to === '/' || to === '/admin'}
                     className={({ isActive }) =>
-                      `inline-flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-all ${isActive
-                        ? 'bg-blue-50 text-blue-700 ring-1 ring-blue-200/70'
-                        : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
+                      `inline-flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold transition-all ${isActive
+                        ? 'bg-[#eaf8ee] text-[#1b3687] ring-1 ring-[#86df9b]'
+                        : 'text-slate-700 hover:bg-slate-100 hover:text-[#1b3687]'
                       }`
                     }
                   >
@@ -385,7 +385,7 @@ export function AppShell() {
           </div>
 
           <div className="mt-8 flex flex-col gap-2 border-t border-slate-800 pt-5 text-[11px] text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-            <span>Hospital OPD Intelligence — Hospital Management Portal</span>
+            <span>City Care Hospital — Hospital Management Portal</span>
             <span>Staff accounts are provisioned &amp; governed by Hospital Admin.</span>
           </div>
         </div>
@@ -405,8 +405,8 @@ export function AppShell() {
                 className={({ isActive }) =>
                   `flex flex-col items-center justify-center gap-0.5 rounded-xl px-1.5 py-1.5 text-[10px] font-semibold transition-colors ${
                     isActive
-                      ? 'bg-blue-50 text-blue-700'
-                      : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
+                      ? 'bg-[#eaf8ee] text-[#1b3687]'
+                      : 'text-slate-500 hover:bg-slate-50 hover:text-[#1b3687]'
                   }`
                 }
               >

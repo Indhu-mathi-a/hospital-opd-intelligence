@@ -328,7 +328,7 @@ export function ShiftManagementPage() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6">
           <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
             <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
@@ -582,7 +582,7 @@ export function ShiftManagementPage() {
                             {isEditing ? (
                               <form onSubmit={handleSaveEdit} className="space-y-3" noValidate>
                                 {editError && <ErrorBanner message={editError} />}
-                                <div className="grid gap-3 sm:grid-cols-3">
+                                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                                   <div>
                                     <label className="block text-xs font-medium text-slate-700">
                                       Day

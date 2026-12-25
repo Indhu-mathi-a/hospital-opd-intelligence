@@ -74,29 +74,26 @@ function DashboardSkeleton() {
   );
 }
 
-function StatCard({ label, value, hint, icon: Icon, tone = 'indigo' }) {
+function StatCard({ label, value, hint, icon: Icon, tone = 'navy' }) {
   const toneStyles = {
-    indigo: 'bg-blue-50 text-blue-700',
-    teal: 'bg-blue-50 text-blue-700',
-    amber: 'bg-amber-50 text-amber-700',
-    emerald: 'bg-emerald-50 text-emerald-700',
-    sky: 'bg-sky-50 text-sky-700',
-    rose: 'bg-rose-50 text-rose-700',
+    navy: 'bg-[#e8eef8] text-[#1b3687]',
+    mint: 'bg-[#eaf8ee] text-[#1b3687]',
+    muted: 'bg-slate-100 text-[#1b3687]',
   };
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-300">
+    <div className="min-w-0 rounded-2xl border-2 border-slate-200 bg-white p-5 shadow-2xs transition hover:border-[#1b3687]">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-slate-500">{label}</span>
+        <span className="text-xs font-bold uppercase tracking-wide text-slate-600">{label}</span>
         <span
-          className={`flex h-8 w-8 items-center justify-center rounded-xl ${
-            toneStyles[tone] || toneStyles.indigo
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+            toneStyles[tone] || toneStyles.navy
           }`}
         >
           <Icon className="h-4 w-4" />
         </span>
       </div>
-      <p className="mt-3 text-2xl font-bold tracking-tight text-slate-900">{value}</p>
-      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+      <p className="mt-3 text-2xl font-extrabold tracking-tight text-[#1b3687]">{value}</p>
+      {hint && <p className="mt-1 text-xs text-slate-600">{hint}</p>}
     </div>
   );
 }
@@ -193,37 +190,39 @@ export function RoleOverviewDashboard() {
   return (
     <div className="space-y-6">
       {/* Welcome & Date Banner */}
-      <section className="rounded-3xl border border-blue-100/80 bg-gradient-to-b from-[#eaf2ff] via-[#f5f9ff] to-white p-6 shadow-sm sm:p-8">
+      <section className="rounded-3xl border-2 border-slate-200 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc] p-5 shadow-xs sm:p-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-1.5">
+          <div className="min-w-0 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100/80 px-3 py-1 text-xs font-bold text-blue-800">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-white px-3.5 py-1 text-xs font-bold text-[#1b3687]">
                 <Activity className="h-3.5 w-3.5" />
                 {roleMeta.badge}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-2xs">
-                <Calendar className="h-3.5 w-3.5 text-slate-500" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1 text-xs font-semibold text-slate-700">
+                <Calendar className="h-3.5 w-3.5 text-[#1b3687]" />
                 {formatDisplayDate(data?.date || todayIso)}
               </span>
             </div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#1b3687] sm:text-3xl">
               Welcome, {user?.full_name || 'Staff Member'}
             </h1>
-            <p className="max-w-2xl text-sm text-slate-600">{roleMeta.subtitle}</p>
+            <p className="max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">
+              {roleMeta.subtitle}
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             {data?.generated_at && (
-              <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600">
-                <Clock className="h-3.5 w-3.5 text-slate-400" />
-                Last updated: {formatTimeStamp(data.generated_at)}
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700">
+                <Clock className="h-3.5 w-3.5 text-[#1b3687]" />
+                Updated: {formatTimeStamp(data.generated_at)}
               </span>
             )}
             <button
               type="button"
               onClick={() => loadOverview()}
               disabled={overviewState.loading}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-60"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#77e58c] px-5 py-2 text-xs font-bold text-[#0b2347] shadow-2xs hover:bg-[#5fd877] disabled:opacity-60"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${overviewState.loading ? 'animate-spin' : ''}`}
@@ -241,20 +240,20 @@ export function RoleOverviewDashboard() {
       {data && (
         <>
           {/* Core Live Metrics */}
-          <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             <StatCard
               label="Today's Appointments"
               value={data.total_appointments_today}
               hint={`${data.awaiting_checkin_count} awaiting check-in • ${data.checked_in_count} arrived`}
               icon={Calendar}
-              tone="indigo"
+              tone="navy"
             />
             <StatCard
               label="Patients Waiting"
               value={waitingTotal}
               hint={`${data.waiting_count} waiting • ${data.called_count} called`}
               icon={Hourglass}
-              tone="amber"
+              tone="mint"
             />
             <StatCard
               label="Currently Consulting"
@@ -265,14 +264,14 @@ export function RoleOverviewDashboard() {
                   : 'No active consultation'
               }
               icon={Stethoscope}
-              tone="sky"
+              tone="navy"
             />
             <StatCard
               label="Completed Consultations"
               value={data.completed_count}
               hint={`${data.no_show_count} no-show • ${data.cancelled_count} cancelled`}
               icon={CheckCircle2}
-              tone="emerald"
+              tone="mint"
             />
             <StatCard
               label="Avg. Waiting Time"
@@ -283,7 +282,7 @@ export function RoleOverviewDashboard() {
                   : 'Estimated wait across active tokens'
               }
               icon={Clock}
-              tone="teal"
+              tone="navy"
             />
             {role === 'DOCTOR' ? (
               <StatCard
@@ -295,7 +294,7 @@ export function RoleOverviewDashboard() {
                     : `${data.doctor_shifts.filter((s) => !s.is_leave).length} configured shift(s)`
                 }
                 icon={UserCheck}
-                tone={data.doctor_delay_minutes > 0 ? 'amber' : 'indigo'}
+                tone="mint"
               />
             ) : (
               <StatCard
@@ -303,7 +302,7 @@ export function RoleOverviewDashboard() {
                 value={data.doctors_on_duty_count}
                 hint={`${data.active_doctors_count} active across ${data.active_departments_count} depts`}
                 icon={Users}
-                tone="indigo"
+                tone="mint"
               />
             )}
           </section>
@@ -714,38 +713,38 @@ export function RoleOverviewDashboard() {
           )}
 
           {/* Shared Upcoming Appointments & Waiting Queue Snapshots */}
-          <div className="grid gap-6 lg:grid-cols-2">
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="mb-3 flex items-center justify-between">
-                <h2 className="text-sm font-bold text-slate-900">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <section className="min-w-0 rounded-2xl border-2 border-slate-200 bg-white p-5 shadow-2xs">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <h2 className="text-base font-bold text-[#1b3687]">
                   Upcoming Appointments Today ({data.upcoming_appointments.length})
                 </h2>
                 <Link
                   to={role === 'DOCTOR' ? '/doctor/queue' : '/reception/desk'}
-                  className="text-xs font-semibold text-blue-700 hover:underline"
+                  className="text-xs font-bold text-[#1b3687] hover:underline"
                 >
                   View all
                 </Link>
               </div>
               {data.upcoming_appointments.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">
+                <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-600">
                   No upcoming scheduled appointments awaiting arrival today.
                 </p>
               ) : (
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   {data.upcoming_appointments.map((appt) => (
                     <div
                       key={appt.appointment_id}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50 px-3.5 py-2.5 text-xs"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#f8fafc] px-3.5 py-3 text-sm"
                     >
-                      <div>
-                        <p className="font-semibold text-slate-900">{appt.patient_name}</p>
-                        <p className="text-slate-600">
+                      <div className="min-w-0">
+                        <p className="truncate font-bold text-[#1b3687]">{appt.patient_name}</p>
+                        <p className="truncate text-xs text-slate-600">
                           {appt.slot_time || 'WALK_IN'} • {appt.doctor_name}
                           {appt.department_name ? ` (${appt.department_name})` : ''}
                         </p>
                       </div>
-                      <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-800">
+                      <span className="rounded-full bg-[#e8eef8] px-3 py-1 text-xs font-bold text-[#1b3687]">
                         {appt.status}
                       </span>
                     </div>
@@ -754,45 +753,45 @@ export function RoleOverviewDashboard() {
               )}
             </section>
 
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="mb-3 flex items-center justify-between">
-                <h2 className="text-sm font-bold text-slate-900">
+            <section className="min-w-0 rounded-2xl border-2 border-slate-200 bg-white p-5 shadow-2xs">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <h2 className="text-base font-bold text-[#1b3687]">
                   Live Waiting Queue ({data.waiting_queue_preview.length})
                 </h2>
                 <Link
                   to={role === 'DOCTOR' ? '/doctor/queue' : '/reception/desk'}
-                  className="text-xs font-semibold text-blue-700 hover:underline"
+                  className="text-xs font-bold text-[#1b3687] hover:underline"
                 >
                   Open queue
                 </Link>
               </div>
               {data.waiting_queue_preview.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">
+                <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-600">
                   No patients are currently waiting in the queue today.
                 </p>
               ) : (
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   {data.waiting_queue_preview.map((item) => (
                     <div
                       key={item.token_id}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50 px-3.5 py-2.5 text-xs"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#f8fafc] px-3.5 py-3 text-sm"
                     >
-                      <div>
-                        <span className="font-mono font-bold text-slate-900">
+                      <div className="min-w-0">
+                        <span className="font-mono font-extrabold text-[#1b3687]">
                           {item.token_code}
                         </span>
-                        <span className="ml-2 font-semibold text-slate-800">
+                        <span className="ml-2 font-bold text-slate-900">
                           {item.patient_name}
                         </span>
-                        <p className="text-slate-600">
+                        <p className="truncate text-xs text-slate-600">
                           {item.doctor_name} • Est. wait ~{item.estimated_wait_minutes} min
                         </p>
                       </div>
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                        className={`rounded-full px-3 py-1 text-xs font-bold ${
                           item.status === 'CALLED'
-                            ? 'bg-sky-50 text-sky-800 border border-sky-200'
-                            : 'bg-amber-50 text-amber-800 border border-amber-200'
+                            ? 'bg-[#eaf8ee] text-[#14532d]'
+                            : 'bg-[#e8eef8] text-[#1b3687]'
                         }`}
                       >
                         {item.status}

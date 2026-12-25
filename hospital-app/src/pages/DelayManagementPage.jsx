@@ -194,7 +194,7 @@ export function DelayManagementPage() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Left: Report / Resolve Delay */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm self-start">
           <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
@@ -347,7 +347,7 @@ export function DelayManagementPage() {
               Historical Delay Log ({filteredHistory.length})
             </h2>
 
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <select
                 disabled={isDoctorOnly}
                 value={filterDoctorId}

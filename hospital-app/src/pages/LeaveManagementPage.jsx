@@ -258,7 +258,7 @@ export function LeaveManagementPage() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Left: Record Leave Form */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm self-start">
           <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
@@ -480,7 +480,7 @@ export function LeaveManagementPage() {
               </div>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input

@@ -603,7 +603,7 @@ export function ReceptionistDashboardPage() {
         <div className="space-y-6">
           {/* Filters + Call Next */}
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-5">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-5">
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-600">Department</label>
                 <select
@@ -1181,7 +1181,7 @@ export function ReceptionistDashboardPage() {
 
       {/* TAB 2: WALK-IN REGISTRATION & SLOT BOOKING */}
       {activeTab === 'walkin' && (
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Left: Patient Search / Selection / New Registration */}
           <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
@@ -1245,7 +1245,7 @@ export function ReceptionistDashboardPage() {
 
             {showNewPatientForm ? (
               <form onSubmit={handleRegisterNewPatient} className="space-y-3">
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
                     <label className="mb-1 block text-xs font-semibold text-slate-700">Full Name *</label>
                     <input
@@ -1421,7 +1421,7 @@ export function ReceptionistDashboardPage() {
               2. Select Active Department, Doctor &amp; Available Slot
             </h2>
 
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-700">Department *</label>
                 <select
@@ -1612,7 +1612,7 @@ export function ReceptionistDashboardPage() {
 
           {patientError && <ErrorBanner message={patientError} />}
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div className="space-y-2">
               {patientResults.map((p) => (
                 <button

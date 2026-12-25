@@ -237,7 +237,7 @@ export function DoctorQueuePage() {
             <button
               type="button"
               onClick={() => loadDoctorQueue()}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-slate-50"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border-2 border-slate-300 bg-white px-4 py-1.5 text-xs font-bold text-[#1b3687] hover:border-[#1b3687]"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${queueState.loading ? 'animate-spin' : ''}`} />
               Refresh Queue
@@ -254,7 +254,7 @@ export function DoctorQueuePage() {
                   description: `Advances the next WAITING token on ${queueDate} to CALLED.`,
                 })
               }
-              className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#77e58c] px-5 py-2 text-xs font-bold text-[#0b2347] hover:bg-[#5fd877] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <PhoneCall className="h-3.5 w-3.5" />
               Call Next Patient
@@ -313,9 +313,9 @@ export function DoctorQueuePage() {
       ) : (
         <>
           {/* Current In-Consultation + Called Spotlight */}
-          <div className="grid gap-4 lg:grid-cols-2">
-            <section className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm">
-              <h2 className="text-sm font-bold text-blue-900">Currently In Consultation</h2>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <section className="min-w-0 rounded-2xl border-2 border-[#1b3687]/30 bg-white p-5 shadow-2xs">
+              <h2 className="text-sm font-bold text-[#1b3687]">Currently In Consultation</h2>
               {queueData?.current_token ? (
                 <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>

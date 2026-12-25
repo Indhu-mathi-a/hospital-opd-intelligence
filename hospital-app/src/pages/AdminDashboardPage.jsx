@@ -55,39 +55,38 @@ export function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Report Header */}
-      <section className="rounded-3xl border border-blue-100/90 bg-gradient-to-br from-[#eaf2ff] via-[#f5f9ff] to-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_12px_30px_-10px_rgba(37,99,235,0.1)] sm:p-7">
+      <section className="rounded-3xl border-2 border-slate-200 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc] p-5 shadow-xs sm:p-7">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100/80 px-3 py-1 text-xs font-bold text-blue-800">
+          <div className="min-w-0 space-y-1.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-white px-3.5 py-1 text-xs font-bold text-[#1b3687]">
               <BarChart3 className="h-3.5 w-3.5" />
               Operational Reports &amp; Analytics
             </span>
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#1b3687] sm:text-3xl">
               OPD Performance &amp; Utilization Report
             </h1>
-            <p className="text-sm text-slate-600">
-              Doctor workload, department volume, waiting-time metrics, and shift utilization
-              computed directly from Google Sheets.
+            <p className="text-sm text-slate-700">
+              Doctor workload, department volume, waiting-time metrics, and shift utilization.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <label className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700">
-              <Calendar className="h-3.5 w-3.5 text-slate-500" />
+            <label className="inline-flex min-h-[42px] items-center gap-2 rounded-full border-2 border-slate-300 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700">
+              <Calendar className="h-3.5 w-3.5 text-[#1b3687]" />
               <span>Date:</span>
               <input
                 id="admin-report-date"
                 type="date"
                 value={reportDate}
                 onChange={(e) => setReportDate(e.target.value)}
-                className="bg-transparent font-semibold text-slate-900 focus:outline-none"
+                className="bg-transparent font-bold text-[#1b3687] focus:outline-none"
               />
             </label>
             <button
               type="button"
               onClick={() => loadReport(reportDate)}
               disabled={reportState.loading}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-60"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#77e58c] px-5 py-2 text-xs font-bold text-[#0b2347] shadow-2xs hover:bg-[#5fd877] disabled:opacity-60"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${reportState.loading ? 'animate-spin' : ''}`} />
               Refresh Report
@@ -98,7 +97,7 @@ export function AdminDashboardPage() {
 
       {reportState.loading && !report && (
         <div className="space-y-4 animate-pulse">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {Array.from({ length: 4 }).map((_, idx) => (
               <div key={idx} className="h-28 rounded-2xl border border-slate-200 bg-white p-5" />
             ))}
@@ -174,7 +173,7 @@ export function AdminDashboardPage() {
                 <Clock className="h-4 w-4 text-blue-600" />
                 Waiting-Time Analysis
               </h2>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
                   <p className="text-xs text-slate-500">Token Sample Size</p>
                   <p className="mt-1 text-xl font-bold text-slate-900">{waitStats.sample_size}</p>
@@ -208,7 +207,7 @@ export function AdminDashboardPage() {
           )}
 
           {/* Doctor Workload & Department Volume */}
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
               <h2 className="mb-4 flex items-center gap-2 text-base font-bold text-slate-900">
                 <Stethoscope className="h-4 w-4 text-blue-600" />
