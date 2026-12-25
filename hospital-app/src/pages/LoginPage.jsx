@@ -12,7 +12,6 @@ import {
   Mail,
   ShieldCheck,
   Stethoscope,
-  Users,
 } from 'lucide-react';
 import { CityCareBrandMark } from '../components/CityCareBrandMark';
 import { ErrorBanner } from '../components/ErrorBanner';
@@ -46,18 +45,6 @@ function isRouteAllowedForRole(path, role) {
 }
 
 const ROLE_LOGIN_CONFIG = {
-  staff: {
-    key: 'staff',
-    tabLabel: 'All Staff',
-    deskBadge: 'Staff Desk',
-    brandSubtitle: 'Staff & Doctor Clinical Operations Portal',
-    heading: 'Staff Sign In',
-    description: 'Sign in with your City Care Hospital Admin, Receptionist, or Doctor account.',
-    emailLabel: 'Staff Email',
-    emailPlaceholder: 'staff@citycarehospital.org',
-    submitLabel: 'Sign In',
-    icon: Users,
-  },
   admin: {
     key: 'admin',
     tabLabel: 'Admin',
@@ -100,11 +87,10 @@ const ROLE_LOGIN_CONFIG = {
 };
 
 function inferRoleFromRoute(pathname) {
-  if (!pathname) return 'staff';
-  if (pathname.startsWith('/doctor')) return 'doctor';
+  if (!pathname) return 'doctor';
   if (pathname.startsWith('/reception')) return 'receptionist';
   if (pathname.startsWith('/admin')) return 'admin';
-  return 'staff';
+  return 'doctor';
 }
 
 export function LoginPage() {
@@ -117,7 +103,7 @@ export function LoginPage() {
   const activeRoleKey = ROLE_LOGIN_CONFIG[rawRoleParam]
     ? rawRoleParam
     : inferRoleFromRoute(location.state?.from?.pathname);
-  const roleMeta = ROLE_LOGIN_CONFIG[activeRoleKey] || ROLE_LOGIN_CONFIG.staff;
+  const roleMeta = ROLE_LOGIN_CONFIG[activeRoleKey] || ROLE_LOGIN_CONFIG.doctor;
   const DeskIcon = roleMeta.icon;
 
   const [email, setEmail] = useState('');
@@ -133,11 +119,7 @@ export function LoginPage() {
 
   const handleSelectRoleTab = (key) => {
     setError('');
-    if (key === 'staff') {
-      setSearchParams({}, { replace: true, state: location.state });
-    } else {
-      setSearchParams({ role: key }, { replace: true, state: location.state });
-    }
+    setSearchParams({ role: key }, { replace: true, state: location.state });
   };
 
   const handleSubmit = async (e) => {
@@ -192,10 +174,10 @@ export function LoginPage() {
           {/* Role Sign-In Switcher */}
           <div
             role="tablist"
-            aria-label="Choose staff sign-in portal"
-            className="mt-5 grid grid-cols-4 gap-1.5 rounded-2xl bg-slate-100 p-1"
+            aria-label="Choose sign-in role"
+            className="mt-5 grid grid-cols-3 gap-1.5 rounded-2xl bg-slate-100 p-1"
           >
-            {['staff', 'doctor', 'receptionist', 'admin'].map((key) => {
+            {['doctor', 'receptionist', 'admin'].map((key) => {
               const cfg = ROLE_LOGIN_CONFIG[key];
               const isSelected = activeRoleKey === key;
               return (
