@@ -58,7 +58,7 @@ export function AppShell() {
             className="inline-flex items-center gap-1 font-semibold text-[#b8f3c4] transition-colors hover:text-white"
           >
             <ArrowLeftRight className="h-3.5 w-3.5" />
-            Portal Gateway
+            Hospital Home
           </a>
         </div>
       </div>
@@ -312,7 +312,7 @@ export function AppShell() {
                 <li>Role-Protected Access</li>
                 <li>
                   <a href={landingUrl} className="text-blue-300 hover:text-white">
-                    Back to Portal Gateway →
+                    City Care Hospital Home →
                   </a>
                 </li>
               </ul>

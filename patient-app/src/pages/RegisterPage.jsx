@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
-  ArrowLeftRight,
   CalendarPlus,
   Eye,
   EyeOff,
@@ -14,15 +13,6 @@ import { ErrorBanner } from '../components/ErrorBanner';
 import { HospitalSketchIllustration } from '../components/HospitalSketchIllustration';
 import { useAuth } from '../hooks/useAuth';
 import { extractApiError } from '../utils/errorParser';
-
-function getLandingPortalUrl() {
-  const configured = import.meta.env.VITE_LANDING_URL;
-  if (configured && configured.trim()) return configured.trim();
-  if (typeof window !== 'undefined' && import.meta.env.DEV && window.location.port === '5173') {
-    return `${window.location.protocol}//${window.location.hostname}:5175/`;
-  }
-  return '/';
-}
 
 export function RegisterPage() {
   const { isAuthenticated, register } = useAuth();
@@ -46,7 +36,6 @@ export function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
-  const landingUrl = getLandingPortalUrl();
 
   if (isAuthenticated) {
     return <Navigate to={redirectTarget} replace />;
@@ -309,8 +298,8 @@ export function RegisterPage() {
             </button>
           </form>
 
-          {/* Bottom 3-Icon Clinical Utility Bar */}
-          <div className="mt-7 grid grid-cols-3 gap-2 border-t border-slate-100 pt-5 text-center">
+          {/* Bottom Clinical Utility Bar */}
+          <div className="mt-7 grid grid-cols-2 gap-3 border-t border-slate-100 pt-5 text-center">
             <Link to="/login" className="group flex flex-col items-center">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687] transition-colors group-hover:bg-[#d5f3de]">
                 <LogIn className="h-4 w-4" />
@@ -326,15 +315,6 @@ export function RegisterPage() {
                 OPD Overview
               </span>
             </Link>
-
-            <a href={landingUrl} className="group flex flex-col items-center">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687] transition-colors group-hover:bg-[#d5f3de]">
-                <ArrowLeftRight className="h-4 w-4" />
-              </span>
-              <span className="mt-1.5 text-[11px] font-semibold text-slate-800">
-                Portal Gateway
-              </span>
-            </a>
           </div>
         </div>
       </div>
