@@ -92,8 +92,6 @@ export function DoctorDetailPage() {
         </button>
       </div>
 
-      <PatientFlowStepper currentStep={2} />
-
       {detailState.loading && (
         <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
           <LoadingSpinner label="Loading doctor profile and schedule..." />
@@ -243,6 +241,8 @@ export function DoctorDetailPage() {
             nextTo={`/book/${doctor.doctor_id}`}
             nextLabel={`Next Step: Book ${doctor.full_name}`}
           />
+
+          <PatientFlowStepper currentStep={2} />
         </>
       )}
     </div>

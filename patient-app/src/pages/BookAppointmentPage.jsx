@@ -411,15 +411,12 @@ export function BookAppointmentPage() {
   }
 
   const slots = slotsState.data || [];
-  const currentStep = !selectedDoctorId ? 1 : !selectedDate || !selectedSlot ? 2 : 3;
 
   return (
     <div className="space-y-6">
-      <PatientFlowStepper currentStep={3} />
-
-      <section className="rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-xs sm:p-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1.5">
+      <section className="rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
             <Link
               to="/dashboard"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1b3687] hover:underline"
@@ -430,8 +427,11 @@ export function BookAppointmentPage() {
             <h1 className="text-2xl font-extrabold tracking-tight text-[#1b3687] sm:text-3xl">
               Book a Doctor Appointment
             </h1>
-            <p className="text-sm text-slate-700 sm:text-base">
-              Follow the 3 simple steps below to reserve your City Care Hospital visit.
+            <p className="text-sm text-slate-700">
+              Choose your doctor, date, and open time below.{' '}
+              <a href="#guided-flow" className="font-bold text-[#1b3687] underline">
+                Need a step-by-step guide?
+              </a>
             </p>
           </div>
 
@@ -439,40 +439,11 @@ export function BookAppointmentPage() {
             type="button"
             onClick={() => loadDirectory()}
             disabled={directoryState.loading}
-            className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-full border-2 border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#1b3687] hover:border-[#1b3687] disabled:opacity-60"
+            className="inline-flex min-h-[42px] items-center gap-2 self-start rounded-full border-2 border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#1b3687] hover:border-[#1b3687] disabled:opacity-60"
           >
             <RefreshCw className={`h-4 w-4 ${directoryState.loading ? 'animate-spin' : ''}`} />
             Refresh List
           </button>
-        </div>
-
-        {/* Senior-Friendly 3-Step Visual Progress Guide */}
-        <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-          {[
-            { num: 1, title: 'Step 1: Choose Doctor', sub: 'Pick clinic & specialist' },
-            { num: 2, title: 'Step 2: Pick Date & Time', sub: 'Tap an open time box' },
-            { num: 3, title: 'Step 3: Confirm Visit', sub: 'Get your OPD token' },
-          ].map((step) => {
-            const isActive = currentStep === step.num;
-            const isDone = currentStep > step.num;
-            return (
-              <div
-                key={step.num}
-                className={`rounded-2xl border-2 px-4 py-3 ${
-                  isActive
-                    ? 'border-[#1b3687] bg-[#eff4fb]'
-                    : isDone
-                    ? 'border-[#77e58c] bg-[#eaf8ee]'
-                    : 'border-slate-200 bg-slate-50/70'
-                }`}
-              >
-                <p className="text-sm font-bold text-[#1b3687]">
-                  {isDone ? `✓ ${step.title}` : step.title}
-                </p>
-                <p className="mt-0.5 text-xs text-slate-600">{step.sub}</p>
-              </div>
-            );
-          })}
         </div>
       </section>
 
@@ -820,6 +791,8 @@ export function BookAppointmentPage() {
         nextTo="/dashboard"
         nextLabel="Go to My Appointments"
       />
+
+      <PatientFlowStepper currentStep={3} />
     </div>
   );
 }

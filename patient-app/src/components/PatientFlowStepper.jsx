@@ -67,19 +67,22 @@ export function PatientFlowStepper({ currentStep }) {
 
   return (
     <section
+      id="guided-flow"
       aria-label="Appointment navigation flow"
       className="rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-xs sm:p-6"
     >
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-[#1b3687]">
-            Guided Patient Flow
+            Need Help Booking?
           </p>
           <h2 className="text-lg font-extrabold tracking-tight text-[#1b3687] sm:text-xl">
-            Follow These 4 Simple Steps
+            How It Works — 4 Simple Steps
           </h2>
         </div>
-        <p className="text-sm text-slate-600">Tap any step box below to go directly there.</p>
+        <p className="text-sm text-slate-600">
+          First time visiting? Tap any step below if you need guidance.
+        </p>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

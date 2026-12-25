@@ -447,9 +447,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Senior-Friendly Interactive 4-Step Appointment Flow */}
-      <PatientFlowStepper currentStep={isAuthenticated ? 2 : 1} />
-
       {/* AUTHENTICATED PATIENT OVERVIEW SECTION (Summary + Next Appointment + Live Queue) */}
       {isAuthenticated && user && (
         <section className="space-y-6">
@@ -858,6 +855,9 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Optional Lower Guide Flow for New or Senior Patients */}
+      <PatientFlowStepper currentStep={isAuthenticated ? 2 : 1} />
     </div>
   );
 }

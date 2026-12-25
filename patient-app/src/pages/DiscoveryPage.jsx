@@ -130,8 +130,6 @@ export function DiscoveryPage() {
         </div>
       </section>
 
-      <PatientFlowStepper currentStep={2} />
-
       <section className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
@@ -303,6 +301,8 @@ export function DiscoveryPage() {
         nextTo="/book"
         nextLabel="Next Step: Pick Date & Time"
       />
+
+      <PatientFlowStepper currentStep={2} />
     </div>
   );
 }
