@@ -81,6 +81,13 @@ export function DashboardPage() {
 
   const profile = profileState.data;
   const appointments = appointmentsState.data || [];
+  const nextUpcoming = appointments.find((a) =>
+    ['SCHEDULED', 'BOOKED', 'CONFIRMED', 'RESCHEDULED', 'CHECKED_IN', 'IN_CONSULTATION'].includes(
+      a.status
+    )
+  );
+  const nextDoc = nextUpcoming ? doctorLookup[nextUpcoming.doctor_id] : null;
+  const nextDept = nextUpcoming ? departmentLookup[nextUpcoming.department_id] : null;
 
   return (
     <div className="space-y-6">
@@ -140,62 +147,115 @@ export function DashboardPage() {
         </div>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section id="profile" className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:p-6">
-          <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-            <User className="h-4 w-4 text-blue-600" />
-            Patient Profile
-          </h2>
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <div className="min-w-0 space-y-6 lg:col-span-5">
+          <section
+            id="profile"
+            className="rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+          >
+            <h2 className="flex items-center gap-2 text-lg font-extrabold text-[#1b3687]">
+              <User className="h-5 w-5" />
+              Patient Profile
+            </h2>
 
-          {profileState.loading && <LoadingSpinner label="Loading patient profile..." />}
-          {!profileState.loading && profileState.error && (
-            <div className="mt-4">
-              <ErrorBanner message={profileState.error} onRetry={() => loadDashboard()} />
-            </div>
-          )}
-          {!profileState.loading && !profileState.error && profile && (
-            <dl className="mt-4 space-y-3 text-sm">
-              <div className="flex flex-col gap-1 border-b border-slate-100 pb-2 sm:flex-row sm:items-center sm:justify-between">
-                <dt className="flex items-center gap-2 text-slate-500">
-                  <Mail className="h-4 w-4 shrink-0" />
-                  Email
-                </dt>
-                <dd className="break-all font-medium text-slate-900 sm:text-right">{profile.email}</dd>
+            {profileState.loading && <LoadingSpinner label="Loading patient profile..." />}
+            {!profileState.loading && profileState.error && (
+              <div className="mt-4">
+                <ErrorBanner message={profileState.error} onRetry={() => loadDashboard()} />
               </div>
-              <div className="flex flex-col gap-1 border-b border-slate-100 pb-2 sm:flex-row sm:items-center sm:justify-between">
-                <dt className="flex items-center gap-2 text-slate-500">
-                  <Phone className="h-4 w-4 shrink-0" />
-                  Phone
-                </dt>
-                <dd className="font-medium text-slate-900">{profile.phone}</dd>
-              </div>
-              <div className="flex flex-col gap-1 border-b border-slate-100 pb-2 sm:flex-row sm:items-center sm:justify-between">
-                <dt className="flex items-center gap-2 text-slate-500">
-                  <Calendar className="h-4 w-4 shrink-0" />
-                  Date of Birth
-                </dt>
-                <dd className="font-medium text-slate-900">{profile.date_of_birth}</dd>
-              </div>
-              <div className="flex flex-col gap-1 border-b border-slate-100 pb-2 sm:flex-row sm:items-center sm:justify-between">
-                <dt className="text-slate-500">Gender</dt>
-                <dd className="font-medium text-slate-900">{profile.gender}</dd>
-              </div>
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-                <dt className="flex items-center gap-2 text-slate-500">
-                  <MapPin className="h-4 w-4 shrink-0" />
-                  Address
-                </dt>
-                <dd className="break-words font-medium text-slate-900 sm:text-right">
-                  {profile.address || 'Not provided'}
-                </dd>
-              </div>
-            </dl>
-          )}
-        </section>
+            )}
+            {!profileState.loading && !profileState.error && profile && (
+              <dl className="mt-4 space-y-3 text-sm">
+                <div className="flex flex-col gap-1 border-b border-slate-100 pb-2.5 sm:flex-row sm:items-center sm:justify-between">
+                  <dt className="flex items-center gap-2 text-slate-600">
+                    <Mail className="h-4 w-4 shrink-0 text-[#1b3687]" />
+                    Email
+                  </dt>
+                  <dd className="break-all font-semibold text-slate-900 sm:text-right">
+                    {profile.email}
+                  </dd>
+                </div>
+                <div className="flex flex-col gap-1 border-b border-slate-100 pb-2.5 sm:flex-row sm:items-center sm:justify-between">
+                  <dt className="flex items-center gap-2 text-slate-600">
+                    <Phone className="h-4 w-4 shrink-0 text-[#1b3687]" />
+                    Phone
+                  </dt>
+                  <dd className="font-semibold text-slate-900">{profile.phone}</dd>
+                </div>
+                <div className="flex flex-col gap-1 border-b border-slate-100 pb-2.5 sm:flex-row sm:items-center sm:justify-between">
+                  <dt className="flex items-center gap-2 text-slate-600">
+                    <Calendar className="h-4 w-4 shrink-0 text-[#1b3687]" />
+                    Date of Birth
+                  </dt>
+                  <dd className="font-semibold text-slate-900">{profile.date_of_birth}</dd>
+                </div>
+                <div className="flex flex-col gap-1 border-b border-slate-100 pb-2.5 sm:flex-row sm:items-center sm:justify-between">
+                  <dt className="text-slate-600">Gender</dt>
+                  <dd className="font-semibold text-slate-900">{profile.gender}</dd>
+                </div>
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                  <dt className="flex items-center gap-2 text-slate-600">
+                    <MapPin className="h-4 w-4 shrink-0 text-[#1b3687]" />
+                    Address
+                  </dt>
+                  <dd className="break-words font-semibold text-slate-900 sm:text-right">
+                    {profile.address || 'Not provided'}
+                  </dd>
+                </div>
+              </dl>
+            )}
+          </section>
 
-        <section id="history" className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:p-6">
-          <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-            <Calendar className="h-4 w-4 text-blue-600" />
+          {/* Compact Next Visit Token Summary */}
+          {!appointmentsState.loading && !appointmentsState.error && (
+            <section className="rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-base font-extrabold text-[#1b3687]">Next Upcoming Visit</h2>
+                <span className="rounded-full bg-[#eaf8ee] px-3 py-0.5 text-xs font-bold text-[#14532d]">
+                  {nextUpcoming ? 'Active' : 'Open'}
+                </span>
+              </div>
+
+              {nextUpcoming ? (
+                <div className="mt-3 space-y-2 rounded-2xl border border-slate-200 bg-[#f8fafc] p-4 text-sm">
+                  <p className="font-mono text-lg font-extrabold text-[#1b3687]">
+                    {nextUpcoming.token_code || nextUpcoming.token_id}
+                  </p>
+                  <p className="font-bold text-slate-900">
+                    {nextDoc?.full_name || nextUpcoming.doctor_id}
+                    {nextDept?.name ? ` • ${nextDept.name}` : ''}
+                  </p>
+                  <p className="text-slate-700">
+                    {nextUpcoming.appointment_date} at {nextUpcoming.slot_time}
+                  </p>
+                  {nextUpcoming.estimated_wait_minutes !== null && (
+                    <p className="text-xs font-semibold text-[#14532d]">
+                      Est. waiting time: ~{nextUpcoming.estimated_wait_minutes} min
+                    </p>
+                  )}
+                </div>
+              ) : (
+                <div className="mt-3 space-y-3 text-sm text-slate-600">
+                  <p>No upcoming appointments scheduled right now.</p>
+                  <Link
+                    to="/book"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#77e58c] px-4 py-2 text-sm font-bold text-[#0b2347] hover:bg-[#5fd877]"
+                  >
+                    <CalendarPlus className="h-4 w-4" />
+                    Book an Appointment
+                  </Link>
+                </div>
+              )}
+            </section>
+          )}
+        </div>
+
+        <section
+          id="history"
+          className="min-w-0 rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-xs sm:p-6 lg:col-span-7"
+        >
+          <h2 className="flex items-center gap-2 text-lg font-extrabold text-[#1b3687]">
+            <Calendar className="h-5 w-5" />
             Appointment History
           </h2>
 

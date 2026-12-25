@@ -64,7 +64,7 @@ export function AppShell() {
       </div>
 
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 shadow-2xs backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <Link to="/" className="flex min-w-0 items-center gap-3">
             <CityCareLogo className="h-10 w-10 shrink-0 shadow-2xs" />
             <div className="min-w-0">
@@ -77,14 +77,14 @@ export function AppShell() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-1.5 lg:flex">
+          <nav className="hidden items-center gap-1 lg:flex">
             {navItems.map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={to === '/'}
                 className={({ isActive }) =>
-                  `inline-flex min-h-[40px] items-center gap-2 rounded-full px-3.5 py-2 text-sm font-bold transition-colors ${isActive
+                  `inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-bold transition-colors ${isActive
                     ? 'bg-[#eaf8ee] text-[#1b3687] ring-1 ring-[#86df9b]'
                     : 'text-slate-700 hover:bg-slate-100 hover:text-[#1b3687]'
                   }`
