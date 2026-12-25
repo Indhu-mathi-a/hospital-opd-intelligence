@@ -90,7 +90,7 @@ export function HomePage() {
       <section className="relative overflow-hidden rounded-3xl border-2 border-slate-200 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc] p-4 shadow-xs sm:px-7 sm:py-6">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch lg:gap-x-7 lg:gap-y-3.5">
           {/* Hero Sketch Illustration (1st on mobile, top-right on desktop) */}
-          <div className="order-1 min-w-0 lg:order-none lg:col-span-5 lg:col-start-8 lg:row-start-1">
+          <div className="order-1 min-w-0 md:mx-auto md:w-full md:max-w-lg lg:order-none lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:max-w-none">
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white px-2.5 pt-2.5 pb-1 shadow-xs">
               <HospitalSketchIllustration className="mx-auto w-full" />
             </div>
@@ -198,7 +198,7 @@ export function HomePage() {
                 </span>
               </div>
 
-              <div className="space-y-2">
+              <div className="grid grid-cols-1 gap-2 md:grid-cols-3 lg:grid-cols-1">
                 <Link
                   to="/login?role=admin"
                   className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#f8fafc] p-2.5 transition-colors hover:border-[#1b3687]"

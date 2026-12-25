@@ -402,9 +402,9 @@ export default function App() {
             </div>
 
             {/* Hero Right Architectural Sketch & City Care Emblem (1st on mobile, 2nd on desktop) */}
-            <div className="order-1 min-w-0 lg:order-2 lg:col-span-5">
+            <div className="order-1 min-w-0 md:mx-auto md:w-full md:max-w-lg lg:order-2 lg:col-span-5 lg:max-w-none">
               <div className="overflow-hidden rounded-[28px] border-2 border-slate-200 bg-white shadow-sm">
-                <div className="bg-gradient-to-b from-white via-[#f9fbff] to-[#eef4fc] px-3 pt-4 pb-6">
+                <div className="bg-white px-3 pt-4 pb-6">
                   <HospitalSketchIllustration className="mx-auto w-full" />
                 </div>
                 <div className="-mt-5 rounded-t-[24px] bg-white px-5 pb-6 pt-5 text-center shadow-[0_-6px_20px_-8px_rgba(15,35,95,0.08)]">
@@ -419,7 +419,7 @@ export default function App() {
         </div>
       </section>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 space-y-14 px-4 py-12 sm:px-6 sm:py-16">
+      <main className="mx-auto w-full max-w-6xl flex-1 space-y-10 px-4 py-8 sm:space-y-12 sm:px-6 sm:py-10 lg:space-y-14 lg:py-12">
         {/* SECTION 0: About City Care Hospital & Hospital Details */}
         <section id="about" className="space-y-6">
           <div>

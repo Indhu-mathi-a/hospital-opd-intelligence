@@ -94,7 +94,6 @@ export function LoginPage() {
     ? rawRoleParam
     : inferRoleFromRoute(location.state?.from?.pathname);
   const roleMeta = ROLE_LOGIN_CONFIG[activeRoleKey] || ROLE_LOGIN_CONFIG.doctor;
-  const DeskIcon = roleMeta.icon;
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -140,19 +139,10 @@ export function LoginPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md py-2 sm:py-6">
-      <div className="overflow-hidden rounded-[28px] border border-slate-200/80 bg-[#f7fafe] shadow-[0_14px_44px_-12px_rgba(27,54,135,0.18)]">
+    <div className="mx-auto w-full max-w-md md:max-w-[460px] py-2 sm:py-4 lg:py-6">
+      <div className="overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-[0_14px_44px_-12px_rgba(27,54,135,0.16)]">
         {/* Architectural Hospital Header */}
-        <div className="relative bg-gradient-to-b from-white via-[#f9fbff] to-[#eef4fc] px-2 pt-3 pb-7">
-          <div className="flex justify-end px-2 pb-1">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-[#e8eef8] px-3.5 py-1.5 text-xs font-bold text-[#1b3687] transition-colors hover:bg-[#dce6f7]"
-            >
-              <DeskIcon className="h-3.5 w-3.5" />
-              {roleMeta.deskBadge}
-            </Link>
-          </div>
+        <div className="bg-white px-3 pt-4 pb-8 sm:px-4">
           <HospitalSketchIllustration className="mx-auto w-full max-w-md" />
         </div>
 
