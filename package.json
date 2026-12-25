@@ -1,0 +1,8 @@
+{
+  "name": "city-care-hospital-opd",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:cloudflare": "node scripts/build-cloudflare.mjs"
+  }
+}
