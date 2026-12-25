@@ -1,0 +1,15 @@
+{
+  "name": "hospital-opd-intelligence",
+  "main": "./src/worker.js",
+  "compatibility_date": "2026-12-25",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  }
+}

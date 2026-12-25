@@ -55,13 +55,6 @@ copyDir(path.join(landingDir, 'dist'), outDir);
 copyDir(path.join(patientDir, 'dist'), path.join(outDir, 'patient'));
 copyDir(path.join(hospitalDir, 'dist'), path.join(outDir, 'hospital'));
 
-const redirects = [
-  '/patient/* /patient/index.html 200',
-  '/hospital/* /hospital/index.html 200',
-  '/* /index.html 200',
-  '',
-].join('\n');
-
 const headers = [
   '/*',
   '  X-Content-Type-Options: nosniff',
@@ -79,7 +72,6 @@ const headers = [
   '',
 ].join('\n');
 
-fs.writeFileSync(path.join(outDir, '_redirects'), redirects, 'utf8');
 fs.writeFileSync(path.join(outDir, '_headers'), headers, 'utf8');
 
 console.log('\nCloudflare Pages unified bundle created at:', outDir);
