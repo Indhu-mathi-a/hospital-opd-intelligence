@@ -83,22 +83,34 @@ export function AppShell() {
   }
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-clip flex flex-col bg-[#f6f9fc] text-slate-900">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_80%_60%_at_50%_-15%,rgba(37,99,235,0.09),transparent)]"
-      />
-      <header className="sticky top-0 z-30 border-b border-slate-200/75 bg-white/85 backdrop-blur-md">
+    <div className="relative min-h-screen w-full overflow-x-clip flex flex-col bg-[#f5f8fc] text-slate-900">
+      <div className="hidden border-b border-white/10 bg-[#09254a] text-slate-200 sm:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5 text-[11px] font-medium sm:px-6">
+          <div className="flex items-center gap-2 text-cyan-100/90">
+            <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+            <span>Clinical Operations Suite • Live OPD Queues, Staffing &amp; Dynamic Schedules</span>
+          </div>
+          <a
+            href={landingUrl}
+            className="inline-flex items-center gap-1 font-semibold text-cyan-200 transition-colors hover:text-white"
+          >
+            <ArrowLeftRight className="h-3 w-3" />
+            Portal Gateway
+          </a>
+        </div>
+      </div>
+
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 shadow-2xs backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <Link to="/" className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/20">
-              <Building2 className="h-5 w-5" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0a2a54] via-[#0f3f7a] to-[#1a5aa3] text-white shadow-md shadow-[#0a2a54]/20 ring-1 ring-white/20">
+              <Building2 className="h-5 w-5 text-cyan-200" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold tracking-tight text-slate-900">
+              <p className="truncate text-sm font-bold tracking-tight text-[#0a2a54]">
                 Hospital OPD Intelligence
               </p>
-              <p className="truncate text-[11px] font-semibold tracking-wide text-blue-700">
+              <p className="truncate text-[11px] font-semibold tracking-wide text-teal-700">
                 Hospital Management Portal
               </p>
             </div>

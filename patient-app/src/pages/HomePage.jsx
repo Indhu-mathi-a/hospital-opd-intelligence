@@ -248,44 +248,48 @@ export function HomePage() {
 
   return (
     <div className="space-y-8 sm:space-y-10">
-      {/* Editorial 2-Column Hero */}
-      <section className="relative overflow-hidden rounded-2xl border border-blue-100/90 bg-gradient-to-br from-[#eaf2ff] via-[#f5f9ff] to-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_16px_38px_-14px_rgba(37,99,235,0.14)] sm:rounded-3xl sm:p-8 lg:p-10">
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-9">
+      {/* Deep Medical Blue Clinical Hero */}
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#08244a] via-[#0f3f7a] to-[#1a5aa3] p-4 text-white shadow-[0_18px_40px_-14px_rgba(10,42,84,0.35)] sm:rounded-3xl sm:p-8 lg:p-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-teal-400/15 blur-3xl"
+        />
+        <div className="relative grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-9">
           {/* Hero Left */}
           <div className="min-w-0 space-y-4 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-start sm:gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/80 bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-800 shadow-2xs">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/30 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-200 backdrop-blur-xs">
                 {isAuthenticated && user ? (
                   <>
-                    <ShieldCheck className="h-3.5 w-3.5 text-blue-600" />
+                    <ShieldCheck className="h-3.5 w-3.5 text-teal-300" />
                     Patient Care Session
                   </>
                 ) : (
                   'Outpatient OPD Guidance'
                 )}
               </span>
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
-                <Clock className="h-3 w-3 text-blue-600" />
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-cyan-100/90">
+                <Clock className="h-3 w-3 text-teal-300" />
                 {formatDisplayDate(todayIso)}
               </span>
             </div>
 
-            <h1 className="text-2xl font-extrabold tracking-[-0.02em] text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+            <h1 className="text-2xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
               {isAuthenticated && user
                 ? `Welcome back, ${user.full_name}.`
                 : 'Navigate hospital OPD services with confidence.'}
             </h1>
 
-            <p className="max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p className="max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
               {isAuthenticated
                 ? 'View your next OPD visit, real-time waiting estimates, and active hospital departments in one place.'
                 : 'Check live department availability, book outpatient consultation slots, and track your OPD token and estimated wait time.'}
             </p>
 
-            {/* Search Bar */}
+            {/* Integrated White Search Bar */}
             <form
               onSubmit={handleHeroSearch}
-              className="flex flex-col gap-2 rounded-2xl border border-blue-100 bg-white p-1.5 shadow-sm sm:flex-row sm:items-center"
+              className="flex flex-col gap-2 rounded-2xl border border-white/20 bg-white p-1.5 shadow-lg shadow-black/15 sm:flex-row sm:items-center"
             >
               <div className="relative flex-1">
                 <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
@@ -299,16 +303,16 @@ export function HomePage() {
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 px-5 py-2.5 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 transition-all hover:from-blue-500 hover:to-blue-700"
+                className="inline-flex items-center justify-center rounded-xl bg-teal-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm shadow-teal-700/20 transition-all hover:bg-teal-700"
               >
-                Search
+                Find Doctor
               </button>
             </form>
 
             {/* Live Active Department Chips (from Google Sheets only) */}
             {activeDepartments.length > 0 && (
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="font-medium text-slate-500">Departments:</span>
+                <span className="font-medium text-cyan-100/85">Departments:</span>
                 {activeDepartments.slice(0, 4).map((dept) => (
                   <Link
                     key={dept.department_id}
@@ -327,7 +331,7 @@ export function HomePage() {
                           },
                         }
                     }
-                    className="rounded-lg border border-blue-100 bg-white px-2.5 py-1 font-medium text-slate-700 shadow-2xs transition-colors hover:border-blue-300 hover:text-blue-700"
+                    className="rounded-lg border border-white/20 bg-white/10 px-2.5 py-1 font-medium text-white backdrop-blur-xs transition-colors hover:border-teal-300 hover:bg-white/20"
                   >
                     {dept.name}
                   </Link>
@@ -338,10 +342,10 @@ export function HomePage() {
 
           {/* Hero Right Floating Card */}
           <div className="min-w-0 lg:col-span-5">
-            <div className="rounded-2xl border border-blue-100/90 bg-white/95 p-4 shadow-[0_8px_28px_-8px_rgba(37,99,235,0.14)] sm:p-5">
+            <div className="rounded-2xl border border-white/20 bg-white p-4 text-slate-900 shadow-xl shadow-black/15 sm:p-5">
               <div className="mb-3.5 flex items-center justify-between gap-2">
-                <h2 className="text-sm font-bold text-slate-900">Find the right patient service</h2>
-                <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
+                <h2 className="text-sm font-bold text-[#0a2a54]">Find the right patient service</h2>
+                <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800">
                   Live data
                 </span>
               </div>
@@ -349,32 +353,32 @@ export function HomePage() {
               <div className="space-y-2.5">
                 <Link
                   to="/book"
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/70 p-3 transition-all hover:border-blue-300 hover:bg-blue-50/60"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/75 p-3 transition-all hover:border-teal-300 hover:bg-teal-50/50"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-xs">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-teal-700 text-white shadow-xs">
                       <CalendarPlus className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-bold text-slate-900">OPD appointments</p>
+                      <p className="truncate text-xs font-bold text-[#0a2a54]">OPD appointments</p>
                       <p className="truncate text-[11px] text-slate-500">
                         Online slot booking &amp; token generation
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600" />
+                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-teal-700" />
                 </Link>
 
                 <Link
                   to={isAuthenticated ? '/dashboard' : '/register'}
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/70 p-3 transition-all hover:border-blue-300 hover:bg-blue-50/60"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/75 p-3 transition-all hover:border-teal-300 hover:bg-teal-50/50"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-xs">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0a2a54] to-[#1a5aa3] text-white shadow-xs">
                       <User className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-bold text-slate-900">
+                      <p className="truncate text-xs font-bold text-[#0a2a54]">
                         {isAuthenticated ? 'Patient dashboard' : 'OPD registration'}
                       </p>
                       <p className="truncate text-[11px] text-slate-500">
@@ -384,19 +388,19 @@ export function HomePage() {
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600" />
+                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-teal-700" />
                 </Link>
 
                 <Link
                   to="/discover"
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/70 p-3 transition-all hover:border-blue-300 hover:bg-blue-50/60"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/75 p-3 transition-all hover:border-teal-300 hover:bg-teal-50/50"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-xs">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f3f7a] to-teal-700 text-white shadow-xs">
                       <Stethoscope className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-bold text-slate-900">
+                      <p className="truncate text-xs font-bold text-[#0a2a54]">
                         Doctor schedules &amp; wait estimates
                       </p>
                       <p className="truncate text-[11px] text-slate-500">
@@ -405,7 +409,7 @@ export function HomePage() {
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-600" />
+                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-teal-700" />
                 </Link>
               </div>
             </div>
@@ -680,7 +684,10 @@ export function HomePage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+              Centres of Outpatient Care
+            </p>
+            <h2 className="text-lg font-extrabold tracking-tight text-[#0a2a54] sm:text-xl">
               Active Hospital Doctors &amp; Departments
             </h2>
             <p className="text-xs text-slate-500 sm:text-sm">
@@ -689,7 +696,7 @@ export function HomePage() {
           </div>
           <Link
             to="/discover"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0f3f7a] hover:text-teal-700 hover:underline"
           >
             Browse all doctors <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -713,33 +720,36 @@ export function HomePage() {
               return (
                 <div
                   key={doc.doctor_id}
-                  className="flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition hover:border-blue-300"
+                  className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xs transition hover:border-teal-300 hover:shadow-sm"
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="inline-flex items-center rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-700">
-                        {dept?.name || 'OPD Department'}
-                      </span>
-                      <AvailabilityBadge status={doc.availability_status} />
+                  <div className="h-1 w-full bg-gradient-to-r from-[#0f3f7a] to-teal-500" />
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="inline-flex items-center rounded-md border border-teal-200/70 bg-teal-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-800">
+                          {dept?.name || 'OPD Department'}
+                        </span>
+                        <AvailabilityBadge status={doc.availability_status} />
+                      </div>
+                      <h3 className="mt-3 text-base font-bold text-[#0a2a54]">{doc.full_name}</h3>
+                      <p className="mt-0.5 text-xs text-slate-600">{doc.specialization}</p>
                     </div>
-                    <h3 className="mt-3 text-base font-bold text-slate-900">{doc.full_name}</h3>
-                    <p className="mt-0.5 text-xs text-slate-600">{doc.specialization}</p>
-                  </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
-                    <span className="text-slate-500">
-                      {doc.consultation_duration_min} min consultation
-                    </span>
-                    <Link
-                      to={isAuthenticated ? `/book/${doc.doctor_id}` : '/login'}
-                      state={
-                        isAuthenticated
-                          ? undefined
-                          : { from: { pathname: `/book/${doc.doctor_id}` } }
-                      }
-                      className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline"
-                    >
-                      Book slot <ArrowRight className="h-3 w-3" />
-                    </Link>
+                    <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
+                      <span className="text-slate-500">
+                        {doc.consultation_duration_min} min consultation
+                      </span>
+                      <Link
+                        to={isAuthenticated ? `/book/${doc.doctor_id}` : '/login'}
+                        state={
+                          isAuthenticated
+                            ? undefined
+                            : { from: { pathname: `/book/${doc.doctor_id}` } }
+                        }
+                        className="inline-flex items-center gap-1 font-semibold text-[#0f3f7a] hover:text-teal-700 hover:underline"
+                      >
+                        Book slot <ArrowRight className="h-3 w-3" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               );
@@ -752,20 +762,20 @@ export function HomePage() {
       <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:rounded-3xl sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 space-y-2">
-            <h2 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
+            <h2 className="text-base font-bold tracking-tight text-[#0a2a54] sm:text-lg">
               Transparent OPD scheduling &amp; queue visibility
             </h2>
             <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-slate-600">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-teal-600" />
                 Live break &amp; shift-aware slots
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-teal-600" />
                 Dynamic waiting-time estimates
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-teal-600" />
                 Protected patient records
               </span>
             </div>
@@ -776,9 +786,9 @@ export function HomePage() {
               <>
                 <Link
                   to="/book"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 px-4 py-2.5 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 hover:from-blue-500 hover:to-blue-700"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#0f3f7a] to-[#0a2a54] px-4 py-2.5 text-xs font-semibold text-white shadow-sm shadow-[#0a2a54]/20 hover:from-[#16529c] hover:to-[#0d3569]"
                 >
-                  <CalendarPlus className="h-3.5 w-3.5" />
+                  <CalendarPlus className="h-3.5 w-3.5 text-cyan-300" />
                   Book Appointment
                 </Link>
                 <Link
@@ -793,9 +803,9 @@ export function HomePage() {
               <>
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 px-4 py-2.5 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 hover:from-blue-500 hover:to-blue-700"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#0f3f7a] to-[#0a2a54] px-4 py-2.5 text-xs font-semibold text-white shadow-sm shadow-[#0a2a54]/20 hover:from-[#16529c] hover:to-[#0d3569]"
                 >
-                  <LogIn className="h-3.5 w-3.5" />
+                  <LogIn className="h-3.5 w-3.5 text-cyan-300" />
                   Sign In to Portal
                 </Link>
                 <Link
