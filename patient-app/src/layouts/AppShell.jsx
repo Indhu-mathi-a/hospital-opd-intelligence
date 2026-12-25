@@ -48,7 +48,7 @@ export function AppShell() {
   return (
     <div className="relative min-h-screen w-full overflow-x-clip flex flex-col bg-[#f5f8fc] text-slate-900">
       <div className="hidden border-b border-white/10 bg-[#142a6b] text-slate-100 sm:block">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-1.5 text-xs font-medium sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5 text-xs font-medium sm:px-6">
           <div className="flex items-center gap-2 text-slate-100">
             <span className="h-1.5 w-1.5 rounded-full bg-[#77e58c]" />
             <span>City Care Hospital • Patient Care Portal &amp; Online Appointment Booking</span>
@@ -228,13 +228,13 @@ export function AppShell() {
         )}
       </header>
 
-      <main className="relative mx-auto w-full max-w-6xl min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="relative mx-auto w-full max-w-7xl min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8">
         <Outlet />
       </main>
 
       <footer className={`mt-10 border-t border-slate-800/80 bg-[#0a1628] text-slate-300 ${isAuthenticated ? 'pb-20 lg:pb-0' : ''}`}>
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-3 sm:col-span-2 lg:col-span-1">
               <div className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-1.5 text-slate-900 shadow-xs">
                 <CityCareLogo className="h-6 w-6 shrink-0" />

@@ -152,7 +152,7 @@ export function AppShell() {
               </span>
             ) : isAuthenticated && user ? (
               <div className="hidden items-center gap-2 sm:flex">
-                <span className="inline-flex max-w-[280px] items-center gap-1.5 rounded-full border border-[#86df9b] bg-[#eaf8ee] px-3 py-1 text-xs font-bold text-[#1b3687]">
+                <span className="inline-flex max-w-[340px] items-center gap-1.5 rounded-full border border-[#86df9b] bg-[#eaf8ee] px-3 py-1 text-xs font-bold text-[#1b3687]">
                   <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#1b3687]" />
                   <span className="truncate">{user.full_name}</span>
                   <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-[#1b3687]">
@@ -162,7 +162,7 @@ export function AppShell() {
                 <button
                   type="button"
                   onClick={logout}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:border-[#1b3687] hover:text-[#1b3687]"
+                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-300 px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:border-[#1b3687] hover:text-[#1b3687]"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   Sign out
@@ -296,7 +296,7 @@ export function AppShell() {
 
       <footer className={`mt-10 border-t border-slate-800/80 bg-[#0a1628] text-slate-300 ${isAuthenticated ? 'pb-20 lg:pb-0' : ''}`}>
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-3 sm:col-span-2 lg:col-span-1">
               <div className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-1.5 text-slate-900 shadow-xs">
                 <CityCareLogo className="h-6 w-6 shrink-0" />

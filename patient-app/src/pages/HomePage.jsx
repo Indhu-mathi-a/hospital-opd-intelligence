@@ -493,55 +493,55 @@ export function HomePage() {
 
               {pData && (
                 <>
-                  <div className="grid gap-4 sm:grid-cols-3">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                      <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <div className="flex min-w-0 flex-col justify-between rounded-2xl border-2 border-slate-200 bg-white p-5 shadow-2xs">
+                      <div className="flex items-start justify-between gap-2 text-xs font-bold uppercase tracking-wide text-slate-600">
                         <span>Upcoming Appointments</span>
-                        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687]">
                           <CalendarCheck className="h-4 w-4" />
                         </span>
                       </div>
-                      <p className="mt-3 text-2xl font-bold text-slate-900">{upcomingCount}</p>
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="mt-3 text-3xl font-extrabold text-[#1b3687]">{upcomingCount}</p>
+                      <p className="mt-1 text-xs text-slate-600">
                         {upcomingCount > 0 ? 'Scheduled or active visits' : 'No active visits booked'}
                       </p>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                      <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                    <div className="flex min-w-0 flex-col justify-between rounded-2xl border-2 border-slate-200 bg-white p-5 shadow-2xs">
+                      <div className="flex items-start justify-between gap-2 text-xs font-bold uppercase tracking-wide text-slate-600">
                         <span>Completed Visits</span>
-                        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#14532d]">
                           <CheckCircle2 className="h-4 w-4" />
                         </span>
                       </div>
-                      <p className="mt-3 text-2xl font-bold text-slate-900">{completedCount}</p>
-                      <p className="mt-1 text-xs text-slate-500">Consultations completed</p>
+                      <p className="mt-3 text-3xl font-extrabold text-[#1b3687]">{completedCount}</p>
+                      <p className="mt-1 text-xs text-slate-600">Consultations completed</p>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                      <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                    <div className="flex min-w-0 flex-col justify-between rounded-2xl border-2 border-slate-200 bg-white p-5 shadow-2xs">
+                      <div className="flex items-start justify-between gap-2 text-xs font-bold uppercase tracking-wide text-slate-600">
                         <span>Cancelled Appointments</span>
-                        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e8eef8] text-[#1b3687]">
                           <History className="h-4 w-4" />
                         </span>
                       </div>
-                      <p className="mt-3 text-2xl font-bold text-slate-900">{cancelledCount}</p>
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="mt-3 text-3xl font-extrabold text-[#1b3687]">{cancelledCount}</p>
+                      <p className="mt-1 text-xs text-slate-600">
                         {cancelledCount > 0 ? 'Previous cancelled bookings' : 'None cancelled'}
                       </p>
                     </div>
                   </div>
 
                   {/* Next Appointment + Live Queue */}
-                  <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                  <div className="rounded-3xl border-2 border-slate-200 bg-white p-6 shadow-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="flex items-center gap-2 text-base font-bold text-slate-900">
-                        <Calendar className="h-4 w-4 text-blue-600" />
+                      <h3 className="flex items-center gap-2 text-lg font-extrabold text-[#1b3687]">
+                        <Calendar className="h-5 w-5" />
                         Your Next Appointment
                       </h3>
                       {nextStatusBadge && (
                         <span
-                          className={`inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-semibold ${nextStatusBadge.classes}`}
+                          className={`inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-bold ${nextStatusBadge.classes}`}
                         >
                           {nextStatusBadge.label}
                         </span>
@@ -549,16 +549,16 @@ export function HomePage() {
                     </div>
 
                     {!nextAppt ? (
-                      <div className="mt-4 rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-7 text-center">
-                        <p className="text-sm font-semibold text-slate-800">
+                      <div className="mt-4 rounded-2xl border border-dashed border-slate-300 bg-[#f8fafc] p-7 text-center">
+                        <p className="text-base font-bold text-[#1b3687]">
                           You don&apos;t have any upcoming appointments.
                         </p>
-                        <p className="mt-1 text-xs text-slate-500">
+                        <p className="mt-1 text-sm text-slate-600">
                           Pick an active department and doctor consultation slot whenever you are ready.
                         </p>
                         <Link
                           to="/book"
-                          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-blue-700"
+                          className="mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#77e58c] px-6 py-2.5 text-sm font-bold text-[#0b2347] hover:bg-[#5fd877]"
                         >
                           <CalendarPlus className="h-4 w-4" />
                           Book Appointment
@@ -566,28 +566,36 @@ export function HomePage() {
                       </div>
                     ) : (
                       <div className="mt-5 space-y-4">
-                        <div className="grid gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:grid-cols-2 lg:grid-cols-4">
-                          <div className="space-y-1">
-                            <p className="text-xs font-medium text-slate-500">Doctor &amp; Specialty</p>
-                            <p className="text-sm font-bold text-slate-900">
+                        <div className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-[#f8fafc] p-4 sm:grid-cols-2 lg:grid-cols-4">
+                          <div className="min-w-0 space-y-1">
+                            <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                              Doctor &amp; Specialty
+                            </p>
+                            <p className="truncate text-sm font-bold text-[#1b3687]">
                               {nextDoctor?.full_name || nextAppt.doctor_id}
                             </p>
-                            <p className="text-xs text-slate-600">
+                            <p className="truncate text-xs text-slate-600">
                               {nextDoctor?.specialization || 'Outpatient Consultation'}
                             </p>
                           </div>
 
-                          <div className="space-y-1">
-                            <p className="text-xs font-medium text-slate-500">Department</p>
-                            <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900">
-                              <Building2 className="h-4 w-4 text-blue-600" />
-                              {nextDepartment?.name || nextAppt.department_id}
+                          <div className="min-w-0 space-y-1">
+                            <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                              Department
+                            </p>
+                            <p className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900">
+                              <Building2 className="h-4 w-4 shrink-0 text-[#1b3687]" />
+                              <span className="truncate">
+                                {nextDepartment?.name || nextAppt.department_id}
+                              </span>
                             </p>
                           </div>
 
-                          <div className="space-y-1">
-                            <p className="text-xs font-medium text-slate-500">Date &amp; Time</p>
-                            <p className="text-sm font-semibold text-slate-900">
+                          <div className="min-w-0 space-y-1">
+                            <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                              Date &amp; Time
+                            </p>
+                            <p className="text-sm font-bold text-slate-900">
                               {formatDisplayDate(nextAppt.appointment_date)}
                             </p>
                             <p className="text-xs text-slate-600">
@@ -595,34 +603,36 @@ export function HomePage() {
                             </p>
                           </div>
 
-                          <div className="space-y-1">
-                            <p className="text-xs font-medium text-slate-500">OPD Token</p>
-                            <p className="inline-flex items-center gap-1.5 font-mono text-sm font-bold text-blue-700">
-                              <Ticket className="h-4 w-4 text-blue-600" />
+                          <div className="min-w-0 space-y-1">
+                            <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                              OPD Token
+                            </p>
+                            <p className="inline-flex items-center gap-1.5 font-mono text-base font-extrabold text-[#1b3687]">
+                              <Ticket className="h-4 w-4 shrink-0 text-[#1b3687]" />
                               {liveToken?.token_code || nextAppt.token_code || 'Pending token'}
                             </p>
                           </div>
                         </div>
 
                         {isCheckedInOrActive && waitingDetail ? (
-                          <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-4 space-y-2">
+                          <div className="space-y-2 rounded-2xl border border-[#86df9b] bg-[#eaf8ee]/60 p-4">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-blue-900">
-                                <Hourglass className="h-4 w-4 text-blue-700" />
+                              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#1b3687]">
+                                <Hourglass className="h-4 w-4 text-[#1b3687]" />
                                 Live Queue &amp; Waiting Time
                               </span>
                               <button
                                 type="button"
                                 onClick={() => loadPatientData()}
-                                className="text-xs font-semibold text-blue-700 hover:underline"
+                                className="text-xs font-bold text-[#1b3687] hover:underline"
                               >
                                 Refresh wait time
                               </button>
                             </div>
-                            <div className="grid gap-3 pt-1 sm:grid-cols-3">
-                              <div>
-                                <p className="text-xs text-blue-800">Queue Position</p>
-                                <p className="text-lg font-bold text-slate-900">
+                            <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-3">
+                              <div className="min-w-0">
+                                <p className="text-xs text-slate-600">Queue Position</p>
+                                <p className="text-lg font-extrabold text-[#1b3687]">
                                   {waitingDetail.queue_position > 0
                                     ? `#${waitingDetail.queue_position}`
                                     : liveToken?.status === 'IN_CONSULTATION'
@@ -630,14 +640,14 @@ export function HomePage() {
                                       : 'Active'}
                                 </p>
                               </div>
-                              <div>
-                                <p className="text-xs text-blue-800">Estimated Wait</p>
-                                <p className="text-lg font-bold text-slate-900">
+                              <div className="min-w-0">
+                                <p className="text-xs text-slate-600">Estimated Wait</p>
+                                <p className="text-lg font-extrabold text-[#1b3687]">
                                   ~{waitingDetail.estimated_wait_minutes} min
                                 </p>
                               </div>
-                              <div>
-                                <p className="text-xs text-blue-800">Doctor Status</p>
+                              <div className="min-w-0">
+                                <p className="text-xs text-slate-600">Doctor Status</p>
                                 <p className="text-sm font-semibold text-slate-900">
                                   {waitingDetail.doctor_availability}
                                 </p>

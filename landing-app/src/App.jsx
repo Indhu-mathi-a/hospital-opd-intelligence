@@ -272,7 +272,7 @@ export default function App() {
             </div>
           </a>
 
-          <nav className="hidden items-center gap-5 text-sm font-semibold text-slate-700 lg:flex">
+          <nav className="hidden items-center gap-5 whitespace-nowrap text-sm font-semibold text-slate-700 lg:flex">
             <a href="#services" className="transition-colors hover:text-[#1b3687]">
               Services
             </a>
