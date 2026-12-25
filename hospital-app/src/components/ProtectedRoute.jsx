@@ -2,6 +2,13 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { LoadingSpinner } from './LoadingSpinner';
 
+function resolveLoginPathForRoute(pathname) {
+  if (pathname?.startsWith('/doctor')) return '/login?role=doctor';
+  if (pathname?.startsWith('/reception')) return '/login?role=receptionist';
+  if (pathname?.startsWith('/admin')) return '/login?role=admin';
+  return '/login';
+}
+
 export function ProtectedRoute({ children, allowedRoles }) {
   const { isAuthenticated, user, initializing } = useAuth();
   const location = useLocation();
@@ -11,7 +18,13 @@ export function ProtectedRoute({ children, allowedRoles }) {
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace state={{ from: location }} />;
+    return (
+      <Navigate
+        to={resolveLoginPathForRoute(location.pathname)}
+        replace
+        state={{ from: location }}
+      />
+    );
   }
 
   if (allowedRoles && user && !allowedRoles.includes(user.role)) {

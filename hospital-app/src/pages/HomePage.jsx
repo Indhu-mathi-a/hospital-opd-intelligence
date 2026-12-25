@@ -131,14 +131,18 @@ export function HomePage() {
 
             {/* Staff Role Chips */}
             <div className="flex flex-wrap items-center gap-2 text-sm">
-              <span className="font-bold text-slate-700">Staff Roles:</span>
-              {['Hospital Admin', 'Receptionist', 'Doctor'].map((roleLabel) => (
+              <span className="font-bold text-slate-700">Sign In As:</span>
+              {[
+                { label: 'Hospital Admin', to: '/login?role=admin' },
+                { label: 'Receptionist', to: '/login?role=receptionist' },
+                { label: 'Doctor', to: '/login?role=doctor' },
+              ].map((roleItem) => (
                 <Link
-                  key={roleLabel}
-                  to="/login"
+                  key={roleItem.label}
+                  to={roleItem.to}
                   className="rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-sm font-semibold text-[#1b3687] transition-colors hover:border-[#1b3687]"
                 >
-                  {roleLabel}
+                  {roleItem.label}
                 </Link>
               ))}
             </div>
@@ -160,7 +164,7 @@ export function HomePage() {
 
               <div className="space-y-2.5">
                 <Link
-                  to="/login"
+                  to="/login?role=admin"
                   className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#f8fafc] p-3.5 transition-colors hover:border-[#1b3687]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
@@ -180,7 +184,7 @@ export function HomePage() {
                 </Link>
 
                 <Link
-                  to="/login"
+                  to="/login?role=receptionist"
                   className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#f8fafc] p-3.5 transition-colors hover:border-[#1b3687]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
@@ -198,7 +202,7 @@ export function HomePage() {
                 </Link>
 
                 <Link
-                  to="/login"
+                  to="/login?role=doctor"
                   className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#f8fafc] p-3.5 transition-colors hover:border-[#1b3687]"
                 >
                   <div className="flex min-w-0 items-center gap-3">

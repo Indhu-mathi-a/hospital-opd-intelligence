@@ -777,20 +777,43 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-col gap-2.5 border-t border-slate-100 pt-5 sm:flex-row">
-                <a
-                  href={hospitalHomeUrl}
-                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-[#1b3687] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#142a6b]"
-                >
-                  Open Staff Portal
-                  <ArrowRight className="h-4 w-4 text-[#77e58c]" />
-                </a>
-                <a
-                  href={hospitalLoginUrl}
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-[#1b3687] hover:border-[#1b3687]"
-                >
-                  Staff Sign In
-                </a>
+              <div className="mt-6 space-y-3 border-t border-slate-100 pt-5">
+                <div className="flex flex-col gap-2.5 sm:flex-row">
+                  <a
+                    href={hospitalHomeUrl}
+                    className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-[#1b3687] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#142a6b]"
+                  >
+                    Open Staff Portal
+                    <ArrowRight className="h-4 w-4 text-[#77e58c]" />
+                  </a>
+                  <a
+                    href={hospitalLoginUrl}
+                    className="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-[#1b3687] hover:border-[#1b3687]"
+                  >
+                    Staff Sign In
+                  </a>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="font-semibold text-slate-600">Direct Sign In:</span>
+                  <a
+                    href={buildPortalUrl(hospitalBaseUrl, '/login?role=doctor')}
+                    className="rounded-full bg-[#eaf8ee] px-3 py-1 font-bold text-[#1b3687] hover:bg-[#d5f3de]"
+                  >
+                    Doctor
+                  </a>
+                  <a
+                    href={buildPortalUrl(hospitalBaseUrl, '/login?role=receptionist')}
+                    className="rounded-full bg-[#eaf8ee] px-3 py-1 font-bold text-[#1b3687] hover:bg-[#d5f3de]"
+                  >
+                    Receptionist
+                  </a>
+                  <a
+                    href={buildPortalUrl(hospitalBaseUrl, '/login?role=admin')}
+                    className="rounded-full bg-[#e8eef8] px-3 py-1 font-bold text-[#1b3687] hover:bg-[#dce6f7]"
+                  >
+                    Admin
+                  </a>
+                </div>
               </div>
             </div>
           </div>

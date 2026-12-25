@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Activity,
   ArrowLeftRight,
+  Building2,
+  ClipboardCheck,
   Eye,
   EyeOff,
   Loader2,
@@ -10,6 +12,7 @@ import {
   Mail,
   ShieldCheck,
   Stethoscope,
+  Users,
 } from 'lucide-react';
 import { CityCareBrandMark } from '../components/CityCareBrandMark';
 import { ErrorBanner } from '../components/ErrorBanner';
@@ -42,10 +45,80 @@ function isRouteAllowedForRole(path, role) {
   return true;
 }
 
+const ROLE_LOGIN_CONFIG = {
+  staff: {
+    key: 'staff',
+    tabLabel: 'All Staff',
+    deskBadge: 'Staff Desk',
+    brandSubtitle: 'Staff & Doctor Clinical Operations Portal',
+    heading: 'Staff Sign In',
+    description: 'Sign in with your City Care Hospital Admin, Receptionist, or Doctor account.',
+    emailLabel: 'Staff Email',
+    emailPlaceholder: 'staff@citycarehospital.org',
+    submitLabel: 'Sign In',
+    icon: Users,
+  },
+  admin: {
+    key: 'admin',
+    tabLabel: 'Admin',
+    deskBadge: 'Admin Desk',
+    brandSubtitle: 'Hospital Admin Operations Portal',
+    heading: 'Admin Sign In',
+    description:
+      'Sign in with your City Care Hospital Administrator account to manage departments, doctors, staff, and schedules.',
+    emailLabel: 'Admin Email',
+    emailPlaceholder: 'admin@citycarehospital.org',
+    submitLabel: 'Sign In as Admin',
+    icon: Building2,
+  },
+  doctor: {
+    key: 'doctor',
+    tabLabel: 'Doctor',
+    deskBadge: 'Doctor Desk',
+    brandSubtitle: 'Doctor Consultation Portal',
+    heading: 'Doctor Sign In',
+    description:
+      'Sign in with your Doctor account to manage your OPD consultation queue and patient visits.',
+    emailLabel: 'Doctor Email',
+    emailPlaceholder: 'doctor@citycarehospital.org',
+    submitLabel: 'Sign In as Doctor',
+    icon: Stethoscope,
+  },
+  receptionist: {
+    key: 'receptionist',
+    tabLabel: 'Receptionist',
+    deskBadge: 'Reception Desk',
+    brandSubtitle: 'Front Desk & Reception Portal',
+    heading: 'Receptionist Sign In',
+    description:
+      'Sign in with your Receptionist account to check in arriving patients, book walk-ins, and manage OPD queues.',
+    emailLabel: 'Receptionist Email',
+    emailPlaceholder: 'reception@citycarehospital.org',
+    submitLabel: 'Sign In as Receptionist',
+    icon: ClipboardCheck,
+  },
+};
+
+function inferRoleFromRoute(pathname) {
+  if (!pathname) return 'staff';
+  if (pathname.startsWith('/doctor')) return 'doctor';
+  if (pathname.startsWith('/reception')) return 'receptionist';
+  if (pathname.startsWith('/admin')) return 'admin';
+  return 'staff';
+}
+
 export function LoginPage() {
   const { isAuthenticated, user, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const rawRoleParam = (searchParams.get('role') || '').toLowerCase().trim();
+  const activeRoleKey = ROLE_LOGIN_CONFIG[rawRoleParam]
+    ? rawRoleParam
+    : inferRoleFromRoute(location.state?.from?.pathname);
+  const roleMeta = ROLE_LOGIN_CONFIG[activeRoleKey] || ROLE_LOGIN_CONFIG.staff;
+  const DeskIcon = roleMeta.icon;
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -58,12 +131,21 @@ export function LoginPage() {
     return <Navigate to={getDefaultRouteForRole(user.role)} replace />;
   }
 
+  const handleSelectRoleTab = (key) => {
+    setError('');
+    if (key === 'staff') {
+      setSearchParams({}, { replace: true, state: location.state });
+    } else {
+      setSearchParams({ role: key }, { replace: true, state: location.state });
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
     if (!email.trim()) {
-      setError('Please enter your staff email address.');
+      setError(`Please enter your ${roleMeta.emailLabel.toLowerCase()}.`);
       return;
     }
     if (password.length < 6) {
@@ -96,8 +178,8 @@ export function LoginPage() {
               to="/"
               className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-[#e8eef8] px-3.5 py-1.5 text-xs font-bold text-[#1b3687] transition-colors hover:bg-[#dce6f7]"
             >
-              <Stethoscope className="h-3.5 w-3.5" />
-              Staff Desk
+              <DeskIcon className="h-3.5 w-3.5" />
+              {roleMeta.deskBadge}
             </Link>
           </div>
           <HospitalSketchIllustration className="mx-auto w-full max-w-md" />
@@ -105,13 +187,39 @@ export function LoginPage() {
 
         {/* Overlapping White Sign-In Card */}
         <div className="relative z-10 -mt-7 rounded-t-[28px] bg-white px-6 pb-7 pt-6 shadow-[0_-6px_24px_-8px_rgba(15,35,95,0.08)] sm:px-8">
-          <CityCareBrandMark subtitle="Staff & Doctor Clinical Operations Portal" />
+          <CityCareBrandMark subtitle={roleMeta.brandSubtitle} />
 
-          <div className="mt-6">
-            <h1 className="text-xl font-bold tracking-tight text-[#1b3687]">Staff Sign in</h1>
-            <p className="mt-1 text-xs text-slate-500">
-              Sign in with your City Care Hospital Admin, Receptionist, or Doctor account.
-            </p>
+          {/* Role Sign-In Switcher */}
+          <div
+            role="tablist"
+            aria-label="Choose staff sign-in portal"
+            className="mt-5 grid grid-cols-4 gap-1.5 rounded-2xl bg-slate-100 p-1"
+          >
+            {['staff', 'doctor', 'receptionist', 'admin'].map((key) => {
+              const cfg = ROLE_LOGIN_CONFIG[key];
+              const isSelected = activeRoleKey === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => handleSelectRoleTab(key)}
+                  className={`rounded-xl px-2 py-2 text-xs font-bold transition-colors ${
+                    isSelected
+                      ? 'bg-[#1b3687] text-white shadow-2xs'
+                      : 'text-slate-700 hover:bg-white hover:text-[#1b3687]'
+                  }`}
+                >
+                  {cfg.tabLabel}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-5">
+            <h1 className="text-xl font-bold tracking-tight text-[#1b3687]">{roleMeta.heading}</h1>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">{roleMeta.description}</p>
           </div>
 
           {error && (
@@ -126,7 +234,7 @@ export function LoginPage() {
                 htmlFor="staff-login-email"
                 className="block text-sm font-semibold text-slate-800"
               >
-                Staff Email
+                {roleMeta.emailLabel}
               </label>
               <div className="relative mt-1.5">
                 <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -137,7 +245,7 @@ export function LoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="staff@citycarehospital.org"
+                  placeholder={roleMeta.emailPlaceholder}
                   className="w-full rounded-2xl border-2 border-slate-300 bg-white py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1b3687] focus:outline-none"
                 />
               </div>
@@ -185,7 +293,7 @@ export function LoginPage() {
                   Signing in...
                 </>
               ) : (
-                'Sign In'
+                roleMeta.submitLabel
               )}
             </button>
           </form>
