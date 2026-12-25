@@ -252,233 +252,198 @@ export function HomePage() {
     <div className="space-y-8 sm:space-y-10">
       {/* Calm Senior-Friendly Hero with Animated Hospital Illustration */}
       <section className="relative overflow-hidden rounded-3xl border-2 border-slate-200 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc] p-4 shadow-xs sm:px-7 sm:py-6">
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch lg:gap-x-7 lg:gap-y-3.5">
-          {/* Hero Sketch Illustration (1st on mobile, top-right on desktop) */}
-          <div className="order-1 min-w-0 md:mx-auto md:w-full md:max-w-lg lg:order-none lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:max-w-none">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white px-2.5 pt-2.5 pb-1 shadow-xs">
+        <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-8">
+          {/* Hero Sketch Illustration (1st on mobile, right on desktop) */}
+          <div className="order-1 min-w-0 md:mx-auto md:w-full md:max-w-lg lg:order-2 lg:col-span-5 lg:max-w-none">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white px-2.5 pt-2.5 pb-1.5 shadow-xs">
               <HospitalSketchIllustration className="mx-auto w-full" />
             </div>
           </div>
 
-          {/* Hero Left Content (2nd on mobile, left column on desktop) */}
-          <div className="order-2 flex min-w-0 flex-col justify-between gap-5 lg:order-none lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:row-span-2">
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-start sm:gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1b3687]">
-                  {isAuthenticated && user ? (
-                    <>
-                      <ShieldCheck className="h-4 w-4 text-[#1b3687]" />
-                      City Care Patient Care
-                    </>
-                  ) : (
-                    'City Care Hospital OPD'
-                  )}
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700">
-                  <Clock className="h-4 w-4 text-[#1b3687]" />
-                  {formatDisplayDate(todayIso)}
-                </span>
-              </div>
+          {/* Hero Left Content (2nd on mobile, left on desktop) */}
+          <div className="order-2 min-w-0 space-y-4 lg:order-1 lg:col-span-7">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-start sm:gap-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1b3687]">
+                {isAuthenticated && user ? (
+                  <>
+                    <ShieldCheck className="h-4 w-4 text-[#1b3687]" />
+                    City Care Patient Care
+                  </>
+                ) : (
+                  'City Care Hospital OPD'
+                )}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700">
+                <Clock className="h-4 w-4 text-[#1b3687]" />
+                {formatDisplayDate(todayIso)}
+              </span>
+            </div>
 
-              <h1 className="text-2xl font-extrabold tracking-tight text-[#1b3687] sm:text-4xl sm:leading-[1.15]">
-                {isAuthenticated && user
-                  ? `Welcome back, ${user.full_name}.`
-                  : 'Book Your Doctor Visit Easily at City Care Hospital.'}
-              </h1>
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#1b3687] sm:text-4xl sm:leading-[1.15]">
+              {isAuthenticated && user
+                ? `Welcome back, ${user.full_name}.`
+                : 'Book Your Doctor Visit Easily at City Care Hospital.'}
+            </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-slate-700">
-                {isAuthenticated
-                  ? 'View your upcoming OPD visit, check your token number, or book a new appointment in a few clear taps.'
-                  : 'Pick a medical department, choose a comfortable date and time slot, and get your OPD token before visiting the hospital.'}
-              </p>
+            <p className="max-w-xl text-base leading-relaxed text-slate-700">
+              {isAuthenticated
+                ? 'View your upcoming OPD visit, check your token number, or book a new appointment in a few clear taps.'
+                : 'Pick a medical department, choose a comfortable date and time slot, and get your OPD token before visiting the hospital.'}
+            </p>
 
-              {/* Primary Accessible CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-3">
-                <Link
-                  to="/book"
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#77e58c] px-6 py-2.5 text-base font-bold text-[#0b2347] shadow-sm transition-colors hover:bg-[#5fd877]"
-                >
-                  <CalendarPlus className="h-5 w-5" />
-                  Book an Appointment
-                </Link>
-                <Link
-                  to={isAuthenticated ? '/dashboard' : '/login'}
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border-2 border-[#1b3687] bg-white px-5 py-2.5 text-base font-bold text-[#1b3687] transition-colors hover:bg-[#eff4fb]"
-                >
-                  {isAuthenticated ? (
-                    <>
-                      <History className="h-5 w-5" />
-                      My Appointments
-                    </>
-                  ) : (
-                    <>
-                      <LogIn className="h-5 w-5" />
-                      Patient Sign In
-                    </>
-                  )}
-                </Link>
-              </div>
-
-              {/* Clear High-Contrast Search Bar */}
-              <form
-                onSubmit={handleHeroSearch}
-                className="flex flex-col gap-2 rounded-2xl border-2 border-slate-300 bg-white p-1.5 shadow-2xs sm:flex-row sm:items-center"
+            {/* Primary Accessible CTA Buttons */}
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/book"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#77e58c] px-6 py-2.5 text-base font-bold text-[#0b2347] shadow-sm transition-colors hover:bg-[#5fd877]"
               >
-                <div className="relative flex-1">
-                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" />
-                  <input
-                    type="text"
-                    value={heroQuery}
-                    onChange={(e) => setHeroQuery(e.target.value)}
-                    placeholder="Type doctor name or clinic (e.g. Cardiology)..."
-                    className="min-h-[44px] w-full rounded-xl py-2 pl-11 pr-3 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#1b3687] px-6 py-2 text-sm font-bold text-white transition-colors hover:bg-[#142a6b]"
-                >
-                  Search Doctor
-                </button>
-              </form>
-
-              {/* Active Department Pills */}
-              {activeDepartments.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2 text-sm">
-                  <span className="font-bold text-slate-700">Clinics:</span>
-                  {activeDepartments.slice(0, 4).map((dept) => (
-                    <Link
-                      key={dept.department_id}
-                      to={
-                        isAuthenticated
-                          ? `/discover?department=${dept.department_id}`
-                          : '/login'
-                      }
-                      state={
-                        isAuthenticated
-                          ? undefined
-                          : {
-                            from: {
-                              pathname: '/discover',
-                              search: `?department=${dept.department_id}`,
-                            },
-                          }
-                      }
-                      className="rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-sm font-semibold text-[#1b3687] transition-colors hover:border-[#1b3687]"
-                    >
-                      {dept.name}
-                    </Link>
-                  ))}
-                </div>
-              )}
+                <CalendarPlus className="h-5 w-5" />
+                Book an Appointment
+              </Link>
+              <Link
+                to={isAuthenticated ? '/dashboard' : '/login'}
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border-2 border-[#1b3687] bg-white px-5 py-2.5 text-base font-bold text-[#1b3687] transition-colors hover:bg-[#eff4fb]"
+              >
+                {isAuthenticated ? (
+                  <>
+                    <History className="h-5 w-5" />
+                    My Appointments
+                  </>
+                ) : (
+                  <>
+                    <LogIn className="h-5 w-5" />
+                    Patient Sign In
+                  </>
+                )}
+              </Link>
             </div>
 
-            {/* Bottom Patient Care Highlights Strip filling left column cleanly */}
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-              <div className="rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-2xs">
-                <div className="flex items-center gap-2 text-[#1b3687]">
-                  <CalendarCheck className="h-4 w-4 shrink-0" />
-                  <p className="text-xs font-extrabold uppercase tracking-wide">Real OPD Slots</p>
-                </div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                  Live doctor shifts &amp; holiday schedules verified before booking.
-                </p>
+            {/* Clear High-Contrast Search Bar */}
+            <form
+              onSubmit={handleHeroSearch}
+              className="flex flex-col gap-2 rounded-2xl border-2 border-slate-300 bg-white p-1.5 shadow-2xs sm:flex-row sm:items-center"
+            >
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" />
+                <input
+                  type="text"
+                  value={heroQuery}
+                  onChange={(e) => setHeroQuery(e.target.value)}
+                  placeholder="Type doctor name or clinic (e.g. Cardiology)..."
+                  className="min-h-[44px] w-full rounded-xl py-2 pl-11 pr-3 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                />
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-2xs">
-                <div className="flex items-center gap-2 text-[#1b3687]">
-                  <Ticket className="h-4 w-4 shrink-0" />
-                  <p className="text-xs font-extrabold uppercase tracking-wide">Token &amp; Wait</p>
-                </div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                  Follow your live OPD queue position &amp; wait estimate.
-                </p>
+              <button
+                type="submit"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#1b3687] px-6 py-2 text-sm font-bold text-white transition-colors hover:bg-[#142a6b]"
+              >
+                Search Doctor
+              </button>
+            </form>
+
+            {/* Active Department Pills */}
+            {activeDepartments.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 text-sm">
+                <span className="font-bold text-slate-700">Clinics:</span>
+                {activeDepartments.slice(0, 4).map((dept) => (
+                  <Link
+                    key={dept.department_id}
+                    to={
+                      isAuthenticated
+                        ? `/discover?department=${dept.department_id}`
+                        : '/login'
+                    }
+                    state={
+                      isAuthenticated
+                        ? undefined
+                        : {
+                          from: {
+                            pathname: '/discover',
+                            search: `?department=${dept.department_id}`,
+                          },
+                        }
+                    }
+                    className="rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-sm font-semibold text-[#1b3687] transition-colors hover:border-[#1b3687]"
+                  >
+                    {dept.name}
+                  </Link>
+                ))}
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-2xs">
-                <div className="flex items-center gap-2 text-[#1b3687]">
-                  <Mail className="h-4 w-4 shrink-0" />
-                  <p className="text-xs font-extrabold uppercase tracking-wide">Email Alerts</p>
-                </div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                  Instant confirmation &amp; doctor schedule updates by email.
-                </p>
-              </div>
-            </div>
+            )}
+          </div>
+        </div>
+
+        {/* Quick Patient Actions 3-Column Row cleanly anchored below hero split */}
+        <div className="mt-5 border-t border-slate-200/80 pt-5">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="text-base font-extrabold text-[#1b3687]">Quick Patient Actions</h2>
+            <span className="rounded-full bg-[#eaf8ee] px-3 py-0.5 text-xs font-bold text-[#14532d]">
+              Easy Access
+            </span>
           </div>
 
-          {/* Quick Actions Card (3rd on mobile, bottom-right on desktop) */}
-          <div className="order-3 min-w-0 lg:order-none lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:self-end">
-            <div className="rounded-2xl border-2 border-slate-200 bg-white p-3.5 shadow-xs sm:p-4">
-              <div className="mb-2.5 flex items-center justify-between gap-2">
-                <h2 className="text-base font-extrabold text-[#1b3687]">Quick Patient Actions</h2>
-                <span className="rounded-full bg-[#eaf8ee] px-3 py-0.5 text-xs font-bold text-[#14532d]">
-                  Easy Access
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            <Link
+              to="/book"
+              className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs transition-colors hover:border-[#1b3687]"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687]">
+                  <CalendarPlus className="h-5 w-5" />
                 </span>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-[#1b3687]">
+                    Book an Appointment
+                  </p>
+                  <p className="truncate text-xs text-slate-600">
+                    Pick a doctor, date &amp; time slot
+                  </p>
+                </div>
               </div>
+              <ChevronRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-[#1b3687]" />
+            </Link>
 
-              <div className="grid grid-cols-1 gap-2 md:grid-cols-3 lg:grid-cols-1">
-                <Link
-                  to="/book"
-                  className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#f8fafc] p-2.5 transition-colors hover:border-[#1b3687]"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687]">
-                      <CalendarPlus className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-[#1b3687]">
-                        Book an Appointment
-                      </p>
-                      <p className="truncate text-xs text-slate-600">
-                        Pick a doctor, date &amp; time slot
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-[#1b3687]" />
-                </Link>
-
-                <Link
-                  to={isAuthenticated ? '/dashboard' : '/register'}
-                  className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#f8fafc] p-2.5 transition-colors hover:border-[#1b3687]"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e8eef8] text-[#1b3687]">
-                      <User className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-[#1b3687]">
-                        {isAuthenticated ? 'My Visits & Token' : 'New Patient Sign Up'}
-                      </p>
-                      <p className="truncate text-xs text-slate-600">
-                        {isAuthenticated
-                          ? 'View token number & waiting time'
-                          : 'Create your City Care profile'}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-[#1b3687]" />
-                </Link>
-
-                <Link
-                  to="/discover"
-                  className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#f8fafc] p-2.5 transition-colors hover:border-[#1b3687]"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687]">
-                      <Stethoscope className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-[#1b3687]">
-                        View All Doctors
-                      </p>
-                      <p className="truncate text-xs text-slate-600">
-                        {activeDoctors.length} doctor(s) in {activeDepartments.length} clinic(s)
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-[#1b3687]" />
-                </Link>
+            <Link
+              to={isAuthenticated ? '/dashboard' : '/register'}
+              className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs transition-colors hover:border-[#1b3687]"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e8eef8] text-[#1b3687]">
+                  <User className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-[#1b3687]">
+                    {isAuthenticated ? 'My Visits & Token' : 'New Patient Sign Up'}
+                  </p>
+                  <p className="truncate text-xs text-slate-600">
+                    {isAuthenticated
+                      ? 'View token number & waiting time'
+                      : 'Create your City Care profile'}
+                  </p>
+                </div>
               </div>
-            </div>
+              <ChevronRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-[#1b3687]" />
+            </Link>
+
+            <Link
+              to="/discover"
+              className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs transition-colors hover:border-[#1b3687]"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687]">
+                  <Stethoscope className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-[#1b3687]">
+                    View All Doctors
+                  </p>
+                  <p className="truncate text-xs text-slate-600">
+                    {activeDoctors.length} doctor(s) in {activeDepartments.length} clinic(s)
+                  </p>
+                </div>
+              </div>
+              <ChevronRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-[#1b3687]" />
+            </Link>
           </div>
         </div>
       </section>
