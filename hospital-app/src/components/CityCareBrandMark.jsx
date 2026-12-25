@@ -1,9 +1,12 @@
+import { CityCareLogo } from './CityCareLogo';
+
 export function CityCareBrandMark({
   subtitle = 'We care. Smarter OPD. Better experience.',
   compact = false,
 }) {
   return (
     <div className="flex flex-col items-center text-center">
+      <CityCareLogo className={compact ? 'mb-2 h-11 w-11' : 'mb-2.5 h-14 w-14'} />
       <span className="text-[12px] font-black uppercase tracking-[0.22em] text-[#1b3687]">
         City Care
       </span>

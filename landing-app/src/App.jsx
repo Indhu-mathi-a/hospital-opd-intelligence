@@ -14,6 +14,7 @@ import {
   Users,
 } from 'lucide-react';
 import { CityCareBrandMark } from './components/CityCareBrandMark';
+import { CityCareLogo } from './components/CityCareLogo';
 import { HospitalSketchIllustration } from './components/HospitalSketchIllustration';
 import {
   API_BASE_URL,
@@ -116,9 +117,7 @@ export default function App() {
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 shadow-2xs backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0a2a54] via-[#1b3687] to-[#1a5aa3] text-white shadow-md shadow-[#1b3687]/20 ring-1 ring-white/20">
-              <Activity className="h-5 w-5 text-cyan-200" />
-            </div>
+            <CityCareLogo className="h-10 w-10 shrink-0 shadow-2xs" />
             <div className="min-w-0">
               <p className="truncate text-sm font-bold tracking-tight text-[#1b3687]">
                 City Care Hospital
@@ -362,8 +361,8 @@ export default function App() {
       <footer className="border-t border-slate-800 bg-[#071a33] text-slate-300">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-sm font-bold text-white">
-              <Stethoscope className="h-4 w-4 text-[#77e58c]" />
+            <div className="flex items-center gap-2.5 text-sm font-bold text-white">
+              <CityCareLogo className="h-7 w-7 shrink-0" />
               <span>City Care Hospital</span>
             </div>
             <p className="text-xs text-slate-400">

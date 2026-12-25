@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
+import { CityCareLogo } from '../components/CityCareLogo';
 
 function getLandingPortalUrl() {
   const configured = import.meta.env.VITE_LANDING_URL;
@@ -65,9 +66,7 @@ export function AppShell() {
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 shadow-2xs backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <Link to="/" className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1b3687] text-white shadow-sm">
-              <Activity className="h-5 w-5 text-[#77e58c]" />
-            </div>
+            <CityCareLogo className="h-10 w-10 shrink-0 shadow-2xs" />
             <div className="min-w-0">
               <p className="truncate text-sm font-bold tracking-tight text-[#1b3687]">
                 City Care Hospital
@@ -238,9 +237,7 @@ export function AppShell() {
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-3 sm:col-span-2 lg:col-span-1">
               <div className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-1.5 text-slate-900 shadow-xs">
-                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white">
-                  <Activity className="h-3.5 w-3.5" />
-                </span>
+                <CityCareLogo className="h-6 w-6 shrink-0" />
                 <span className="text-xs font-bold tracking-tight">City Care Hospital</span>
               </div>
               <p className="text-xs leading-relaxed text-slate-400">
