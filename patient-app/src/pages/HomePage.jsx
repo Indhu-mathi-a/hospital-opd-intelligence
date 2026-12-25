@@ -285,7 +285,7 @@ export function HomePage() {
             </p>
 
             {/* Primary Accessible CTA Buttons */}
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/book"
                 className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#77e58c] px-6 py-3 text-base font-bold text-[#0b2347] shadow-sm transition-colors hover:bg-[#5fd877]"
@@ -295,7 +295,7 @@ export function HomePage() {
               </Link>
               <Link
                 to={isAuthenticated ? '/dashboard' : '/login'}
-                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-[#1b3687] bg-white px-6 py-3 text-base font-bold text-[#1b3687] transition-colors hover:bg-[#eff4fb]"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-[#1b3687] bg-white px-5 py-3 text-base font-bold text-[#1b3687] transition-colors hover:bg-[#eff4fb]"
               >
                 {isAuthenticated ? (
                   <>
@@ -309,6 +309,14 @@ export function HomePage() {
                   </>
                 )}
               </Link>
+              {!isAuthenticated && (
+                <Link
+                  to="/login?mode=senior"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-slate-300 bg-[#eaf8ee] px-5 py-3 text-base font-bold text-[#1b3687] transition-colors hover:border-[#1b3687]"
+                >
+                  Senior Citizen Sign In
+                </Link>
+              )}
             </div>
 
             {/* Clear High-Contrast Search Bar */}
