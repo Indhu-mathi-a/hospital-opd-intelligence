@@ -2,43 +2,27 @@
 .env
 .env.*
 !.env.example
+.dev.vars
 service-account.json
 *-service-account*.json
+**/service-account.json
+*.json.key
 *.pem
 *.key
+Accounts
 
 # Python
 .venv/
 venv/
-__pycache__/
-*.pyc
-.pytest_cache/
-
-# Node / Frontends
-node_modules/
-dist/
-.vite/
-.vercel/
-# Environment secrets
-.env
-.env.*
-!.env.example
-
-# Google credentials
-service-account.json
-**/service-account.json
-*.json.key
-
-# Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.venv/
-venv/
 
-# Node
+# Node / Frontends / Cloudflare
 node_modules/
 dist/
+.vite/
+.wrangler/
 
 # Logs
 *.log
@@ -50,5 +34,3 @@ dist/
 # OS
 .DS_Store
 Thumbs.db
-
-Accounts
