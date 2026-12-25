@@ -318,8 +318,8 @@ export default function App() {
         id="top"
         className="border-b border-slate-200/80 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc]"
       >
-        <div className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 sm:pb-16 sm:pt-10">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mx-auto max-w-6xl px-4 pb-10 pt-4 sm:px-6 sm:pb-12 sm:pt-5">
+          <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-12 lg:gap-10">
             {/* Hero Left */}
             <div className="min-w-0 space-y-5 lg:col-span-7">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1b3687]">

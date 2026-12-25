@@ -233,7 +233,7 @@ export function AppShell() {
         )}
       </header>
 
-      <main className="relative mx-auto w-full max-w-7xl min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="relative mx-auto w-full max-w-7xl min-w-0 flex-1 px-4 pt-3 pb-6 sm:px-6 sm:pt-4 sm:pb-8">
         <Outlet />
       </main>
 

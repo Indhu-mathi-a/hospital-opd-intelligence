@@ -87,8 +87,8 @@ export function HomePage() {
   return (
     <div className="space-y-8 sm:space-y-10">
       {/* Calm Responsive Hero matching Patient Portal + Animated Hospital Illustration */}
-      <section className="relative overflow-hidden rounded-3xl border-2 border-slate-200 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc] p-5 shadow-xs sm:p-8 lg:p-10">
-        <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
+      <section className="relative overflow-hidden rounded-3xl border-2 border-slate-200 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc] p-5 shadow-xs sm:px-7 sm:py-6 lg:px-8 lg:py-7">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Hero Left */}
           <div className="min-w-0 space-y-5 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-start sm:gap-3">

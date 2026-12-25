@@ -265,7 +265,7 @@ export function AppShell() {
         )}
       </header>
 
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 gap-6 px-4 py-6 sm:px-6 sm:py-8">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 gap-6 px-4 pt-3 pb-6 sm:px-6 sm:pt-4 sm:pb-8">
         {isAuthenticated && user && (
           <aside className="hidden w-60 shrink-0 lg:block">
             <div className="sticky top-24 rounded-2xl border border-slate-200/80 bg-white/95 p-3 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_20px_-8px_rgba(37,99,235,0.08)]">
