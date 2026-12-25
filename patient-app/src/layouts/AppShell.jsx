@@ -168,27 +168,32 @@ export function AppShell() {
 
         {mobileOpen && (
           <div className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden">
-            <nav className="flex flex-col gap-1">
-              {navItems.map(({ to, label, icon: Icon }) => (
-                <NavLink
-                  key={to}
-                  to={to}
-                  end={to === '/'}
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) =>
-                    `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${isActive ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-100'
-                    }`
-                  }
-                >
-                  <Icon className="h-4 w-4 shrink-0" />
-                  {label}
-                </NavLink>
-              ))}
+            <nav className="flex flex-col gap-1.5">
+              {navItems
+                .filter((item) => isAuthenticated || item.to !== '/login')
+                .map(({ to, label, icon: Icon }) => (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    end={to === '/'}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `inline-flex min-h-[44px] items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-bold ${
+                        isActive
+                          ? 'bg-[#eaf8ee] text-[#1b3687] ring-1 ring-[#86df9b]'
+                          : 'text-slate-700 hover:bg-slate-100 hover:text-[#1b3687]'
+                      }`
+                    }
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    {label}
+                  </NavLink>
+                ))}
               {isAuthenticated && user ? (
                 <div className="mt-2 border-t border-slate-100 pt-2">
                   <div className="flex items-center justify-between px-3 py-1.5 text-xs text-slate-700">
-                    <span className="truncate font-semibold">{user.full_name}</span>
-                    <span className="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 font-semibold text-blue-700">
+                    <span className="truncate font-bold text-[#1b3687]">{user.full_name}</span>
+                    <span className="shrink-0 rounded-full bg-[#eaf8ee] px-2.5 py-0.5 font-bold text-[#1b3687]">
                       Patient
                     </span>
                   </div>
@@ -198,18 +203,18 @@ export function AppShell() {
                       setMobileOpen(false);
                       logout();
                     }}
-                    className="mt-1 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-rose-700 hover:bg-rose-50"
+                    className="mt-1.5 flex min-h-[44px] w-full items-center gap-2 rounded-xl px-3.5 py-2 text-left text-sm font-bold text-rose-700 hover:bg-rose-50"
                   >
                     <LogOut className="h-4 w-4" />
                     Sign out
                   </button>
                 </div>
               ) : (
-                <div className="mt-2 border-t border-slate-100 pt-2">
+                <div className="mt-2 border-t border-slate-100 pt-3">
                   <Link
                     to="/login"
                     onClick={() => setMobileOpen(false)}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white"
+                    className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#77e58c] px-4 py-2.5 text-sm font-bold text-[#0b2347] shadow-2xs transition-colors hover:bg-[#5fd877]"
                   >
                     <LogIn className="h-4 w-4" />
                     Patient Sign In
@@ -218,9 +223,9 @@ export function AppShell() {
               )}
               <a
                 href={landingUrl}
-                className="mt-2 flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="mt-1.5 flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#1b3687] hover:border-[#1b3687]"
               >
-                <ArrowLeftRight className="h-3.5 w-3.5 text-blue-600" />
+                <ArrowLeftRight className="h-3.5 w-3.5 text-[#1b3687]" />
                 Switch Portal (Landing)
               </a>
             </nav>
