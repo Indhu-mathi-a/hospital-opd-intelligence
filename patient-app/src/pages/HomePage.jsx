@@ -251,10 +251,17 @@ export function HomePage() {
   return (
     <div className="space-y-8 sm:space-y-10">
       {/* Calm Senior-Friendly Hero with Animated Hospital Illustration */}
-      <section className="relative overflow-hidden rounded-3xl border-2 border-slate-200 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc] p-5 shadow-xs sm:px-7 sm:py-6">
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-7">
-          {/* Hero Left */}
-          <div className="flex min-w-0 flex-col justify-between gap-5 lg:col-span-7">
+      <section className="relative overflow-hidden rounded-3xl border-2 border-slate-200 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc] p-4 shadow-xs sm:px-7 sm:py-6">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch lg:gap-x-7 lg:gap-y-3.5">
+          {/* Hero Sketch Illustration (1st on mobile, top-right on desktop) */}
+          <div className="order-1 min-w-0 lg:order-none lg:col-span-5 lg:col-start-8 lg:row-start-1">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white px-2.5 pt-2.5 pb-1 shadow-xs">
+              <HospitalSketchIllustration className="mx-auto w-full" />
+            </div>
+          </div>
+
+          {/* Hero Left Content (2nd on mobile, left column on desktop) */}
+          <div className="order-2 flex min-w-0 flex-col justify-between gap-5 lg:order-none lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:row-span-2">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-start sm:gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1b3687]">
@@ -398,12 +405,8 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Hero Right Animated Illustration + Quick Actions Card */}
-          <div className="flex min-w-0 flex-col justify-between gap-3.5 lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white px-2.5 pt-2.5 pb-1 shadow-xs">
-              <HospitalSketchIllustration className="mx-auto w-full" />
-            </div>
-
+          {/* Quick Actions Card (3rd on mobile, bottom-right on desktop) */}
+          <div className="order-3 min-w-0 lg:order-none lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:self-end">
             <div className="rounded-2xl border-2 border-slate-200 bg-white p-3.5 shadow-xs sm:p-4">
               <div className="mb-2.5 flex items-center justify-between gap-2">
                 <h2 className="text-base font-extrabold text-[#1b3687]">Quick Patient Actions</h2>

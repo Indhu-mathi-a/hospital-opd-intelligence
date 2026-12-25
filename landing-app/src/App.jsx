@@ -318,10 +318,10 @@ export default function App() {
         id="top"
         className="border-b border-slate-200/80 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc]"
       >
-        <div className="mx-auto max-w-6xl px-4 pb-10 pt-4 sm:px-6 sm:pb-12 sm:pt-5">
-          <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-12 lg:gap-10">
-            {/* Hero Left */}
-            <div className="min-w-0 space-y-5 lg:col-span-7">
+        <div className="mx-auto max-w-6xl px-4 pb-10 pt-3 sm:px-6 sm:pb-12 sm:pt-5">
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10">
+            {/* Hero Left (2nd on mobile, 1st on desktop) */}
+            <div className="order-2 min-w-0 space-y-5 lg:order-1 lg:col-span-7">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1b3687]">
                 <Building2 className="h-4 w-4 text-[#1b3687]" />
                 City Care Hospital
@@ -401,8 +401,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* Hero Right Architectural Sketch & City Care Emblem */}
-            <div className="min-w-0 lg:col-span-5">
+            {/* Hero Right Architectural Sketch & City Care Emblem (1st on mobile, 2nd on desktop) */}
+            <div className="order-1 min-w-0 lg:order-2 lg:col-span-5">
               <div className="overflow-hidden rounded-[28px] border-2 border-slate-200 bg-white shadow-sm">
                 <div className="bg-gradient-to-b from-white via-[#f9fbff] to-[#eef4fc] px-3 pt-4 pb-6">
                   <HospitalSketchIllustration className="mx-auto w-full" />
