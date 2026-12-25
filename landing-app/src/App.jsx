@@ -863,18 +863,12 @@ export default function App() {
                   </a>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="font-semibold text-slate-600">Direct Sign In:</span>
+                  <span className="font-semibold text-slate-600">Direct Access:</span>
                   <a
-                    href={buildPortalUrl(patientBaseUrl, '/login?mode=patient')}
+                    href={patientLoginUrl}
                     className="rounded-full bg-[#eaf8ee] px-3 py-1 font-bold text-[#1b3687] hover:bg-[#d5f3de]"
                   >
-                    Patient
-                  </a>
-                  <a
-                    href={buildPortalUrl(patientBaseUrl, '/login?mode=senior')}
-                    className="rounded-full bg-[#eaf8ee] px-3 py-1 font-bold text-[#1b3687] hover:bg-[#d5f3de]"
-                  >
-                    Senior Citizen
+                    Patient Sign In
                   </a>
                   <a
                     href={patientRegisterUrl}

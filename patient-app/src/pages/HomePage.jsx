@@ -309,14 +309,6 @@ export function HomePage() {
                   </>
                 )}
               </Link>
-              {!isAuthenticated && (
-                <Link
-                  to="/login?mode=senior"
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-slate-300 bg-[#eaf8ee] px-5 py-3 text-base font-bold text-[#1b3687] transition-colors hover:border-[#1b3687]"
-                >
-                  Senior Citizen Sign In
-                </Link>
-              )}
             </div>
 
             {/* Clear High-Contrast Search Bar */}

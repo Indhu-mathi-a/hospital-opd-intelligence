@@ -1,15 +1,13 @@
 import { useState } from 'react';
-import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowLeftRight,
   CalendarPlus,
   Eye,
   EyeOff,
-  HeartHandshake,
   Loader2,
   Lock,
   Mail,
-  User,
   UserPlus,
 } from 'lucide-react';
 import { CityCareBrandMark } from '../components/CityCareBrandMark';
@@ -27,49 +25,14 @@ function getLandingPortalUrl() {
   return '/';
 }
 
-const PATIENT_LOGIN_MODES = {
-  patient: {
-    key: 'patient',
-    tabLabel: 'Patient',
-    deskBadge: 'Patient Care',
-    brandSubtitle: 'We care. Smarter OPD. Better experience.',
-    heading: 'Patient Sign In',
-    description: 'Enter your email and password to book visits or check your token number.',
-    emailLabel: 'Email Address',
-    submitLabel: 'Sign In',
-    defaultDestination: '/',
-    icon: User,
-  },
-  senior: {
-    key: 'senior',
-    tabLabel: 'Senior Citizen',
-    deskBadge: 'Senior Care Space',
-    brandSubtitle: 'Senior Citizen Guided Outpatient Access',
-    heading: 'Senior Citizen Sign In',
-    description:
-      'Enter your email and password below. Right after signing in, we will guide you step-by-step to choose your doctor and appointment time.',
-    emailLabel: 'Your Registered Email',
-    submitLabel: 'Sign In & Start Guided Booking',
-    defaultDestination: '/discover',
-    icon: HeartHandshake,
-  },
-};
-
 export function LoginPage() {
   const { isAuthenticated, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const rawMode = (searchParams.get('mode') || '').toLowerCase().trim();
-  const activeModeKey = PATIENT_LOGIN_MODES[rawMode] ? rawMode : 'patient';
-  const modeMeta = PATIENT_LOGIN_MODES[activeModeKey];
-  const BadgeIcon = modeMeta.icon;
-
   const fromLoc = location.state?.from;
   const redirectTarget = fromLoc?.pathname
     ? `${fromLoc.pathname}${fromLoc.search || ''}${fromLoc.hash || ''}`
-    : modeMeta.defaultDestination;
+    : '/';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -81,11 +44,6 @@ export function LoginPage() {
   if (isAuthenticated) {
     return <Navigate to={redirectTarget} replace />;
   }
-
-  const handleSelectModeTab = (key) => {
-    setError('');
-    setSearchParams({ mode: key }, { replace: true, state: location.state });
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -121,8 +79,8 @@ export function LoginPage() {
               to="/"
               className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-[#e8eef8] px-3.5 py-1.5 text-xs font-bold text-[#1b3687] transition-colors hover:bg-[#dce6f7]"
             >
-              <BadgeIcon className="h-3.5 w-3.5" />
-              {modeMeta.deskBadge}
+              <CalendarPlus className="h-3.5 w-3.5" />
+              OPD Overview
             </Link>
           </div>
           <HospitalSketchIllustration className="mx-auto w-full max-w-md" />
@@ -130,40 +88,12 @@ export function LoginPage() {
 
         {/* Overlapping White Sign-In Card */}
         <div className="relative z-10 -mt-7 rounded-t-[28px] bg-white px-6 pb-7 pt-6 shadow-[0_-6px_24px_-8px_rgba(15,35,95,0.08)] sm:px-8">
-          <CityCareBrandMark subtitle={modeMeta.brandSubtitle} />
+          <CityCareBrandMark subtitle="We care. Smarter OPD. Better experience." />
 
-          {/* Patient & Senior Citizen Space Switcher (matches Staff Login Portal) */}
-          <div
-            role="tablist"
-            aria-label="Choose patient sign-in space"
-            className="mt-5 grid grid-cols-2 gap-1.5 rounded-2xl bg-slate-100 p-1"
-          >
-            {['patient', 'senior'].map((key) => {
-              const cfg = PATIENT_LOGIN_MODES[key];
-              const isSelected = activeModeKey === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => handleSelectModeTab(key)}
-                  className={`rounded-xl px-3 py-2 text-xs font-bold transition-colors sm:text-sm ${
-                    isSelected
-                      ? 'bg-[#1b3687] text-white shadow-2xs'
-                      : 'text-slate-700 hover:bg-white hover:text-[#1b3687]'
-                  }`}
-                >
-                  {cfg.tabLabel}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-5">
-            <h1 className="text-2xl font-bold tracking-tight text-[#1b3687]">{modeMeta.heading}</h1>
+          <div className="mt-6">
+            <h1 className="text-2xl font-bold tracking-tight text-[#1b3687]">Patient Sign In</h1>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-              {modeMeta.description}
+              Enter your email and password to book visits or check your token number.
             </p>
           </div>
 
@@ -179,7 +109,7 @@ export function LoginPage() {
                 htmlFor="patient-login-email"
                 className="block text-base font-bold text-slate-900"
               >
-                {modeMeta.emailLabel}
+                Email Address
               </label>
               <div className="relative mt-1.5">
                 <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" />
@@ -238,7 +168,7 @@ export function LoginPage() {
                   Signing in...
                 </>
               ) : (
-                modeMeta.submitLabel
+                'Sign In'
               )}
             </button>
           </form>
