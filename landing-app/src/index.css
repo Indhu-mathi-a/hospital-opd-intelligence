@@ -74,41 +74,46 @@
   }
 }
 
-@keyframes sketchWipeReveal {
+@keyframes sketchLineDraw {
   0% {
+    stroke-dashoffset: 1;
     opacity: 0.25;
-    clip-path: inset(0 100% 0 0);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+}
+
+@keyframes sketchWireframeFade {
+  0%,
+  55% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sketchMaskStroke {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sketchFillSettle {
+  0%,
+  72% {
+    opacity: 0;
   }
   100% {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes sketchFloat {
-  0%,
-  100% {
-    transform: translateY(0px) scale(1);
-  }
-  50% {
-    transform: translateY(-3px) scale(1.012);
-  }
-}
-
-@keyframes sketchSheen {
-  0% {
-    transform: translateX(-120%) skewX(-18deg);
-    opacity: 0;
-  }
-  35% {
-    opacity: 0.45;
-  }
-  65% {
-    opacity: 0.45;
-  }
-  100% {
-    transform: translateX(220%) skewX(-18deg);
-    opacity: 0;
   }
 }
 
@@ -146,15 +151,61 @@
   }
 }
 
+.sketch-wireframe-group {
+  opacity: 0;
+}
+
+.sketch-mask-fill {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .animate-sketch-enter {
-    animation: sketchWipeReveal 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  .sketch-wireframe-group {
+    animation: sketchWireframeFade 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
-  .animate-sketch-float {
-    animation: sketchFloat 8s ease-in-out infinite;
+  .sketch-wire-1 {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: sketchLineDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0s forwards;
   }
-  .animate-sketch-sheen {
-    animation: sketchSheen 7s ease-in-out 1.4s infinite;
+  .sketch-wire-2 {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: sketchLineDraw 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+  }
+  .sketch-wire-3 {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: sketchLineDraw 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+  }
+  .sketch-wire-4 {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: sketchLineDraw 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+  }
+  .sketch-mask-1 {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: sketchMaskStroke 1.05s cubic-bezier(0.25, 0.8, 0.25, 1) 0.32s forwards;
+  }
+  .sketch-mask-2 {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: sketchMaskStroke 1.05s cubic-bezier(0.25, 0.8, 0.25, 1) 0.72s forwards;
+  }
+  .sketch-mask-3 {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: sketchMaskStroke 1.0s cubic-bezier(0.25, 0.8, 0.25, 1) 1.18s forwards;
+  }
+  .sketch-mask-4 {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: sketchMaskStroke 0.95s cubic-bezier(0.25, 0.8, 0.25, 1) 1.65s forwards;
+  }
+  .sketch-mask-fill {
+    opacity: 0;
+    animation: sketchFillSettle 2.9s ease-out forwards;
   }
   .sketch-draw-1 {
     stroke-dasharray: 1;
