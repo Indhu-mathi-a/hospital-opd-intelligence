@@ -1,9 +1,30 @@
 import { useState } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Loader2, Lock, LogIn, Mail } from 'lucide-react';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import {
+  Activity,
+  ArrowLeftRight,
+  Eye,
+  EyeOff,
+  Loader2,
+  Lock,
+  Mail,
+  ShieldCheck,
+  Stethoscope,
+} from 'lucide-react';
+import { CityCareBrandMark } from '../components/CityCareBrandMark';
 import { ErrorBanner } from '../components/ErrorBanner';
+import { HospitalSketchIllustration } from '../components/HospitalSketchIllustration';
 import { useAuth } from '../hooks/useAuth';
 import { extractApiError } from '../utils/errorParser';
+
+function getLandingPortalUrl() {
+  const configured = import.meta.env.VITE_LANDING_URL;
+  if (configured && configured.trim()) return configured.trim();
+  if (typeof window !== 'undefined' && import.meta.env.DEV && window.location.port === '5174') {
+    return `${window.location.protocol}//${window.location.hostname}:5175/`;
+  }
+  return '/';
+}
 
 function getDefaultRouteForRole(role) {
   if (role === 'ADMIN') return '/';
@@ -31,6 +52,7 @@ export function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const landingUrl = getLandingPortalUrl();
 
   if (isAuthenticated && user) {
     return <Navigate to={getDefaultRouteForRole(user.role)} replace />;
@@ -65,87 +87,139 @@ export function LoginPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md py-4 sm:py-8">
-      <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_16px_36px_-12px_rgba(37,99,235,0.12)] sm:p-8">
-        <div className="mb-6 space-y-2 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/20">
-            <LogIn className="h-5 w-5" />
+    <div className="mx-auto max-w-md py-2 sm:py-6">
+      <div className="overflow-hidden rounded-[28px] border border-slate-200/80 bg-[#f7fafe] shadow-[0_14px_44px_-12px_rgba(27,54,135,0.18)]">
+        {/* Architectural Hospital Header */}
+        <div className="relative bg-gradient-to-b from-white via-[#f9fbff] to-[#eef4fc] px-2 pt-3 pb-7">
+          <div className="flex justify-end px-2 pb-1">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#dc2626] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#b91c1c]"
+            >
+              <Stethoscope className="h-3.5 w-3.5" />
+              Staff Desk
+            </Link>
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900">Hospital Staff Sign In</h1>
-          <p className="text-sm text-slate-600">
-            Sign in with your Hospital Admin, Receptionist, or Doctor account.
-          </p>
+          <HospitalSketchIllustration className="mx-auto w-full max-w-md" />
         </div>
 
-        {error && (
-          <div className="mb-4">
-            <ErrorBanner message={error} />
-          </div>
-        )}
+        {/* Overlapping White Sign-In Card */}
+        <div className="relative z-10 -mt-7 rounded-t-[28px] bg-white px-6 pb-7 pt-6 shadow-[0_-6px_24px_-8px_rgba(15,35,95,0.08)] sm:px-8">
+          <CityCareBrandMark subtitle="Staff & Doctor Clinical Operations Portal" />
 
-        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-          <div>
-            <label htmlFor="staff-login-email" className="block text-sm font-medium text-slate-700">
-              Staff Email
-            </label>
-            <div className="relative mt-1.5">
-              <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                id="staff-login-email"
-                type="email"
-                autoComplete="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="staff@hospital.org"
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-              />
+          <div className="mt-6">
+            <h1 className="text-xl font-bold tracking-tight text-[#1b3687]">Staff Sign in</h1>
+            <p className="mt-1 text-xs text-slate-500">
+              Sign in with your City Care Hospital Admin, Receptionist, or Doctor account.
+            </p>
+          </div>
+
+          {error && (
+            <div className="mt-4">
+              <ErrorBanner message={error} />
             </div>
-          </div>
+          )}
 
-          <div>
-            <label htmlFor="staff-login-password" className="block text-sm font-medium text-slate-700">
-              Password
-            </label>
-            <div className="relative mt-1.5">
-              <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                id="staff-login-password"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete="current-password"
-                required
-                minLength={6}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your password"
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+          <form onSubmit={handleSubmit} className="mt-4 space-y-4" noValidate>
+            <div>
+              <label
+                htmlFor="staff-login-email"
+                className="block text-sm font-semibold text-slate-800"
               >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              </button>
+                Staff Email
+              </label>
+              <div className="relative mt-1.5">
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  id="staff-login-email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="staff@citycarehospital.org"
+                  className="w-full rounded-2xl border-2 border-slate-300 bg-white py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1b3687] focus:outline-none"
+                />
+              </div>
             </div>
-          </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-all hover:from-blue-500 hover:to-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {submitting ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                Signing in...
-              </>
-            ) : (
-              'Sign In'
-            )}
-          </button>
-        </form>
+            <div>
+              <label
+                htmlFor="staff-login-password"
+                className="block text-sm font-semibold text-slate-800"
+              >
+                Password
+              </label>
+              <div className="relative mt-1.5">
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  id="staff-login-password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  required
+                  minLength={6}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  className="w-full rounded-2xl border-2 border-slate-300 bg-white py-3 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1b3687] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#1b3687]"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#77e58c] px-5 py-3.5 text-sm font-bold text-[#0b2347] shadow-sm transition-colors hover:bg-[#5fd877] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Signing in...
+                </>
+              ) : (
+                'Sign In'
+              )}
+            </button>
+          </form>
+
+          {/* Bottom 3-Icon Clinical Utility Bar */}
+          <div className="mt-7 grid grid-cols-3 gap-2 border-t border-slate-100 pt-5 text-center">
+            <Link to="/" className="group flex flex-col items-center">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687] transition-colors group-hover:bg-[#d5f3de]">
+                <Activity className="h-4 w-4" />
+              </span>
+              <span className="mt-1.5 text-[11px] font-semibold text-slate-800">
+                Staff Overview
+              </span>
+            </Link>
+
+            <Link to="/" className="group flex flex-col items-center">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687] transition-colors group-hover:bg-[#d5f3de]">
+                <ShieldCheck className="h-4 w-4" />
+              </span>
+              <span className="mt-1.5 text-[11px] font-semibold text-slate-800">
+                RBAC Protected
+              </span>
+            </Link>
+
+            <a href={landingUrl} className="group flex flex-col items-center">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687] transition-colors group-hover:bg-[#d5f3de]">
+                <ArrowLeftRight className="h-4 w-4" />
+              </span>
+              <span className="mt-1.5 text-[11px] font-semibold text-slate-800">
+                Portal Gateway
+              </span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -108,7 +108,7 @@ export function AppShell() {
             </div>
             <div className="min-w-0">
               <p className="truncate text-sm font-bold tracking-tight text-[#0a2a54]">
-                Hospital OPD Intelligence
+                City Care Hospital
               </p>
               <p className="truncate text-[11px] font-semibold tracking-wide text-teal-700">
                 Hospital Management Portal
@@ -308,7 +308,7 @@ export function AppShell() {
                 <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white">
                   <Building2 className="h-3.5 w-3.5" />
                 </span>
-                <span className="text-xs font-bold tracking-tight">Hospital OPD Intelligence</span>
+                <span className="text-xs font-bold tracking-tight">City Care Hospital</span>
               </div>
               <p className="text-xs leading-relaxed text-slate-400">
                 Role-based hospital management platform for Admin, Receptionist, and Doctor OPD
