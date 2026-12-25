@@ -17,7 +17,7 @@ export function CityCareBrandMark({
           <svg
             viewBox="0 0 36 22"
             fill="none"
-            className={compact ? 'h-5 w-7' : 'h-6 w-8'}
+            className={`animate-ecg-pulse ${compact ? 'h-5 w-7' : 'h-6 w-8'}`}
             aria-hidden="true"
           >
             <path

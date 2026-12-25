@@ -151,16 +151,16 @@ export default function App() {
       <section className="border-b border-slate-200/70 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc]">
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-5 sm:px-6 sm:pb-16 sm:pt-7">
           <div className="flex items-center justify-between gap-3 pb-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1b3687] shadow-2xs">
-              <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1b3687] shadow-2xs">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#1b3687]" />
               Out Patient Centre
             </span>
             <a
               href={patientHomeUrl}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#dc2626] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#b91c1c]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-[#e8eef8] px-4 py-1.5 text-xs font-bold text-[#1b3687] transition-colors hover:bg-[#dce6f7]"
             >
               <CalendarPlus className="h-3.5 w-3.5" />
-              Book OPD Slot
+              Book Appointment
             </a>
           </div>
 
@@ -322,15 +322,15 @@ export default function App() {
         <section className="mt-12 space-y-5">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
-                Clinical Workflow
+              <p className="text-xs font-bold uppercase tracking-wider text-[#1b3687]">
+                Easy OPD Guide
               </p>
               <h2 className="text-xl font-extrabold tracking-tight text-[#1b3687] sm:text-2xl">
-                End-to-End Outpatient Experience
+                How Your Visit Works in 4 Simple Steps
               </h2>
             </div>
-            <p className="text-xs text-slate-500 sm:text-sm">
-              City Care Hospital • Powered by FastAPI &amp; Google Sheets.
+            <p className="text-sm text-slate-600">
+              Clear, step-by-step care at City Care Hospital.
             </p>
           </div>
 
@@ -338,19 +338,19 @@ export default function App() {
             {DIGITAL_JOURNEY.map(({ step, title, description, icon: Icon }) => (
               <div
                 key={step}
-                className="flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs transition hover:border-[#77e58c]"
+                className="flex min-w-0 flex-col justify-between rounded-2xl border-2 border-slate-200 bg-white p-5 shadow-2xs transition hover:border-[#77e58c]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687]">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687]">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <span className="text-xs font-extrabold tracking-widest text-teal-700">
+                    <span className="text-xs font-extrabold tracking-widest text-[#1b3687]">
                       STEP {step}
                     </span>
                   </div>
-                  <h3 className="mt-4 text-sm font-bold text-[#1b3687]">{title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{description}</p>
+                  <h3 className="mt-4 text-base font-bold text-[#1b3687]">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{description}</p>
                 </div>
               </div>
             ))}

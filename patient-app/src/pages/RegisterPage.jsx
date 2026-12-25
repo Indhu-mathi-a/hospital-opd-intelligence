@@ -112,10 +112,10 @@ export function RegisterPage() {
           <div className="flex justify-end px-2 pb-1">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#dc2626] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#b91c1c]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-[#e8eef8] px-3.5 py-1.5 text-xs font-bold text-[#1b3687] transition-colors hover:bg-[#dce6f7]"
             >
               <CalendarPlus className="h-3.5 w-3.5" />
-              OPD Desk
+              OPD Overview
             </Link>
           </div>
           <HospitalSketchIllustration className="mx-auto w-full max-w-md" />
@@ -125,15 +125,15 @@ export function RegisterPage() {
         <div className="relative z-10 -mt-7 rounded-t-[28px] bg-white px-5 pb-7 pt-6 shadow-[0_-6px_24px_-8px_rgba(15,35,95,0.08)] sm:px-8">
           <CityCareBrandMark
             compact
-            subtitle="Create your City Care Hospital patient profile."
+            subtitle="We care. Smarter OPD. Better experience."
           />
 
           <div className="mt-5">
-            <h1 className="text-xl font-bold tracking-tight text-[#1b3687]">
-              Patient Registration
+            <h1 className="text-2xl font-bold tracking-tight text-[#1b3687]">
+              Create Patient Account
             </h1>
-            <p className="mt-1 text-xs text-slate-500">
-              Register once to book OPD appointments and view live queue wait estimates.
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Fill in your details once so you can easily book City Care doctor visits.
             </p>
           </div>
 

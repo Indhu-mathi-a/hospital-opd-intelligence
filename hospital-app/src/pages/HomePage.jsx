@@ -85,42 +85,38 @@ export function HomePage() {
 
   return (
     <div className="space-y-8 sm:space-y-10">
-      {/* Deep Medical Blue Clinical Hero */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#08244a] via-[#0f3f7a] to-[#1a5aa3] p-4 text-white shadow-[0_18px_40px_-14px_rgba(10,42,84,0.35)] sm:rounded-3xl sm:p-8 lg:p-10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-teal-400/15 blur-3xl"
-        />
+      {/* Calm Clinical Hero */}
+      <section className="relative overflow-hidden rounded-3xl border-2 border-slate-200 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc] p-5 shadow-xs sm:p-8 lg:p-10">
         <div className="relative grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-9">
           <div className="min-w-0 space-y-4 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-start sm:gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/30 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-200 backdrop-blur-xs">
-                <ShieldCheck className="h-3.5 w-3.5 text-teal-300" />
-                Hospital Management Portal
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1b3687]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#1b3687]" />
+                City Care Staff Portal
               </span>
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-cyan-100/90">
-                <Clock className="h-3 w-3 text-teal-300" />
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700">
+                <Clock className="h-4 w-4 text-[#1b3687]" />
                 {getFormattedToday()}
               </span>
             </div>
 
-            <h1 className="text-2xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-              Coordinate hospital OPD operations with precision.
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#1b3687] sm:text-4xl sm:leading-[1.15]">
+              Coordinate City Care Hospital OPD operations with clarity.
             </h1>
-            <p className="max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
-              Unified role-scoped workspace for Hospital Admins, Receptionists, and Doctors to manage
-              live OPD queues, arrival check-ins, staffing schedules, and delays.
+            <p className="max-w-xl text-base leading-relaxed text-slate-700">
+              Role-based workspace for Hospital Admins, Receptionists, and Doctors to manage live
+              queues, patient check-ins, staffing shifts, and delays.
             </p>
-            <div className="flex flex-col items-stretch gap-2.5 pt-1 sm:flex-row sm:items-center sm:gap-4">
+            <div className="flex flex-col items-stretch gap-3 pt-1 sm:flex-row sm:items-center sm:gap-4">
               <Link
                 to="/login"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-500 px-5 py-3 text-sm font-bold text-[#06203e] shadow-lg shadow-black/15 transition-all hover:bg-teal-400 sm:w-auto"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#77e58c] px-6 py-3 text-base font-bold text-[#0b2347] shadow-sm transition-colors hover:bg-[#5fd877] sm:w-auto"
               >
-                <LogIn className="h-4 w-4" />
+                <LogIn className="h-5 w-5" />
                 Staff Sign In
               </Link>
-              <span className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-cyan-100/90 sm:justify-start">
-                <Users className="h-3.5 w-3.5 text-teal-300" />
+              <span className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-slate-700 sm:justify-start">
+                <Users className="h-4 w-4 text-[#1b3687]" />
                 Admin • Receptionist • Doctor
               </span>
             </div>
@@ -128,69 +124,69 @@ export function HomePage() {
 
           {/* Right Workspace Card */}
           <div className="min-w-0 lg:col-span-5">
-            <div className="rounded-2xl border border-white/20 bg-white p-4 text-slate-900 shadow-xl shadow-black/15 sm:p-5">
+            <div className="rounded-2xl border-2 border-slate-200 bg-white p-4 text-slate-900 shadow-xs sm:p-5">
               <div className="mb-3 flex items-center justify-between gap-2">
-                <h2 className="text-sm font-bold text-[#0a2a54]">Hospital staff workspaces</h2>
-                <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800">
-                  RBAC protected
+                <h2 className="text-base font-extrabold text-[#1b3687]">Staff Workspaces</h2>
+                <span className="rounded-full bg-[#eaf8ee] px-3 py-0.5 text-xs font-bold text-[#14532d]">
+                  Role Protected
                 </span>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <Link
                   to="/login"
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/75 p-3 transition-all hover:border-teal-300 hover:bg-teal-50/50"
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#f8fafc] p-3.5 transition-colors hover:border-[#1b3687]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0a2a54] to-[#1a5aa3] text-white shadow-xs">
-                      <Building2 className="h-4 w-4" />
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e8eef8] text-[#1b3687]">
+                      <Building2 className="h-5 w-5" />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-bold text-[#0a2a54]">
+                      <p className="truncate text-sm font-bold text-[#1b3687]">
                         Hospital Administration
                       </p>
-                      <p className="truncate text-[11px] text-slate-500">
+                      <p className="truncate text-xs text-slate-600">
                         Departments, doctors, staff, shifts &amp; reports
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-teal-700" />
+                  <ChevronRight className="h-5 w-5 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-[#1b3687]" />
                 </Link>
 
                 <Link
                   to="/login"
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/75 p-3 transition-all hover:border-teal-300 hover:bg-teal-50/50"
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#f8fafc] p-3.5 transition-colors hover:border-[#1b3687]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-teal-700 text-white shadow-xs">
-                      <ClipboardCheck className="h-4 w-4" />
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687]">
+                      <ClipboardCheck className="h-5 w-5" />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-bold text-[#0a2a54]">Receptionist Desk</p>
-                      <p className="truncate text-[11px] text-slate-500">
+                      <p className="truncate text-sm font-bold text-[#1b3687]">Receptionist Desk</p>
+                      <p className="truncate text-xs text-slate-600">
                         Patient lookup, check-in, walk-in &amp; queue control
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-teal-700" />
+                  <ChevronRight className="h-5 w-5 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-[#1b3687]" />
                 </Link>
 
                 <Link
                   to="/login"
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/75 p-3 transition-all hover:border-teal-300 hover:bg-teal-50/50"
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#f8fafc] p-3.5 transition-colors hover:border-[#1b3687]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f3f7a] to-teal-700 text-white shadow-xs">
-                      <Stethoscope className="h-4 w-4" />
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e8eef8] text-[#1b3687]">
+                      <Stethoscope className="h-5 w-5" />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-bold text-[#0a2a54]">Doctor Queue</p>
-                      <p className="truncate text-[11px] text-slate-500">
+                      <p className="truncate text-sm font-bold text-[#1b3687]">Doctor Queue</p>
+                      <p className="truncate text-xs text-slate-600">
                         Call next, start &amp; complete consultations
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-teal-700" />
+                  <ChevronRight className="h-5 w-5 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-[#1b3687]" />
                 </Link>
               </div>
             </div>
@@ -201,32 +197,30 @@ export function HomePage() {
       {/* 6-Card Operations Grid */}
       <section className="space-y-4">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
-            Clinical Operations Suite
+          <p className="text-xs font-bold uppercase tracking-wider text-[#1b3687]">
+            Staff Modules
           </p>
-          <h2 className="text-lg font-extrabold tracking-tight text-[#0a2a54] sm:text-xl">
-            Hospital OPD operational modules
+          <h2 className="text-xl font-extrabold tracking-tight text-[#1b3687] sm:text-2xl">
+            Hospital OPD Operational Modules
           </h2>
-          <p className="text-xs text-slate-500 sm:text-sm">
-            Sign in with your assigned role to access permitted modules directly.
+          <p className="text-sm text-slate-600">
+            Sign in with your assigned role to open permitted modules directly.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {HOSPITAL_TASKS.map(({ title, description, to, icon: Icon }) => (
             <Link
               key={title}
               to={to}
-              className="group flex min-w-0 items-start gap-3.5 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs transition hover:border-teal-300 hover:shadow-sm"
+              className="group flex min-w-0 items-start gap-3.5 rounded-2xl border-2 border-slate-200 bg-white p-4 shadow-2xs transition hover:border-[#1b3687]"
             >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-teal-200/60 bg-teal-50 text-[#0f3f7a] transition-colors group-hover:bg-[#0f3f7a] group-hover:text-white">
-                <Icon className="h-4 w-4" />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf8ee] text-[#1b3687] transition-colors group-hover:bg-[#1b3687] group-hover:text-white">
+                <Icon className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-sm font-bold text-[#0a2a54] group-hover:text-teal-700">
-                  {title}
-                </h3>
-                <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{description}</p>
+                <h3 className="text-base font-bold text-[#1b3687]">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-slate-700">{description}</p>
               </div>
             </Link>
           ))}
@@ -234,23 +228,23 @@ export function HomePage() {
       </section>
 
       {/* Governance & Trust Bar */}
-      <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:rounded-3xl sm:p-6">
+      <section className="rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-xs sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 space-y-2">
-            <h2 className="text-base font-bold tracking-tight text-[#0a2a54] sm:text-lg">
+            <h2 className="text-lg font-extrabold tracking-tight text-[#1b3687]">
               Role-protected OPD governance
             </h2>
-            <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-slate-600">
+            <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-slate-700">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-teal-600" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1b3687]" />
                 Backend JWT &amp; RBAC enforced
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-teal-600" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1b3687]" />
                 Google Sheets live audit history
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-teal-600" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1b3687]" />
                 Concurrent queue &amp; slot locks
               </span>
             </div>
@@ -258,9 +252,9 @@ export function HomePage() {
 
           <Link
             to="/login"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#0f3f7a] to-[#0a2a54] px-4 py-2.5 text-xs font-semibold text-white shadow-sm shadow-[#0a2a54]/20 hover:from-[#16529c] hover:to-[#0d3569]"
+            className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#77e58c] px-5 py-2.5 text-sm font-bold text-[#0b2347] hover:bg-[#5fd877]"
           >
-            <LogIn className="h-3.5 w-3.5 text-cyan-300" />
+            <LogIn className="h-4 w-4" />
             Sign In to Workspace
           </Link>
         </div>

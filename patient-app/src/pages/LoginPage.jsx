@@ -78,10 +78,10 @@ export function LoginPage() {
           <div className="flex justify-end px-2 pb-1">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#dc2626] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#b91c1c]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-[#e8eef8] px-3.5 py-1.5 text-xs font-bold text-[#1b3687] transition-colors hover:bg-[#dce6f7]"
             >
               <CalendarPlus className="h-3.5 w-3.5" />
-              OPD Desk
+              OPD Overview
             </Link>
           </div>
           <HospitalSketchIllustration className="mx-auto w-full max-w-md" />
@@ -92,9 +92,9 @@ export function LoginPage() {
           <CityCareBrandMark subtitle="We care. Smarter OPD. Better experience." />
 
           <div className="mt-6">
-            <h1 className="text-xl font-bold tracking-tight text-[#1b3687]">Sign in</h1>
-            <p className="mt-1 text-xs text-slate-500">
-              Use the email you provided when registering at City Care Hospital.
+            <h1 className="text-2xl font-bold tracking-tight text-[#1b3687]">Patient Sign In</h1>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Enter your email and password to book visits or check your token number.
             </p>
           </div>
 
@@ -104,16 +104,16 @@ export function LoginPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-4 space-y-4" noValidate>
+          <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
             <div>
               <label
                 htmlFor="patient-login-email"
-                className="block text-sm font-semibold text-slate-800"
+                className="block text-base font-bold text-slate-900"
               >
-                Email address
+                Email Address
               </label>
               <div className="relative mt-1.5">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" />
                 <input
                   id="patient-login-email"
                   type="email"
@@ -122,7 +122,7 @@ export function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-2xl border-2 border-slate-300 bg-white py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1b3687] focus:outline-none"
+                  className="w-full rounded-2xl border-2 border-slate-300 bg-white py-3.5 pl-11 pr-3.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#1b3687] focus:outline-none"
                 />
               </div>
             </div>
@@ -130,12 +130,12 @@ export function LoginPage() {
             <div>
               <label
                 htmlFor="patient-login-password"
-                className="block text-sm font-semibold text-slate-800"
+                className="block text-base font-bold text-slate-900"
               >
                 Password
               </label>
               <div className="relative mt-1.5">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" />
                 <input
                   id="patient-login-password"
                   type={showPassword ? 'text' : 'password'}
@@ -145,15 +145,15 @@ export function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full rounded-2xl border-2 border-slate-300 bg-white py-3 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1b3687] focus:outline-none"
+                  className="w-full rounded-2xl border-2 border-slate-300 bg-white py-3.5 pl-11 pr-11 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#1b3687] focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#1b3687]"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-[#1b3687]"
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
             </div>
@@ -161,7 +161,7 @@ export function LoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#77e58c] px-5 py-3.5 text-sm font-bold text-[#0b2347] shadow-sm transition-colors hover:bg-[#5fd877] disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-2 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#77e58c] px-5 py-3.5 text-base font-bold text-[#0b2347] shadow-sm transition-colors hover:bg-[#5fd877] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? (
                 <>

@@ -297,57 +297,67 @@ export function BookAppointmentPage() {
   if (bookingResult) {
     return (
       <div className="mx-auto max-w-2xl space-y-6">
-        <div className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm sm:p-8">
-          <div className="flex items-start gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-              <CheckCircle2 className="h-6 w-6" />
+        <div className="rounded-3xl border-2 border-[#77e58c] bg-white p-6 shadow-sm sm:p-8">
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#eaf8ee] text-[#14532d]">
+              <CheckCircle2 className="h-7 w-7" />
             </div>
             <div>
-              <span className="inline-flex rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+              <span className="inline-flex rounded-full bg-[#eaf8ee] px-3 py-1 text-xs font-bold text-[#14532d]">
                 {bookingResult.status}
               </span>
-              <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
-                Appointment Confirmed
+              <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#1b3687] sm:text-3xl">
+                Your Appointment Is Confirmed
               </h1>
-              <p className="mt-1 text-sm text-slate-600">
-                Your OPD appointment and queue token have been recorded.
+              <p className="mt-1 text-sm leading-relaxed text-slate-700 sm:text-base">
+                Please save or note down your OPD Token Number below before your visit.
               </p>
             </div>
           </div>
 
-          <dl className="mt-6 grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm sm:grid-cols-2">
+          <dl className="mt-6 grid gap-4 rounded-2xl border-2 border-slate-200 bg-[#f8fafc] p-5 text-base sm:grid-cols-2">
             <div>
-              <dt className="text-xs font-medium text-slate-500">Appointment ID</dt>
-              <dd className="mt-0.5 font-mono font-semibold text-slate-900">
-                {bookingResult.appointment_id}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-medium text-slate-500">OPD Token Number</dt>
-              <dd className="mt-0.5 inline-flex items-center gap-1.5 font-mono font-bold text-blue-700">
-                <Ticket className="h-4 w-4" />
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                OPD Token Number
+              </dt>
+              <dd className="mt-1 inline-flex items-center gap-2 font-mono text-2xl font-extrabold text-[#1b3687]">
+                <Ticket className="h-5 w-5" />
                 {bookingResult.token_code || bookingResult.token_id}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-slate-500">Date &amp; Time Slot</dt>
-              <dd className="mt-0.5 font-semibold text-slate-900">
-                {bookingResult.appointment_date} • {bookingResult.slot_time}
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Appointment ID
+              </dt>
+              <dd className="mt-1 font-mono text-base font-bold text-slate-900">
+                {bookingResult.appointment_id}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-slate-500">Doctor</dt>
-              <dd className="mt-0.5 font-semibold text-slate-900">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Visit Date &amp; Time
+              </dt>
+              <dd className="mt-1 text-base font-bold text-slate-900">
+                {bookingResult.appointment_date} at {bookingResult.slot_time}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Doctor
+              </dt>
+              <dd className="mt-1 text-base font-bold text-slate-900">
                 {selectedDoctor?.full_name || bookingResult.doctor_id}
               </dd>
             </div>
             {bookingResult.estimated_wait_minutes !== null && (
-              <div className="sm:col-span-2">
-                <dt className="text-xs font-medium text-slate-500">Estimated Waiting Time</dt>
-                <dd className="mt-0.5 font-semibold text-slate-900">
-                  ~{bookingResult.estimated_wait_minutes} minutes{' '}
-                  <span className="font-normal text-xs text-slate-500">
-                    (estimate only — subject to consultation progress)
+              <div className="sm:col-span-2 border-t border-slate-200 pt-3">
+                <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Estimated Waiting Time
+                </dt>
+                <dd className="mt-1 text-base font-bold text-slate-900">
+                  About {bookingResult.estimated_wait_minutes} minutes{' '}
+                  <span className="text-sm font-normal text-slate-600">
+                    (approximate time based on current queue)
                   </span>
                 </dd>
               </div>
@@ -356,42 +366,42 @@ export function BookAppointmentPage() {
 
           {notificationResult && (
             <div
-              className={`mt-4 rounded-xl border p-3.5 text-xs ${
+              className={`mt-5 rounded-2xl border p-4 text-sm ${
                 notificationResult.status === 'SENT'
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-                  : 'border-amber-200 bg-amber-50 text-amber-900'
+                  ? 'border-[#86df9b] bg-[#eaf8ee] text-[#0b2347]'
+                  : 'border-slate-300 bg-slate-50 text-slate-800'
               }`}
             >
-              <div className="flex items-center gap-2 font-semibold">
-                <Mail className="h-4 w-4" />
-                Email Intimation Status: {notificationResult.status}
+              <div className="flex items-center gap-2 font-bold">
+                <Mail className="h-4 w-4 text-[#1b3687]" />
+                Email Confirmation: {notificationResult.status}
               </div>
               {notificationResult.status === 'SENT' ? (
                 <p className="mt-1">
-                  Confirmation email delivered to {notificationResult.recipient_email}.
+                  A copy of your booking was sent to {notificationResult.recipient_email}.
                 </p>
               ) : (
                 <p className="mt-1">
                   Email was not delivered ({notificationResult.error_message || 'SMTP failure'}). Your
-                  appointment and token are still active above.
+                  appointment and token above are still active.
                 </p>
               )}
             </div>
           )}
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link
               to="/dashboard"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#77e58c] px-6 py-3 text-base font-bold text-[#0b2347] hover:bg-[#5fd877]"
             >
-              View in Patient Dashboard
+              View My Appointments
             </Link>
             <button
               type="button"
               onClick={resetForAnother}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-slate-300 bg-white px-6 py-3 text-base font-semibold text-[#1b3687] hover:border-[#1b3687]"
             >
-              Book Another Appointment
+              Book Another Visit
             </button>
           </div>
         </div>
@@ -400,24 +410,25 @@ export function BookAppointmentPage() {
   }
 
   const slots = slotsState.data || [];
+  const currentStep = !selectedDoctorId ? 1 : !selectedDate || !selectedSlot ? 2 : 3;
 
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl border border-blue-100/90 bg-gradient-to-br from-[#eaf2ff] via-[#f5f9ff] to-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_12px_30px_-10px_rgba(37,99,235,0.1)] sm:p-8">
+      <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xs sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <Link
               to="/dashboard"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1b3687] hover:underline"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Back to Patient Dashboard
+              <ArrowLeft className="h-4 w-4" />
+              Back to My Dashboard
             </Link>
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-              Book OPD Appointment
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#1b3687] sm:text-3xl">
+              Book a Doctor Appointment
             </h1>
-            <p className="text-xs text-slate-600 sm:text-sm">
-              Select a doctor, choose a scheduled date, and reserve an available time slot.
+            <p className="text-sm text-slate-700 sm:text-base">
+              Follow the 3 simple steps below to reserve your City Care Hospital visit.
             </p>
           </div>
 
@@ -425,11 +436,40 @@ export function BookAppointmentPage() {
             type="button"
             onClick={() => loadDirectory()}
             disabled={directoryState.loading}
-            className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-slate-50 disabled:opacity-60"
+            className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-full border-2 border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#1b3687] hover:border-[#1b3687] disabled:opacity-60"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${directoryState.loading ? 'animate-spin' : ''}`} />
-            Refresh
+            <RefreshCw className={`h-4 w-4 ${directoryState.loading ? 'animate-spin' : ''}`} />
+            Refresh List
           </button>
+        </div>
+
+        {/* Senior-Friendly 3-Step Visual Progress Guide */}
+        <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          {[
+            { num: 1, title: 'Step 1: Choose Doctor', sub: 'Pick clinic & specialist' },
+            { num: 2, title: 'Step 2: Pick Date & Time', sub: 'Tap an open time box' },
+            { num: 3, title: 'Step 3: Confirm Visit', sub: 'Get your OPD token' },
+          ].map((step) => {
+            const isActive = currentStep === step.num;
+            const isDone = currentStep > step.num;
+            return (
+              <div
+                key={step.num}
+                className={`rounded-2xl border-2 px-4 py-3 ${
+                  isActive
+                    ? 'border-[#1b3687] bg-[#eff4fb]'
+                    : isDone
+                    ? 'border-[#77e58c] bg-[#eaf8ee]'
+                    : 'border-slate-200 bg-slate-50/70'
+                }`}
+              >
+                <p className="text-sm font-bold text-[#1b3687]">
+                  {isDone ? `✓ ${step.title}` : step.title}
+                </p>
+                <p className="mt-0.5 text-xs text-slate-600">{step.sub}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -444,16 +484,16 @@ export function BookAppointmentPage() {
       )}
 
       {!directoryState.loading && !directoryState.error && doctors.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center shadow-sm">
-          <h2 className="text-base font-semibold text-slate-900">No Active Doctors Available</h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Hospital administrators have not configured active OPD doctors yet.
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center shadow-sm">
+          <h2 className="text-lg font-bold text-[#1b3687]">No Doctors Available Yet</h2>
+          <p className="mt-1.5 text-base text-slate-600">
+            Active doctor schedules have not been published yet. Please check again shortly.
           </p>
           <Link
             to="/discover"
-            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-slate-300 px-5 py-2 text-sm font-bold text-[#1b3687] hover:border-[#1b3687]"
           >
-            View Directory
+            View Doctor Directory
           </Link>
         </div>
       )}
@@ -462,22 +502,27 @@ export function BookAppointmentPage() {
         <form onSubmit={handleConfirmBooking} className="grid gap-6 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
             {/* Step 1: Department & Doctor Selection */}
-            <section className="space-y-4 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:p-6">
-              <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-                <Stethoscope className="h-4 w-4 text-blue-600" />
-                1. Department &amp; Doctor Selection
-              </h2>
+            <section className="space-y-4 rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+              <div>
+                <h2 className="flex items-center gap-2 text-lg font-bold text-[#1b3687]">
+                  <Stethoscope className="h-5 w-5" />
+                  Step 1: Choose Department &amp; Doctor
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  Select a department first, or pick your doctor directly from the second list.
+                </p>
+              </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="book-dept" className="block text-sm font-medium text-slate-700">
-                    Department
+                  <label htmlFor="book-dept" className="block text-base font-bold text-slate-900">
+                    Medical Department
                   </label>
                   <select
                     id="book-dept"
                     value={selectedDepartmentId}
                     onChange={(e) => handleDepartmentChange(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    className="mt-1.5 min-h-[48px] w-full rounded-2xl border-2 border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 focus:border-[#1b3687] focus:outline-none"
                   >
                     <option value="">All Active Departments</option>
                     {departments.map((dept) => (
@@ -489,17 +534,17 @@ export function BookAppointmentPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="book-doctor" className="block text-sm font-medium text-slate-700">
-                    Doctor *
+                  <label htmlFor="book-doctor" className="block text-base font-bold text-slate-900">
+                    Select Doctor *
                   </label>
                   <select
                     id="book-doctor"
                     value={selectedDoctorId}
                     onChange={(e) => handleDoctorChange(e.target.value)}
                     required
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    className="mt-1.5 min-h-[48px] w-full rounded-2xl border-2 border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 focus:border-[#1b3687] focus:outline-none"
                   >
-                    <option value="">Select a doctor...</option>
+                    <option value="">Choose a doctor...</option>
                     {visibleDoctors.map((doc) => (
                       <option key={doc.doctor_id} value={doc.doctor_id}>
                         {doc.full_name} ({doc.specialization})
@@ -510,15 +555,15 @@ export function BookAppointmentPage() {
               </div>
 
               {selectedDoctor && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs">
-                  <div className="flex flex-wrap items-center gap-3 text-slate-700">
-                    <span className="inline-flex items-center gap-1 font-medium">
-                      <Building2 className="h-3.5 w-3.5 text-blue-600" />
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-[#f8fafc] px-4 py-3 text-sm">
+                  <div className="flex flex-wrap items-center gap-4 text-slate-800">
+                    <span className="inline-flex items-center gap-1.5 font-semibold">
+                      <Building2 className="h-4 w-4 text-[#1b3687]" />
                       {selectedDepartment?.name || selectedDoctor.department_id}
                     </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5 text-blue-600" />
-                      {selectedDoctor.consultation_duration_min} min slot
+                    <span className="inline-flex items-center gap-1.5 font-medium">
+                      <Clock className="h-4 w-4 text-[#1b3687]" />
+                      {selectedDoctor.consultation_duration_min} minute visit
                     </span>
                   </div>
                   <AvailabilityBadge status={selectedDoctor.availability_status} />
@@ -527,20 +572,25 @@ export function BookAppointmentPage() {
             </section>
 
             {/* Step 2: Date Selection */}
-            <section className="space-y-4 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:p-6">
-              <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-                <Calendar className="h-4 w-4 text-blue-600" />
-                2. Appointment Date
-              </h2>
+            <section className="space-y-4 rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+              <div>
+                <h2 className="flex items-center gap-2 text-lg font-bold text-[#1b3687]">
+                  <Calendar className="h-5 w-5" />
+                  Step 2: Pick an Appointment Date
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  Tap an available day below, or pick another date using the calendar box.
+                </p>
+              </div>
 
               {!selectedDoctorId && (
-                <p className="text-sm text-slate-500">
-                  Select a doctor first to view scheduled OPD dates.
+                <p className="rounded-2xl bg-slate-50 p-4 text-base text-slate-600">
+                  Please choose a doctor in Step 1 first to see open visit days.
                 </p>
               )}
 
               {selectedDoctorId && shiftsState.loading && (
-                <LoadingSpinner label="Checking doctor shift schedule..." />
+                <LoadingSpinner label="Checking doctor schedule..." />
               )}
 
               {selectedDoctorId && !shiftsState.loading && shiftsState.error && (
@@ -554,10 +604,10 @@ export function BookAppointmentPage() {
                 <div className="space-y-4">
                   {supportedDates.length > 0 ? (
                     <div>
-                      <p className="mb-2 text-xs font-medium text-slate-600">
-                        Upcoming scheduled dates for {selectedDoctor?.full_name}:
+                      <p className="mb-2.5 text-sm font-semibold text-slate-700">
+                        Open days for {selectedDoctor?.full_name}:
                       </p>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-2.5">
                         {supportedDates.map((d) => {
                           const isSelected = selectedDate === d.date;
                           const isFullLeave = Boolean(d.fullDayLeaveReason);
@@ -568,29 +618,30 @@ export function BookAppointmentPage() {
                               disabled={isFullLeave}
                               onClick={() => setSelectedDate(d.date)}
                               title={isFullLeave ? `On leave: ${d.fullDayLeaveReason}` : d.date}
-                              className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+                              className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-sm font-bold transition-colors ${
                                 isFullLeave
-                                  ? 'cursor-not-allowed border-rose-200 bg-rose-50 text-rose-400 line-through'
+                                  ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 line-through'
                                   : isSelected
-                                  ? 'border-blue-600 bg-blue-600 text-white'
-                                  : 'border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100'
+                                  ? 'border-[#1b3687] bg-[#1b3687] text-white shadow-xs'
+                                  : 'border-slate-300 bg-[#f8fafc] text-slate-900 hover:border-[#1b3687]'
                               }`}
                             >
-                              {d.label}
+                              {isSelected ? `✓ ${d.label}` : d.label}
                             </button>
                           );
                         })}
                       </div>
                     </div>
                   ) : (
-                    <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-4 text-xs text-slate-600">
-                      This doctor has no active recurring or upcoming shifts configured yet.
+                    <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-700">
+                      This doctor does not have recurring dates published yet. You can still check a
+                      specific date below.
                     </div>
                   )}
 
                   <div className="w-full sm:max-w-xs">
-                    <label htmlFor="book-date" className="block text-xs font-medium text-slate-600">
-                      Or choose a specific date
+                    <label htmlFor="book-date" className="block text-sm font-bold text-slate-800">
+                      Or choose a date from calendar
                     </label>
                     <input
                       id="book-date"
@@ -598,7 +649,7 @@ export function BookAppointmentPage() {
                       min={todayIso}
                       value={selectedDate}
                       onChange={(e) => setSelectedDate(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                      className="mt-1.5 min-h-[48px] w-full rounded-2xl border-2 border-slate-300 bg-white px-3.5 py-2 text-base text-slate-900 focus:border-[#1b3687] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -606,12 +657,17 @@ export function BookAppointmentPage() {
             </section>
 
             {/* Step 3: Available Time Slots */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-                  <Clock className="h-4 w-4 text-blue-600" />
-                  3. Available Time Slots
-                </h2>
+            <section className="space-y-4 rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="flex items-center gap-2 text-lg font-bold text-[#1b3687]">
+                    <Clock className="h-5 w-5" />
+                    Step 3: Pick a Time Slot
+                  </h2>
+                  <p className="mt-1 text-sm text-slate-600">
+                    Green boxes are open for booking. Tap one time to select it.
+                  </p>
+                </div>
                 {selectedDoctorId && (
                   <button
                     type="button"
@@ -622,21 +678,21 @@ export function BookAppointmentPage() {
                       }
                     }}
                     disabled={slotsState.loading || shiftsState.loading}
-                    className="text-xs font-semibold text-blue-700 hover:text-blue-800"
+                    className="rounded-full border border-slate-300 px-3.5 py-1.5 text-sm font-bold text-[#1b3687] hover:border-[#1b3687]"
                   >
-                    Refresh Slots
+                    Refresh Times
                   </button>
                 )}
               </div>
 
               {(!selectedDoctorId || !selectedDate) && (
-                <p className="text-sm text-slate-500">
-                  Select a doctor and appointment date to fetch live slot availability.
+                <p className="rounded-2xl bg-slate-50 p-4 text-base text-slate-600">
+                  Please choose both a doctor and a date above to see available times.
                 </p>
               )}
 
               {selectedDoctorId && selectedDate && slotsState.loading && (
-                <LoadingSpinner label="Checking slot availability..." />
+                <LoadingSpinner label="Finding open time slots..." />
               )}
 
               {selectedDoctorId && selectedDate && !slotsState.loading && slotsState.error && (
@@ -651,8 +707,8 @@ export function BookAppointmentPage() {
                 !slotsState.loading &&
                 !slotsState.error &&
                 slots.length === 0 && (
-                  <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-5 text-center text-sm text-slate-600">
-                    No OPD consultation slots are available for {selectedDate}.
+                  <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5 text-center text-base text-slate-700">
+                    No consultation times are open on {selectedDate}. Please pick another date.
                   </div>
                 )}
 
@@ -661,7 +717,7 @@ export function BookAppointmentPage() {
                 !slotsState.loading &&
                 !slotsState.error &&
                 slots.length > 0 && (
-                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-5">
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
                     {slots.map((slot) => {
                       const isChosen = selectedSlot === slot.slot_time;
                       return (
@@ -669,20 +725,20 @@ export function BookAppointmentPage() {
                           key={slot.slot_time}
                           type="button"
                           disabled={!slot.available}
-                          title={slot.reason || 'Available slot'}
+                          title={slot.reason || 'Available time'}
                           onClick={() => {
                             setSelectedSlot(slot.slot_time);
                             setSubmitError('');
                           }}
-                          className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+                          className={`min-h-[48px] rounded-2xl border-2 px-3 py-2.5 text-sm font-bold transition-colors sm:text-base ${
                             !slot.available
                               ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 line-through'
                               : isChosen
-                              ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
-                              : 'border-blue-200 bg-blue-50/50 text-blue-800 hover:bg-blue-100'
+                              ? 'border-[#1b3687] bg-[#1b3687] text-white shadow-sm'
+                              : 'border-[#86df9b] bg-[#eaf8ee] text-[#0b2347] hover:bg-[#d5f3de]'
                           }`}
                         >
-                          {slot.slot_time}
+                          {isChosen ? `✓ ${slot.slot_time}` : slot.slot_time}
                         </button>
                       );
                     })}
@@ -693,35 +749,35 @@ export function BookAppointmentPage() {
 
           {/* Step 4: Booking Summary & Submission */}
           <aside className="space-y-4">
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4 lg:sticky lg:top-24">
-              <h2 className="text-base font-semibold text-slate-900">Booking Confirmation</h2>
+            <section className="space-y-4 rounded-3xl border-2 border-slate-200 bg-white p-6 shadow-xs lg:sticky lg:top-24">
+              <h2 className="text-lg font-extrabold text-[#1b3687]">Review &amp; Confirm</h2>
 
-              <dl className="space-y-2.5 text-sm">
-                <div className="flex justify-between gap-2 border-b border-slate-100 pb-2">
-                  <dt className="text-slate-500">Department</dt>
-                  <dd className="text-right font-medium text-slate-900">
+              <dl className="space-y-3 text-base">
+                <div className="flex justify-between gap-2 border-b border-slate-100 pb-2.5">
+                  <dt className="text-slate-600">Department</dt>
+                  <dd className="text-right font-bold text-slate-900">
                     {selectedDepartment?.name || '—'}
                   </dd>
                 </div>
-                <div className="flex justify-between gap-2 border-b border-slate-100 pb-2">
-                  <dt className="text-slate-500">Doctor</dt>
-                  <dd className="text-right font-medium text-slate-900">
+                <div className="flex justify-between gap-2 border-b border-slate-100 pb-2.5">
+                  <dt className="text-slate-600">Doctor</dt>
+                  <dd className="text-right font-bold text-slate-900">
                     {selectedDoctor?.full_name || '—'}
                   </dd>
                 </div>
-                <div className="flex justify-between gap-2 border-b border-slate-100 pb-2">
-                  <dt className="text-slate-500">Date</dt>
-                  <dd className="text-right font-medium text-slate-900">{selectedDate || '—'}</dd>
+                <div className="flex justify-between gap-2 border-b border-slate-100 pb-2.5">
+                  <dt className="text-slate-600">Date</dt>
+                  <dd className="text-right font-bold text-slate-900">{selectedDate || '—'}</dd>
                 </div>
-                <div className="flex justify-between gap-2 border-b border-slate-100 pb-2">
-                  <dt className="text-slate-500">Time Slot</dt>
-                  <dd className="text-right font-medium text-slate-900">{selectedSlot || '—'}</dd>
+                <div className="flex justify-between gap-2 border-b border-slate-100 pb-2.5">
+                  <dt className="text-slate-600">Time</dt>
+                  <dd className="text-right font-bold text-[#1b3687]">{selectedSlot || '—'}</dd>
                 </div>
               </dl>
 
               <div>
-                <label htmlFor="book-reason" className="block text-xs font-medium text-slate-700">
-                  Consultation Reason (Optional)
+                <label htmlFor="book-reason" className="block text-sm font-bold text-slate-800">
+                  Reason for Visit (Optional)
                 </label>
                 <textarea
                   id="book-reason"
@@ -729,8 +785,8 @@ export function BookAppointmentPage() {
                   maxLength={300}
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
-                  placeholder="Brief reason for visit..."
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  placeholder="Example: Regular checkup or fever..."
+                  className="mt-1.5 w-full rounded-2xl border-2 border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#1b3687] focus:outline-none"
                 />
               </div>
 
@@ -739,12 +795,12 @@ export function BookAppointmentPage() {
               <button
                 type="submit"
                 disabled={submitting || !selectedDoctor || !selectedDate || !selectedSlot}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#77e58c] px-5 py-3.5 text-base font-bold text-[#0b2347] shadow-sm transition-colors hover:bg-[#5fd877] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {submitting ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Confirming Booking...
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                    Booking Your Visit...
                   </>
                 ) : (
                   'Confirm Appointment'

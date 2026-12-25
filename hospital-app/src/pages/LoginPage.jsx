@@ -94,7 +94,7 @@ export function LoginPage() {
           <div className="flex justify-end px-2 pb-1">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#dc2626] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#b91c1c]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-[#e8eef8] px-3.5 py-1.5 text-xs font-bold text-[#1b3687] transition-colors hover:bg-[#dce6f7]"
             >
               <Stethoscope className="h-3.5 w-3.5" />
               Staff Desk

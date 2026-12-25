@@ -1,5 +1,58 @@
 @import "tailwindcss";
 
+@keyframes sketchEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes skyDrift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes treeSway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes canopyGlow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes ecgPulse {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
 @layer base {
   html,
   body {
@@ -23,5 +76,26 @@
 
   .overflow-x-auto {
     -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-sketch-enter {
+    animation: sketchEnter 0.85s ease-out both;
+  }
+  .animate-sky-drift {
+    animation: skyDrift 9s ease-in-out infinite;
+  }
+  .animate-tree-sway {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: treeSway 7s ease-in-out infinite;
+  }
+  .animate-canopy-glow {
+    animation: canopyGlow 4.5s ease-in-out infinite;
+  }
+  .animate-ecg-pulse {
+    transform-origin: center;
+    animation: ecgPulse 2.8s ease-in-out infinite;
   }
 }

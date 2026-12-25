@@ -46,17 +46,17 @@ export function AppShell() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip flex flex-col bg-[#f5f8fc] text-slate-900">
-      <div className="hidden border-b border-white/10 bg-[#09254a] text-slate-200 sm:block">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-1.5 text-[11px] font-medium sm:px-6">
-          <div className="flex items-center gap-2 text-cyan-100/90">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-            <span>Outpatient Department Portal • Online Booking, OPD Tokens &amp; Wait Estimates</span>
+      <div className="hidden border-b border-white/10 bg-[#142a6b] text-slate-100 sm:block">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-1.5 text-xs font-medium sm:px-6">
+          <div className="flex items-center gap-2 text-slate-100">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#77e58c]" />
+            <span>City Care Hospital • Patient Care Portal &amp; Online Appointment Booking</span>
           </div>
           <a
             href={landingUrl}
-            className="inline-flex items-center gap-1 font-semibold text-cyan-200 transition-colors hover:text-white"
+            className="inline-flex items-center gap-1 font-semibold text-[#b8f3c4] transition-colors hover:text-white"
           >
-            <ArrowLeftRight className="h-3 w-3" />
+            <ArrowLeftRight className="h-3.5 w-3.5" />
             Portal Gateway
           </a>
         </div>
@@ -65,14 +65,14 @@ export function AppShell() {
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 shadow-2xs backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <Link to="/" className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0a2a54] via-[#0f3f7a] to-[#1a5aa3] text-white shadow-md shadow-[#0a2a54]/20 ring-1 ring-white/20">
-              <Activity className="h-5 w-5 text-cyan-200" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1b3687] text-white shadow-sm">
+              <Activity className="h-5 w-5 text-[#77e58c]" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold tracking-tight text-[#0a2a54]">
+              <p className="truncate text-sm font-bold tracking-tight text-[#1b3687]">
                 City Care Hospital
               </p>
-              <p className="truncate text-[11px] font-semibold tracking-wide text-teal-700">
+              <p className="truncate text-[11px] font-semibold tracking-wide text-slate-600">
                 Patient Care Portal
               </p>
             </div>
