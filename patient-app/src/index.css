@@ -77,41 +77,44 @@
 @keyframes sketchLineDraw {
   0% {
     stroke-dashoffset: 1;
-    opacity: 0.25;
+    opacity: 0.15;
   }
-  20% {
-    opacity: 0.9;
+  15% {
+    opacity: 0.92;
   }
   100% {
     stroke-dashoffset: 0;
-    opacity: 0.85;
+    opacity: 0.92;
   }
 }
 
 @keyframes sketchWireframeFade {
   0%,
-  55% {
-    opacity: 0.85;
+  58% {
+    opacity: 0.92;
   }
   100% {
     opacity: 0;
   }
 }
 
-@keyframes sketchMaskStroke {
-  0% {
-    stroke-dashoffset: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes sketchFillSettle {
+@keyframes sketchLayerCore {
   0%,
-  72% {
+  26% {
     opacity: 0;
   }
+  65%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes sketchLayerFull {
+  0%,
+  54% {
+    opacity: 0;
+  }
+  92%,
   100% {
     opacity: 1;
   }
@@ -157,59 +160,48 @@
 
 .sketch-wireframe-group {
   opacity: 0;
+  pointer-events: none;
 }
 
-.sketch-mask-fill {
+.sketch-layer-core,
+.sketch-layer-full {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .sketch-wireframe-group {
-    animation: sketchWireframeFade 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: opacity;
+    animation: sketchWireframeFade 2.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   .sketch-wire-1 {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    animation: sketchLineDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0s forwards;
+    animation: sketchLineDraw 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0s forwards;
   }
   .sketch-wire-2 {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    animation: sketchLineDraw 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+    animation: sketchLineDraw 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
   }
   .sketch-wire-3 {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    animation: sketchLineDraw 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+    animation: sketchLineDraw 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
   }
   .sketch-wire-4 {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    animation: sketchLineDraw 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+    animation: sketchLineDraw 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
   }
-  .sketch-mask-1 {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: sketchMaskStroke 1.05s cubic-bezier(0.25, 0.8, 0.25, 1) 0.32s forwards;
-  }
-  .sketch-mask-2 {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: sketchMaskStroke 1.05s cubic-bezier(0.25, 0.8, 0.25, 1) 0.72s forwards;
-  }
-  .sketch-mask-3 {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: sketchMaskStroke 1.0s cubic-bezier(0.25, 0.8, 0.25, 1) 1.18s forwards;
-  }
-  .sketch-mask-4 {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: sketchMaskStroke 0.95s cubic-bezier(0.25, 0.8, 0.25, 1) 1.65s forwards;
-  }
-  .sketch-mask-fill {
+  .sketch-layer-core {
     opacity: 0;
-    animation: sketchFillSettle 2.9s ease-out forwards;
+    will-change: opacity;
+    animation: sketchLayerCore 2.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .sketch-layer-full {
+    opacity: 0;
+    will-change: opacity;
+    animation: sketchLayerFull 2.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   .sketch-draw-1 {
     stroke-dasharray: 1;
