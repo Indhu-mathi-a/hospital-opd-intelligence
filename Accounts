@@ -1,7 +1,0 @@
-Sample Demo Accounts for Testing (Password: OpdDemo123!)
-
-Verified 200 OK logins and /api/v1/auth/me (or appointments) responses for each seeded non-admin role:
-
-Doctor (DOCTOR, doc_seed_01): ananya.rao@opd-demo.org (also karthik.menon@, priya.nair@, arjun.verma@, divya.sharma@, sneha.kulkarni@, rohan.deshmukh@, meenakshi.iyer@opd-demo.org)
-Receptionist (RECEPTIONIST): kavya.desk@opd-demo.org, suresh.desk@opd-demo.org
-Patient (PATIENT): aarav.k@opd-demo.org (2 appointments verified via /api/v1/patients/pat_seed_01/appointments), plus lakshmi.s@ through shruthi.r@opd-demo.org
