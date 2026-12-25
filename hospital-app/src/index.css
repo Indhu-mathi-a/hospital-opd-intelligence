@@ -74,6 +74,44 @@
   }
 }
 
+@keyframes sketchWipeReveal {
+  0% {
+    opacity: 0.25;
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes sketchFloat {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.012);
+  }
+}
+
+@keyframes sketchSheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.45;
+  }
+  65% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
 @keyframes ecgPulse {
   0%,
   100% {
@@ -114,7 +152,13 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .animate-sketch-enter {
-    animation: sketchEnter 0.6s ease-out both;
+    animation: sketchWipeReveal 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-sketch-float {
+    animation: sketchFloat 8s ease-in-out infinite;
+  }
+  .animate-sketch-sheen {
+    animation: sketchSheen 7s ease-in-out 1.4s infinite;
   }
   .sketch-draw-1 {
     stroke-dasharray: 1;
