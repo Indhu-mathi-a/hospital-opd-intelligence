@@ -297,17 +297,17 @@ export default function App() {
           <div className="flex shrink-0 items-center gap-2">
             <a
               href={patientBookUrl}
-              className="hidden items-center gap-1.5 rounded-full bg-[#77e58c] px-4 py-2 text-xs font-bold text-[#0b2347] shadow-2xs transition-colors hover:bg-[#5fd877] sm:inline-flex"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#77e58c] px-4 py-2 text-xs font-bold text-[#0b2347] shadow-2xs transition-colors hover:bg-[#5fd877]"
             >
               <CalendarPlus className="h-3.5 w-3.5" />
               Book Appointment
             </a>
             <a
               href={hospitalHomeUrl}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#1b3687] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#142a6b]"
+              className="hidden items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-[#1b3687] transition-colors hover:border-[#1b3687] sm:inline-flex"
             >
               Doctor &amp; Staff
-              <ArrowRight className="h-3.5 w-3.5 text-[#77e58c]" />
+              <ArrowRight className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>
@@ -360,26 +360,27 @@ export default function App() {
                 </button>
               </form>
 
-              {/* Primary Actions */}
-              <div className="flex flex-wrap items-center gap-3">
+              {/* Primary Patient-First Actions */}
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <a
+                  href={patientHomeUrl}
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#77e58c] px-6 py-3 text-base font-bold text-[#0b2347] shadow-sm transition-colors hover:bg-[#5fd877]"
+                >
+                  <CalendarPlus className="h-5 w-5" />
+                  Book Appointment
+                </a>
+                <a
+                  href={patientLoginUrl}
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-[#1b3687] bg-white px-5 py-3 text-sm font-bold text-[#1b3687] transition-colors hover:bg-[#eff4fb]"
+                >
+                  Patient Sign In
+                </a>
                 <a
                   href="#about"
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#77e58c] px-6 py-2.5 text-base font-bold text-[#0b2347] shadow-sm transition-colors hover:bg-[#5fd877]"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-[#1b3687] hover:text-[#1b3687]"
                 >
                   Hospital Details
                   <ArrowRight className="h-4 w-4" />
-                </a>
-                <a
-                  href={patientHomeUrl}
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border-2 border-[#1b3687] bg-white px-5 py-2.5 text-sm font-bold text-[#1b3687] transition-colors hover:bg-[#eff4fb]"
-                >
-                  Patient Portal
-                </a>
-                <a
-                  href={hospitalHomeUrl}
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border-2 border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:border-[#1b3687] hover:text-[#1b3687]"
-                >
-                  Staff Portal
                 </a>
               </div>
 
