@@ -34,15 +34,15 @@ export function AppShell() {
 
   const navItems = isAuthenticated
     ? [
-      { to: '/', label: 'Overview', icon: Home },
-      { to: '/discover', label: 'Departments & Doctors', icon: Stethoscope },
-      { to: '/book', label: 'Book Appointment', icon: CalendarPlus },
-      { to: '/dashboard', label: 'My Dashboard', icon: LayoutDashboard },
+      { to: '/', label: '1. Home', icon: Home },
+      { to: '/discover', label: '2. Doctors', icon: Stethoscope },
+      { to: '/book', label: '3. Book Visit', icon: CalendarPlus },
+      { to: '/dashboard', label: '4. My Token', icon: LayoutDashboard },
     ]
     : [
-      { to: '/', label: 'Overview', icon: Home },
+      { to: '/', label: 'Home', icon: Home },
       { to: '/login', label: 'Sign In', icon: LogIn },
-      { to: '/register', label: 'Register', icon: UserPlus },
+      { to: '/register', label: 'New Patient', icon: UserPlus },
     ];
 
   return (
@@ -77,16 +77,16 @@ export function AppShell() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center gap-1.5 lg:flex">
             {navItems.map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={to === '/'}
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive
-                    ? 'bg-blue-50 text-blue-700'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  `inline-flex min-h-[40px] items-center gap-2 rounded-full px-3.5 py-2 text-sm font-bold transition-colors ${isActive
+                    ? 'bg-[#eaf8ee] text-[#1b3687] ring-1 ring-[#86df9b]'
+                    : 'text-slate-700 hover:bg-slate-100 hover:text-[#1b3687]'
                   }`
                 }
               >
@@ -100,9 +100,9 @@ export function AppShell() {
             <a
               href={landingUrl}
               title="Back to Portal Selector"
-              className="hidden items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-slate-300 px-3 py-1.5 text-xs font-bold text-[#1b3687] transition-colors hover:border-[#1b3687] md:inline-flex"
             >
-              <ArrowLeftRight className="h-3.5 w-3.5 text-blue-600" />
+              <ArrowLeftRight className="h-3.5 w-3.5" />
               Portals
             </a>
             {initializing ? (
@@ -112,17 +112,17 @@ export function AppShell() {
               </span>
             ) : isAuthenticated && user ? (
               <div className="hidden items-center gap-2 sm:flex">
-                <span className="inline-flex max-w-[240px] items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800">
-                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-blue-600" />
+                <span className="inline-flex max-w-[240px] items-center gap-1.5 rounded-full border border-[#86df9b] bg-[#eaf8ee] px-3 py-1 text-xs font-bold text-[#1b3687]">
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#1b3687]" />
                   <span className="truncate">{user.full_name}</span>
-                  <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-blue-700">
+                  <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-[#1b3687]">
                     Patient
                   </span>
                 </span>
                 <button
                   type="button"
                   onClick={logout}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:border-[#1b3687] hover:text-[#1b3687]"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   Sign out
@@ -133,13 +133,13 @@ export function AppShell() {
                 <div className="hidden items-center gap-2 sm:flex">
                   <Link
                     to="/register"
-                    className="rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                    className="rounded-full px-3.5 py-2 text-xs font-bold text-[#1b3687] hover:bg-slate-100"
                   >
-                    Register
+                    New Patient
                   </Link>
                   <Link
                     to="/login"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 hover:from-blue-500 hover:to-blue-700"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#77e58c] px-4 py-2 text-xs font-bold text-[#0b2347] shadow-2xs hover:bg-[#5fd877]"
                   >
                     <LogIn className="h-3.5 w-3.5" />
                     Sign in
@@ -147,7 +147,7 @@ export function AppShell() {
                 </div>
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 px-3 py-1.5 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 sm:hidden"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#77e58c] px-3.5 py-1.5 text-xs font-bold text-[#0b2347] sm:hidden"
                 >
                   <LogIn className="h-3.5 w-3.5" />
                   Sign in
@@ -315,7 +315,7 @@ export function AppShell() {
           </div>
 
           <div className="mt-8 flex flex-col gap-2 border-t border-slate-800 pt-5 text-[11px] text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-            <span>Hospital OPD Intelligence — Patient Portal</span>
+            <span>City Care Hospital — Patient Care Portal</span>
             <span>Waiting times shown are estimates derived from live queue status.</span>
           </div>
         </div>
@@ -333,22 +333,16 @@ export function AppShell() {
                 to={to}
                 end={to === '/'}
                 className={({ isActive }) =>
-                  `flex flex-col items-center justify-center gap-0.5 rounded-xl px-1.5 py-1.5 text-[10px] font-semibold transition-colors ${
+                  `flex flex-col items-center justify-center gap-0.5 rounded-xl px-1.5 py-1.5 text-[11px] font-bold transition-colors ${
                     isActive
-                      ? 'bg-blue-50 text-blue-700'
-                      : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
+                      ? 'bg-[#eaf8ee] text-[#1b3687]'
+                      : 'text-slate-600 hover:bg-slate-50 hover:text-[#1b3687]'
                   }`
                 }
               >
                 <Icon className="h-4 w-4 shrink-0" />
                 <span className="max-w-full truncate">
-                  {label === 'Departments & Doctors'
-                    ? 'Doctors'
-                    : label === 'Book Appointment'
-                      ? 'Book'
-                      : label === 'My Dashboard'
-                        ? 'Dashboard'
-                        : label}
+                  {label.replace(/^\d+\.\s*/, '')}
                 </span>
               </NavLink>
             ))}

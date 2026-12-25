@@ -12,6 +12,7 @@ import {
 import { AvailabilityBadge } from '../components/AvailabilityBadge';
 import { ErrorBanner } from '../components/ErrorBanner';
 import { LoadingSpinner } from '../components/LoadingSpinner';
+import { PatientFlowStepper, SeniorFlowFooter } from '../components/PatientFlowStepper';
 import { useAsyncState } from '../hooks/useAsyncState';
 import { discoveryService } from '../services/discoveryService';
 
@@ -95,21 +96,21 @@ export function DiscoveryPage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl border border-blue-100/90 bg-gradient-to-br from-[#eaf2ff] via-[#f5f9ff] to-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_12px_30px_-10px_rgba(37,99,235,0.1)] sm:p-8">
+      <section className="rounded-3xl border-2 border-slate-200 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc] p-5 shadow-xs sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <Link
-              to="/dashboard"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
+              to="/"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1b3687] hover:underline"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Back to Patient Dashboard
+              <ArrowLeft className="h-4 w-4" />
+              Back to Home
             </Link>
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-              Departments &amp; Doctors
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#1b3687] sm:text-3xl">
+              Step 2: Choose a Department &amp; Doctor
             </h1>
-            <p className="text-xs text-slate-600 sm:text-sm">
-              Browse active OPD departments, review doctor profiles, and check current availability.
+            <p className="text-sm text-slate-700 sm:text-base">
+              Pick a clinic below, then tap any doctor to view timings and book your visit.
             </p>
           </div>
 
@@ -117,17 +118,19 @@ export function DiscoveryPage() {
             type="button"
             onClick={handleRefreshAll}
             disabled={departmentsState.loading || doctorsState.loading}
-            className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-slate-50 disabled:opacity-60"
+            className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-full border-2 border-slate-300 bg-white px-4 py-2 text-sm font-bold text-[#1b3687] hover:border-[#1b3687] disabled:opacity-60"
           >
             <RefreshCw
-              className={`h-3.5 w-3.5 ${
+              className={`h-4 w-4 ${
                 departmentsState.loading || doctorsState.loading ? 'animate-spin' : ''
               }`}
             />
-            Refresh Directory
+            Refresh List
           </button>
         </div>
       </section>
+
+      <PatientFlowStepper currentStep={2} />
 
       <section className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -283,8 +286,8 @@ export function DiscoveryPage() {
                     </div>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-end text-xs font-semibold text-blue-700">
-                    View Doctor Details
+                  <div className="mt-4 flex items-center justify-end text-sm font-bold text-[#1b3687]">
+                    Choose This Doctor
                     <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </div>
                 </Link>
@@ -293,6 +296,13 @@ export function DiscoveryPage() {
           </div>
         )}
       </section>
+
+      <SeniorFlowFooter
+        backTo="/"
+        backLabel="Back to Home"
+        nextTo="/book"
+        nextLabel="Next Step: Pick Date & Time"
+      />
     </div>
   );
 }

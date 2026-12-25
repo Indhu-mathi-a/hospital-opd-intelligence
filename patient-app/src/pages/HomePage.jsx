@@ -25,6 +25,7 @@ import {
 import { AvailabilityBadge } from '../components/AvailabilityBadge';
 import { ErrorBanner } from '../components/ErrorBanner';
 import { HospitalSketchIllustration } from '../components/HospitalSketchIllustration';
+import { PatientFlowStepper } from '../components/PatientFlowStepper';
 import { useAsyncState } from '../hooks/useAsyncState';
 import { useAuth } from '../hooks/useAuth';
 import { appointmentService } from '../services/appointmentService';
@@ -446,50 +447,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Senior-Friendly 3-Step Appointment Guide */}
-      <section className="space-y-4">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#1b3687]">
-            Simple Appointment Guide
-          </p>
-          <h2 className="text-xl font-extrabold tracking-tight text-[#1b3687] sm:text-2xl">
-            How to Book Your Visit in 3 Easy Steps
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {[
-            {
-              step: '1',
-              title: 'Choose Your Doctor',
-              desc: 'Select the clinic or doctor you want to consult from the list below.',
-            },
-            {
-              step: '2',
-              title: 'Pick a Date & Time',
-              desc: 'Tap an open day and a comfortable visit time that suits you.',
-            },
-            {
-              step: '3',
-              title: 'Receive Your Token',
-              desc: 'Get your OPD token number immediately and check wait times before arriving.',
-            },
-          ].map((item) => (
-            <div
-              key={item.step}
-              className="flex min-w-0 items-start gap-4 rounded-2xl border-2 border-slate-200 bg-white p-5"
-            >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#eaf8ee] text-lg font-extrabold text-[#1b3687]">
-                {item.step}
-              </span>
-              <div className="min-w-0">
-                <h3 className="text-base font-bold text-[#1b3687]">{item.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-slate-700">{item.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* Senior-Friendly Interactive 4-Step Appointment Flow */}
+      <PatientFlowStepper currentStep={isAuthenticated ? 2 : 1} />
 
       {/* AUTHENTICATED PATIENT OVERVIEW SECTION (Summary + Next Appointment + Live Queue) */}
       {isAuthenticated && user && (

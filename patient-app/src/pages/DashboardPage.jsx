@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { ErrorBanner } from '../components/ErrorBanner';
 import { LoadingSpinner } from '../components/LoadingSpinner';
+import { PatientFlowStepper, SeniorFlowFooter } from '../components/PatientFlowStepper';
 import { useAsyncState } from '../hooks/useAsyncState';
 import { useAuth } from '../hooks/useAuth';
 import { appointmentService } from '../services/appointmentService';
@@ -83,47 +84,47 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl border border-blue-100/90 bg-gradient-to-br from-[#eaf2ff] via-[#f5f9ff] to-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_12px_30px_-10px_rgba(37,99,235,0.1)] sm:p-8">
+      <section className="rounded-3xl border-2 border-slate-200 bg-gradient-to-b from-white via-[#f7fafe] to-[#eef4fc] p-5 shadow-xs sm:p-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/80 bg-white/90 px-3 py-1 text-xs font-semibold text-blue-700 shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1b3687]/20 bg-white px-3.5 py-1 text-xs font-bold text-[#1b3687]">
               <ShieldCheck className="h-3.5 w-3.5" />
-              Authenticated Patient Session
+              City Care Patient Record
             </span>
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#1b3687] sm:text-3xl">
               Welcome, {profile?.full_name || user?.full_name}
             </h1>
-            <p className="text-xs text-slate-600 sm:text-sm">
+            <p className="text-sm text-slate-700">
               Patient ID:{' '}
-              <span className="rounded-md bg-white/90 px-2 py-0.5 font-mono text-xs font-semibold text-slate-800 ring-1 ring-slate-200">
+              <span className="rounded-md bg-white px-2.5 py-0.5 font-mono text-xs font-bold text-[#1b3687] ring-1 ring-slate-300">
                 {user?.patient_id}
               </span>
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
             <Link
               to="/book"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 hover:from-blue-500 hover:to-blue-700"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#77e58c] px-5 py-2 text-sm font-bold text-[#0b2347] hover:bg-[#5fd877]"
             >
-              <CalendarPlus className="h-3.5 w-3.5" />
+              <CalendarPlus className="h-4 w-4" />
               Book Appointment
             </Link>
             <Link
               to="/discover"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-blue-800 hover:bg-blue-50"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-slate-300 bg-white px-4 py-2 text-sm font-bold text-[#1b3687] hover:border-[#1b3687]"
             >
-              <Stethoscope className="h-3.5 w-3.5" />
+              <Stethoscope className="h-4 w-4" />
               Doctors
             </Link>
             <button
               type="button"
               onClick={() => loadDashboard()}
               disabled={profileState.loading || appointmentsState.loading}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-slate-300 bg-white px-4 py-2 text-sm font-bold text-[#1b3687] hover:border-[#1b3687] disabled:opacity-60"
             >
               <RefreshCw
-                className={`h-3.5 w-3.5 ${profileState.loading ? 'animate-spin' : ''}`}
+                className={`h-4 w-4 ${profileState.loading ? 'animate-spin' : ''}`}
               />
               Refresh
             </button>
@@ -316,6 +317,8 @@ export function DashboardPage() {
           )}
         </section>
       </div>
+
+      <PatientFlowStepper currentStep={4} />
     </div>
   );
 }

@@ -12,6 +12,7 @@ import {
 import { AvailabilityBadge } from '../components/AvailabilityBadge';
 import { ErrorBanner } from '../components/ErrorBanner';
 import { LoadingSpinner } from '../components/LoadingSpinner';
+import { PatientFlowStepper, SeniorFlowFooter } from '../components/PatientFlowStepper';
 import { useAsyncState } from '../hooks/useAsyncState';
 import { discoveryService } from '../services/discoveryService';
 
@@ -67,16 +68,16 @@ export function DoctorDetailPage() {
         <div className="flex flex-wrap items-center gap-4">
           <Link
             to="/discover"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1b3687] hover:underline"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Directory
+            <ArrowLeft className="h-4 w-4" />
+            Back to Doctors List
           </Link>
           <Link
             to="/dashboard"
-            className="text-xs font-semibold text-slate-600 hover:text-slate-900"
+            className="text-sm font-semibold text-slate-600 hover:text-[#1b3687]"
           >
-            Patient Dashboard
+            My Visits &amp; Token
           </Link>
         </div>
 
@@ -84,12 +85,14 @@ export function DoctorDetailPage() {
           type="button"
           onClick={() => loadDoctorDetail()}
           disabled={detailState.loading}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-60"
+          className="inline-flex min-h-[42px] items-center gap-2 rounded-full border-2 border-slate-300 bg-white px-4 py-1.5 text-sm font-bold text-[#1b3687] hover:border-[#1b3687] disabled:opacity-60"
         >
-          <RefreshCw className={`h-3.5 w-3.5 ${detailState.loading ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`h-4 w-4 ${detailState.loading ? 'animate-spin' : ''}`} />
           Refresh
         </button>
       </div>
+
+      <PatientFlowStepper currentStep={2} />
 
       {detailState.loading && (
         <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
@@ -233,6 +236,13 @@ export function DoctorDetailPage() {
               </div>
             )}
           </section>
+
+          <SeniorFlowFooter
+            backTo="/discover"
+            backLabel="Back to Doctors List"
+            nextTo={`/book/${doctor.doctor_id}`}
+            nextLabel={`Next Step: Book ${doctor.full_name}`}
+          />
         </>
       )}
     </div>

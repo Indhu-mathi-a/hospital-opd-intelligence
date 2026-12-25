@@ -15,6 +15,7 @@ import {
 import { AvailabilityBadge } from '../components/AvailabilityBadge';
 import { ErrorBanner } from '../components/ErrorBanner';
 import { LoadingSpinner } from '../components/LoadingSpinner';
+import { PatientFlowStepper, SeniorFlowFooter } from '../components/PatientFlowStepper';
 import { useAsyncState } from '../hooks/useAsyncState';
 import { useAuth } from '../hooks/useAuth';
 import { appointmentService } from '../services/appointmentService';
@@ -414,7 +415,9 @@ export function BookAppointmentPage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xs sm:p-8">
+      <PatientFlowStepper currentStep={3} />
+
+      <section className="rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-xs sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <Link
@@ -810,6 +813,13 @@ export function BookAppointmentPage() {
           </aside>
         </form>
       )}
+
+      <SeniorFlowFooter
+        backTo="/discover"
+        backLabel="Previous: Choose Doctor"
+        nextTo="/dashboard"
+        nextLabel="Go to My Appointments"
+      />
     </div>
   );
 }
