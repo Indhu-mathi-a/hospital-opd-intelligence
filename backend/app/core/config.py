@@ -37,6 +37,10 @@ class Settings(BaseSettings):
     smtp_password: str = ""
     smtp_from_name: str = "Hospital OPD Intelligence"
     smtp_timeout_seconds: int = 15
+    # Optional HTTPS (port 443) email transports for hosts that block outbound SMTP (e.g. Render Free Tier)
+    brevo_api_key: str = ""
+    email_webhook_url: str = ""
+    email_webhook_secret: str = ""
 
     bootstrap_admin_name: str = "Hospital Administrator"
     bootstrap_admin_email: str = ""

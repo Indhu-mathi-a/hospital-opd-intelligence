@@ -5,6 +5,8 @@ import socket
 import ssl
 from typing import Dict, List, Optional
 
+import httpx
+
 from app.core.config import Settings
 from app.schemas.notification import NotificationResponse, NotificationStatus
 from app.services.common import new_id, utc_now_iso
@@ -93,7 +95,56 @@ class EmailService:
             if refused:
                 raise RuntimeError(f"SMTP server refused recipients: {refused}")
 
+    def _send_via_brevo(self, recipient_email: str, subject: str, body: str) -> None:
+        if not self.settings.smtp_user:
+            raise RuntimeError("Sender email (SMTP_USER) must be set when using BREVO_API_KEY.")
+        resp = httpx.post(
+            "https://api.brevo.com/v3/smtp/email",
+            headers={
+                "api-key": self.settings.brevo_api_key,
+                "Content-Type": "application/json",
+            },
+            json={
+                "sender": {
+                    "name": self.settings.smtp_from_name,
+                    "email": self.settings.smtp_user,
+                },
+                "to": [{"email": recipient_email}],
+                "subject": subject,
+                "textContent": body,
+            },
+            timeout=self.settings.smtp_timeout_seconds,
+        )
+        if resp.status_code >= 400:
+            raise RuntimeError(f"Brevo API returned HTTP {resp.status_code}: {resp.text[:200]}")
+
+    def _send_via_webhook(self, recipient_email: str, subject: str, body: str) -> None:
+        payload = {
+            "to": recipient_email,
+            "subject": subject,
+            "body": body,
+            "from_name": self.settings.smtp_from_name,
+        }
+        if self.settings.email_webhook_secret:
+            payload["secret"] = self.settings.email_webhook_secret
+        resp = httpx.post(
+            self.settings.email_webhook_url,
+            json=payload,
+            follow_redirects=True,
+            timeout=self.settings.smtp_timeout_seconds,
+        )
+        if resp.status_code >= 400:
+            raise RuntimeError(f"Email webhook returned HTTP {resp.status_code}: {resp.text[:200]}")
+
     def _send_via_smtp(self, recipient_email: str, subject: str, body: str) -> None:
+        if self.settings.brevo_api_key:
+            self._send_via_brevo(recipient_email, subject, body)
+            return
+
+        if self.settings.email_webhook_url:
+            self._send_via_webhook(recipient_email, subject, body)
+            return
+
         if not self.settings.smtp_user or not self.settings.smtp_password:
             raise RuntimeError("Gmail SMTP credentials (SMTP_USER / SMTP_PASSWORD) are not configured.")
 

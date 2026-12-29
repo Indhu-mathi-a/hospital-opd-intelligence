@@ -89,7 +89,7 @@ def create_app(*, container=None) -> FastAPI:
             content={"detail": "Google Sheets storage is temporarily unavailable. Please try again shortly."},
         )
 
-    @application.get("/", tags=["Health"])
+    @application.api_route("/", methods=["GET", "HEAD"], tags=["Health"])
     def root():
         return {
             "service": settings.app_name,
@@ -100,7 +100,7 @@ def create_app(*, container=None) -> FastAPI:
             "redoc": "/redoc",
         }
 
-    @application.get("/health", tags=["Health"])
+    @application.api_route("/health", methods=["GET", "HEAD"], tags=["Health"])
     def health_check():
         return {
             "status": "ok",

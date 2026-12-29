@@ -383,8 +383,8 @@ export function BookAppointmentPage() {
                 </p>
               ) : (
                 <p className="mt-1">
-                  Email was not delivered ({notificationResult.error_message || 'SMTP failure'}). Your
-                  appointment and token above are still active.
+                  Email confirmation could not be delivered right now. Your appointment and token
+                  above are still confirmed and active.
                 </p>
               )}
             </div>

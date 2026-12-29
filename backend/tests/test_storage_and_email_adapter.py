@@ -62,6 +62,41 @@ def test_email_service_falls_back_to_ssl_465_on_network_unreachable(monkeypatch)
     assert ssl_calls == [("smtp.gmail.com", 465, "patient@example.com")]
 
 
+def test_email_service_uses_https_webhook_when_configured(monkeypatch):
+    repo = InMemorySheetRepository()
+    repo.ensure_worksheets_exist()
+    settings = Settings(
+        email_webhook_url="https://script.google.com/macros/s/demo/exec",
+        email_webhook_secret="secret-token",
+    )
+    svc = EmailService(repo=repo, settings=settings)
+
+    captured = []
+
+    class DummyResp:
+        status_code = 200
+        text = "ok"
+
+    def fake_post(url, json, follow_redirects, timeout):
+        captured.append((url, json, follow_redirects))
+        return DummyResp()
+
+    monkeypatch.setattr("app.services.email_service.httpx.post", fake_post)
+
+    result = svc.send_and_track(
+        recipient_email="patient@example.com",
+        patient_id="pat_1",
+        appointment_id="apt_1",
+        event_type="APPOINTMENT_CONFIRMATION",
+        subject="Appointment Confirmed",
+        body="Confirmed body",
+    )
+    assert result.delivered is True
+    assert result.notification.status.value == "SENT"
+    assert captured[0][0] == "https://script.google.com/macros/s/demo/exec"
+    assert captured[0][1]["secret"] == "secret-token"
+
+
 def test_google_sheets_client_requires_credentials():
     settings = Settings(
         google_spreadsheet_id="",
@@ -117,7 +152,13 @@ def test_root_and_health_endpoints(client):
     assert root_resp.status_code == 200
     assert root_resp.json()["docs"] == "/docs"
 
+    head_root = client.head("/")
+    assert head_root.status_code == 200
+
     health_resp = client.get("/health")
     assert health_resp.status_code == 200
     assert health_resp.json()["status"] == "ok"
+
+    head_health = client.head("/health")
+    assert head_health.status_code == 200
 
