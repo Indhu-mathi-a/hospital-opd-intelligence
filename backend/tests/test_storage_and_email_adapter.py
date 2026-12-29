@@ -27,6 +27,41 @@ def test_email_service_fails_honestly_when_smtp_not_configured():
     assert "not configured" in result.notification.error_message
 
 
+def test_email_service_falls_back_to_ssl_465_on_network_unreachable(monkeypatch):
+    repo = InMemorySheetRepository()
+    repo.ensure_worksheets_exist()
+    settings = Settings(
+        smtp_host="smtp.gmail.com",
+        smtp_port=587,
+        smtp_user="clinic@example.com",
+        smtp_password="app-password-1234",
+    )
+    svc = EmailService(repo=repo, settings=settings)
+
+    def fail_starttls(*args, **kwargs):
+        raise OSError(101, "Network is unreachable")
+
+    ssl_calls = []
+
+    def ok_ssl(host, port, msg):
+        ssl_calls.append((host, port, msg["To"]))
+
+    monkeypatch.setattr(svc, "_send_via_starttls", fail_starttls)
+    monkeypatch.setattr(svc, "_send_via_ssl", ok_ssl)
+
+    result = svc.send_and_track(
+        recipient_email="patient@example.com",
+        patient_id="pat_1",
+        appointment_id="apt_1",
+        event_type="APPOINTMENT_CONFIRMATION",
+        subject="Test",
+        body="Body",
+    )
+    assert result.delivered is True
+    assert result.notification.status.value == "SENT"
+    assert ssl_calls == [("smtp.gmail.com", 465, "patient@example.com")]
+
+
 def test_google_sheets_client_requires_credentials():
     settings = Settings(
         google_spreadsheet_id="",

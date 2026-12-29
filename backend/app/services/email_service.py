@@ -1,6 +1,8 @@
 from email.message import EmailMessage
 import logging
 import smtplib
+import socket
+import ssl
 from typing import Dict, List, Optional
 
 from app.core.config import Settings
@@ -29,6 +31,68 @@ class EmailService:
         self.repo = repo
         self.settings = settings
 
+    @staticmethod
+    def _connect_ipv4_socket(host: str, port: int, timeout: int) -> socket.socket:
+        """Resolve IPv4 addresses first to avoid [Errno 101] on IPv4-only containers."""
+        last_err: Optional[OSError] = None
+        for family in (socket.AF_INET, socket.AF_UNSPEC):
+            try:
+                infos = socket.getaddrinfo(host, port, family, socket.SOCK_STREAM)
+            except OSError as exc:
+                last_err = exc
+                continue
+            for af, socktype, proto, _, sa in infos:
+                sock: Optional[socket.socket] = None
+                try:
+                    sock = socket.socket(af, socktype, proto)
+                    sock.settimeout(timeout)
+                    sock.connect(sa)
+                    return sock
+                except OSError as exc:
+                    last_err = exc
+                    if sock is not None:
+                        sock.close()
+        if last_err is not None:
+            raise last_err
+        raise OSError(f"Unable to resolve SMTP host {host}:{port}")
+
+    def _send_via_starttls(self, host: str, port: int, msg: EmailMessage) -> None:
+        connect_fn = self._connect_ipv4_socket
+
+        class _IPv4SMTP(smtplib.SMTP):
+            def _get_socket(self, target_host, target_port, timeout):
+                return connect_fn(target_host, target_port, timeout)
+
+        with _IPv4SMTP(host, port, timeout=self.settings.smtp_timeout_seconds) as server:
+            server.ehlo()
+            server.starttls(context=ssl.create_default_context())
+            server.ehlo()
+            server.login(self.settings.smtp_user, self.settings.smtp_password)
+            refused = server.send_message(msg)
+            if refused:
+                raise RuntimeError(f"SMTP server refused recipients: {refused}")
+
+    def _send_via_ssl(self, host: str, port: int, msg: EmailMessage) -> None:
+        connect_fn = self._connect_ipv4_socket
+        tls_ctx = ssl.create_default_context()
+
+        class _IPv4SMTPSSL(smtplib.SMTP_SSL):
+            def _get_socket(self, target_host, target_port, timeout):
+                sock = connect_fn(target_host, target_port, timeout)
+                return self.context.wrap_socket(sock, server_hostname=target_host)
+
+        with _IPv4SMTPSSL(
+            host,
+            port,
+            timeout=self.settings.smtp_timeout_seconds,
+            context=tls_ctx,
+        ) as server:
+            server.ehlo()
+            server.login(self.settings.smtp_user, self.settings.smtp_password)
+            refused = server.send_message(msg)
+            if refused:
+                raise RuntimeError(f"SMTP server refused recipients: {refused}")
+
     def _send_via_smtp(self, recipient_email: str, subject: str, body: str) -> None:
         if not self.settings.smtp_user or not self.settings.smtp_password:
             raise RuntimeError("Gmail SMTP credentials (SMTP_USER / SMTP_PASSWORD) are not configured.")
@@ -39,18 +103,28 @@ class EmailService:
         msg["To"] = recipient_email
         msg.set_content(body)
 
-        with smtplib.SMTP(
-            self.settings.smtp_host,
-            self.settings.smtp_port,
-            timeout=self.settings.smtp_timeout_seconds,
-        ) as server:
-            server.ehlo()
-            server.starttls()
-            server.ehlo()
-            server.login(self.settings.smtp_user, self.settings.smtp_password)
-            refused = server.send_message(msg)
-            if refused:
-                raise RuntimeError(f"SMTP server refused recipients: {refused}")
+        host = self.settings.smtp_host
+        port = self.settings.smtp_port
+
+        if port == 465:
+            self._send_via_ssl(host, port, msg)
+            return
+
+        try:
+            self._send_via_starttls(host, port, msg)
+        except OSError as primary_exc:
+            logger.warning(
+                "STARTTLS %s:%s failed (%s); falling back to SMTP_SSL on port 465.",
+                host,
+                port,
+                primary_exc,
+            )
+            try:
+                self._send_via_ssl(host, 465, msg)
+            except Exception as ssl_exc:
+                raise RuntimeError(
+                    f"SMTP connection failed on port {port} ({primary_exc}) and SSL port 465 ({ssl_exc})."
+                ) from ssl_exc
 
     def send_and_track(
         self,
