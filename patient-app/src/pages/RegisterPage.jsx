@@ -172,7 +172,7 @@ export function RegisterPage() {
                   maxLength={20}
                   value={form.phone}
                   onChange={updateField('phone')}
-                  placeholder="e.g. 9876543210"
+                  placeholder="Enter mobile number"
                   className="mt-1.5 w-full rounded-2xl border-2 border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#1b3687] focus:outline-none"
                 />
               </div>
