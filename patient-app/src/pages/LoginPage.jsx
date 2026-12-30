@@ -38,8 +38,13 @@ export function LoginPage() {
     e.preventDefault();
     setError('');
 
-    if (!email.trim()) {
+    const normalizedEmail = email.trim();
+    if (!normalizedEmail) {
       setError('Please enter your registered email address.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      setError('Please enter a valid email address (for example, name@example.com).');
       return;
     }
     if (password.length < 6) {
@@ -49,7 +54,7 @@ export function LoginPage() {
 
     setSubmitting(true);
     try {
-      await login({ email: email.trim(), password });
+      await login({ email: normalizedEmail, password });
       navigate(redirectTarget, { replace: true });
     } catch (err) {
       setError(extractApiError(err, 'Unable to sign in. Please verify your credentials.'));

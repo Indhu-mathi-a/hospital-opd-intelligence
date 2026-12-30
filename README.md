@@ -4,9 +4,9 @@ Full-stack Outpatient Department (OPD) management, online appointment booking, l
 
 - **Frontends:** 3 React + Vite + Tailwind CSS v4 applications (`landing-app`, `patient-app`, `hospital-app`)
 - **Backend:** Python FastAPI REST API (`backend/`)
-- **Database:** Google Sheets (`gspread` / Google Sheets API v4) — single source of truth
-- **Notifications:** Gmail SMTP (`STARTTLS` on port `587`)
-- **Edge Hosting:** Cloudflare Workers with Static Assets (`wrangler.jsonc` + `src/worker.js`)
+- **Database:** Google Sheets API v4 — single source of truth
+- **Notifications:** Resend HTTPS API (production) / Gmail SMTP fallback (local dev)
+- **Hosting:** Cloudflare Workers (`wrangler.jsonc`) + Render (`render.yaml`)
 
 ---
 
@@ -15,9 +15,9 @@ Full-stack Outpatient Department (OPD) management, online appointment booking, l
 ```mermaid
 flowchart LR
     U["Patients & Hospital Staff"] --> CF["Cloudflare Workers Static Assets\n/ (Landing) | /patient/ | /hospital/"]
-    CF -->|"HTTPS REST + JWT Bearer"| API["FastAPI Backend (backend/)\nPort 8000 / Docker"]
-    API -->|"Google Sheets API v4"| GS["Google Sheets\n(10 Worksheets)"]
-    API -->|"SMTP STARTTLS (587)"| SMTP["Gmail SMTP\nConfirmations & Alerts"]
+    CF -->|"HTTPS REST + JWT Bearer"| API["FastAPI Backend (backend/)\nSingle Uvicorn Worker / Docker"]
+    API -->|"Google Sheets API v4 (REST)"| GS["Google Sheets\n(10 Worksheets)"]
+    API -->|"HTTPS Port 443"| RESEND["Resend Email API\nConfirmations & Alerts"]
 ```
 
 ---
@@ -193,13 +193,22 @@ npm run build:cloudflare
 
 ## 8. Production Deployment (Cloudflare + Always-On Backend)
 
-### Part 1: Deploy Backend (`backend/`) to Railway (or any Docker Host)
-1. Create a service from this GitHub repository with **Root Directory** set to `backend` (uses `backend/Dockerfile` and `/health` check).
-2. Add all environment variables from `backend/.env.example`:
-   - Set `APP_ENV=production`
-   - Paste the full JSON contents of your Google service account key into `GOOGLE_SERVICE_ACCOUNT_JSON`
-   - Set `CORS_ORIGINS` to your deployed Cloudflare Workers URL (e.g. `https://hospital-opd-intelligence.indhuanandan611.workers.dev`)
-3. Copy the backend's live HTTPS URL (e.g. `https://your-backend.up.railway.app`).
+### Part 1: Deploy Backend (`backend/`) to Render (Docker Web Service)
+1. Create a **Web Service** on Render from this GitHub repository (or import `render.yaml`):
+   - **Runtime:** Docker (`backend/Dockerfile`, context `backend/`)
+   - **Health Check Path:** `/health`
+   - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1` *(single worker required for in-process Google Sheets locking and bounded cache)*
+2. Set environment variables in **Render → Environment**:
+   - `APP_ENV` = `production`
+   - `DEBUG` = `false`
+   - `JWT_SECRET_KEY` = strong random 32+ char secret
+   - `CORS_ORIGINS` = `https://hospital-opd-intelligence.indhuanandan611.workers.dev`
+   - `GOOGLE_SPREADSHEET_ID` = your Google Spreadsheet ID
+   - `GOOGLE_SERVICE_ACCOUNT_JSON` = single-line JSON contents of your Google service account key
+   - `RESEND_API_KEY` = your Resend API key (`re_...`)
+   - `RESEND_FROM_EMAIL` = your verified Resend sender address (e.g., `appointments@yourdomain.com` or `onboarding@resend.dev` for sandbox testing to your own verified Resend email)
+   - `SMTP_FROM_NAME` = `City Care Hospital OPD`
+3. Copy the backend's live HTTPS URL (for example, `https://hospital-opd-intelligence.onrender.com`).
 
 ### Part 2: Deploy Frontends to Cloudflare Workers with Static Assets
 1. Connect the repository in **Cloudflare Dashboard → Workers & Pages** (`wrangler.jsonc` is preconfigured).

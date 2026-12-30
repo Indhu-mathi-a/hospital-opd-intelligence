@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+import gc
 import logging
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -17,7 +18,7 @@ from app.routers import (
     schedule_changes,
     staffing,
 )
-from app.storage.sheets_client import SheetsStorageError
+from app.storage.sheets_client import CORE_PRELOAD_WORKSHEETS, SheetsStorageError
 
 logger = logging.getLogger(__name__)
 
@@ -41,16 +42,23 @@ def create_app(*, container=None) -> FastAPI:
                 active_container.repo.ensure_worksheets_exist()
                 active_container.auth.ensure_bootstrap_admin()
                 if hasattr(active_container.repo, "preload_all_sheets"):
-                    active_container.repo.preload_all_sheets()
+                    active_container.repo.preload_all_sheets(
+                        sheet_names=CORE_PRELOAD_WORKSHEETS
+                    )
+                gc.collect()
             except SheetsStorageError as exc:
                 logger.warning("Skipping startup Google Sheets sync: %s", exc)
-        yield
+        try:
+            yield
+        finally:
+            if hasattr(active_container.repo, "close"):
+                active_container.repo.close()
 
     application = FastAPI(
         title=settings.app_name,
         description=(
             "Shared FastAPI backend for Hospital OPD Intelligence: "
-            "Patient & Hospital Management APIs backed by Google Sheets and Gmail SMTP."
+            "Patient & Hospital Management APIs backed by Google Sheets and Resend/SMTP email."
         ),
         version="1.0.0",
         lifespan=lifespan,
@@ -109,12 +117,22 @@ def create_app(*, container=None) -> FastAPI:
         }
 
     @application.api_route("/health", methods=["GET", "HEAD"], tags=["Health"])
-    def health_check():
-        return {
+    def health_check(request: Request):
+        active_container = getattr(request.app.state, "container", None)
+        storage_configured = bool(
+            settings.google_spreadsheet_id
+            and (settings.google_service_account_file or settings.google_service_account_json)
+        )
+        payload = {
             "status": "ok",
             "service": settings.app_name,
+            "environment": settings.app_env,
             "storage": "google_sheets",
+            "storage_configured": storage_configured,
         }
+        if active_container is not None and hasattr(active_container.repo, "get_cache_stats"):
+            payload["cache"] = active_container.repo.get_cache_stats()
+        return payload
 
     application.include_router(auth.router)
     application.include_router(admin.router)

@@ -100,14 +100,16 @@ export function BookAppointmentPage() {
   const departments = directoryState.data?.departments || [];
   const doctors = directoryState.data?.doctors || [];
 
-  // Sync department when navigated directly via /book/:doctorId
+  // Sync department when navigated directly via /book/:doctorId; clear invalid route IDs safely
   useEffect(() => {
-    if (routeDoctorId && doctors.length > 0) {
-      const matched = doctors.find((d) => d.doctor_id === routeDoctorId);
-      if (matched) {
-        setSelectedDoctorId(matched.doctor_id);
-        setSelectedDepartmentId(matched.department_id);
-      }
+    if (!routeDoctorId || doctors.length === 0) return;
+    const matched = doctors.find((d) => d.doctor_id === routeDoctorId);
+    if (matched) {
+      setSelectedDoctorId(matched.doctor_id);
+      setSelectedDepartmentId(matched.department_id);
+    } else {
+      setSelectedDoctorId('');
+      setSubmitError('Selected doctor was not found or is inactive. Please choose an active doctor below.');
     }
   }, [routeDoctorId, doctors]);
 
@@ -152,9 +154,15 @@ export function BookAppointmentPage() {
     setSelectedDate('');
     setSelectedSlot('');
     slotsState.setData([]);
-    loadDoctorShifts(selectedDoctorId, controller.signal);
+    const isKnownActiveDoctor =
+      Boolean(selectedDoctorId) && doctors.some((d) => d.doctor_id === selectedDoctorId);
+    if (isKnownActiveDoctor) {
+      loadDoctorShifts(selectedDoctorId, controller.signal);
+    } else {
+      shiftsState.setData([]);
+    }
     return () => controller.abort();
-  }, [selectedDoctorId, loadDoctorShifts, slotsState.setData]);
+  }, [selectedDoctorId, doctors, loadDoctorShifts, shiftsState.setData]);
 
   // Compute upcoming dates supported by the doctor's actual published shifts & leaves
   const supportedDates = useMemo(() => {

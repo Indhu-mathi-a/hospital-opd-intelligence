@@ -13,4 +13,5 @@ COPY scripts ./scripts
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+# Single Uvicorn worker preserves in-process synchronization and Google Sheets cache consistency.
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]

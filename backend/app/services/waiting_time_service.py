@@ -67,6 +67,12 @@ class WaitingTimeService:
                 patients_ahead = idx
                 est_wait = remaining_current + (patients_ahead * duration_min) + delay_min + break_offset
                 new_pos = idx + 1
+                if (
+                    tok.get("queue_position") == str(new_pos)
+                    and tok.get("estimated_wait_minutes") == str(est_wait)
+                ):
+                    updated_tokens.append(tok)
+                    continue
                 updated = self.repo.update_row_by_key(
                     SHEET_TOKENS,
                     "token_id",

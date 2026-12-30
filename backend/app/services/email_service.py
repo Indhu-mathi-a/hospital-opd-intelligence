@@ -24,9 +24,9 @@ class EmailDeliveryResult:
 
 
 class EmailService:
-    """Sends patient notifications via Gmail SMTP (STARTTLS port 587) and records honest delivery status.
+    """Sends patient notifications via Resend HTTPS API (production) or SMTP (local dev) and tracks status.
 
-    A notification is NEVER recorded as SENT unless SMTP submission confirms success.
+    A notification is NEVER recorded as SENT unless the email transport confirms acceptance.
     """
 
     def __init__(self, repo: BaseSheetRepository, settings: Settings) -> None:
@@ -95,6 +95,49 @@ class EmailService:
             if refused:
                 raise RuntimeError(f"SMTP server refused recipients: {refused}")
 
+    def _send_via_resend(self, recipient_email: str, subject: str, body: str) -> None:
+        from_addr = (self.settings.resend_from_email or "").strip()
+        if not from_addr:
+            raise RuntimeError("RESEND_FROM_EMAIL must be configured when RESEND_API_KEY is set.")
+        sender = (
+            from_addr
+            if ("<" in from_addr and ">" in from_addr)
+            else f"{self.settings.smtp_from_name} <{from_addr}>"
+        )
+        headers = {
+            "Authorization": f"Bearer {self.settings.resend_api_key.strip()}",
+            "Content-Type": "application/json",
+        }
+        payload = {
+            "from": sender,
+            "to": [recipient_email],
+            "subject": subject,
+            "text": body,
+        }
+        last_error: Optional[Exception] = None
+        for attempt in range(2):
+            try:
+                resp = httpx.post(
+                    "https://api.resend.com/emails",
+                    headers=headers,
+                    json=payload,
+                    timeout=self.settings.smtp_timeout_seconds,
+                )
+            except (httpx.TimeoutException, httpx.TransportError) as exc:
+                last_error = exc
+                if attempt == 0:
+                    continue
+                raise RuntimeError(f"Resend API network error: {exc}") from exc
+
+            if resp.status_code in {429, 500, 502, 503, 504} and attempt == 0:
+                last_error = RuntimeError(f"Resend API transient HTTP {resp.status_code}")
+                continue
+            if resp.status_code >= 400:
+                raise RuntimeError(f"Resend API returned HTTP {resp.status_code}: {resp.text[:200]}")
+            return
+        if last_error is not None:
+            raise RuntimeError(f"Resend API delivery failed: {last_error}") from last_error
+
     def _send_via_brevo(self, recipient_email: str, subject: str, body: str) -> None:
         if not self.settings.smtp_user:
             raise RuntimeError("Sender email (SMTP_USER) must be set when using BREVO_API_KEY.")
@@ -137,6 +180,10 @@ class EmailService:
             raise RuntimeError(f"Email webhook returned HTTP {resp.status_code}: {resp.text[:200]}")
 
     def _send_via_smtp(self, recipient_email: str, subject: str, body: str) -> None:
+        if self.settings.resend_api_key:
+            self._send_via_resend(recipient_email, subject, body)
+            return
+
         if self.settings.brevo_api_key:
             self._send_via_brevo(recipient_email, subject, body)
             return
@@ -146,7 +193,9 @@ class EmailService:
             return
 
         if not self.settings.smtp_user or not self.settings.smtp_password:
-            raise RuntimeError("Gmail SMTP credentials (SMTP_USER / SMTP_PASSWORD) are not configured.")
+            raise RuntimeError(
+                "Email delivery is not configured (set RESEND_API_KEY + RESEND_FROM_EMAIL for production or SMTP_USER / SMTP_PASSWORD for local dev)."
+            )
 
         msg = EmailMessage()
         msg["Subject"] = subject

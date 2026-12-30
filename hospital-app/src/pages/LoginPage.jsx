@@ -114,8 +114,13 @@ export function LoginPage() {
     e.preventDefault();
     setError('');
 
-    if (!email.trim()) {
+    const normalizedEmail = email.trim();
+    if (!normalizedEmail) {
       setError(`Please enter your ${roleMeta.emailLabel.toLowerCase()}.`);
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      setError('Please enter a valid email address (for example, staff@citycarehospital.org).');
       return;
     }
     if (password.length < 6) {
@@ -125,7 +130,7 @@ export function LoginPage() {
 
     setSubmitting(true);
     try {
-      const authData = await login({ email: email.trim(), password });
+      const authData = await login({ email: normalizedEmail, password });
       const fromPath = location.state?.from?.pathname;
       const target = isRouteAllowedForRole(fromPath, authData.role)
         ? fromPath
