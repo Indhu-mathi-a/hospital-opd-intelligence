@@ -89,6 +89,14 @@ def create_app(*, container=None) -> FastAPI:
             content={"detail": "Google Sheets storage is temporarily unavailable. Please try again shortly."},
         )
 
+    @application.exception_handler(Exception)
+    async def unhandled_exception_handler(request: Request, exc: Exception):
+        logger.exception("Unhandled error handling %s %s: %s", request.method, request.url.path, exc)
+        return JSONResponse(
+            status_code=500,
+            content={"detail": "An unexpected server error occurred. Please try again shortly."},
+        )
+
     @application.api_route("/", methods=["GET", "HEAD"], tags=["Health"])
     def root():
         return {

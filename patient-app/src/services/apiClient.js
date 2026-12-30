@@ -43,14 +43,33 @@ apiClient.interceptors.request.use((config) => {
 
 apiClient.interceptors.response.use(
   (response) => response,
-  (error) => {
-    const requestUrl = error.config?.url || '';
+  async (error) => {
+    const config = error.config;
+    const method = String(config?.method || '').toLowerCase();
+    const status = error.response?.status;
+    const isTransient =
+      !axios.isCancel(error) &&
+      error.code !== 'ERR_CANCELED' &&
+      !config?.signal?.aborted &&
+      method === 'get' &&
+      (!error.response || [502, 503, 504].includes(status));
+
+    if (isTransient && config) {
+      config.__retryCount = config.__retryCount || 0;
+      if (config.__retryCount < 2) {
+        config.__retryCount += 1;
+        await new Promise((resolve) => setTimeout(resolve, config.__retryCount * 900));
+        return apiClient(config);
+      }
+    }
+
+    const requestUrl = config?.url || '';
     const isAuthCredentialAttempt =
       requestUrl.includes('/api/v1/auth/patient/login') ||
       requestUrl.includes('/api/v1/auth/patient/register');
 
     if (
-      error.response?.status === 401 &&
+      status === 401 &&
       !isAuthCredentialAttempt &&
       typeof unauthorizedHandler === 'function'
     ) {
